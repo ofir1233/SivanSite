@@ -146,7 +146,7 @@ h4 { font-size: 1.35rem; line-height: 1.3; }
 /* Atmosphere images (stock / AI) carry a small honest tag until real photos replace them. */
 .mood { position: relative; }
 .mood::after {
-  content: "תמונת אווירה";
+  content: "הדמיה · AI";
   position: absolute; bottom: 10px; inset-inline-end: 10px;
   font-family: var(--body); font-size: .68rem; letter-spacing: .12em;
   background: rgba(241, 240, 236, .85); color: var(--mute); padding: 2px 8px; pointer-events: none;
@@ -358,3 +358,15 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
 .band .field input::placeholder, .band .field textarea::placeholder { color: #8f8d85; }
 .band .form-note { color: #B9B7AE; }
 .band :focus-visible { outline-color: var(--chalk); }
+
+/* ---------- Studio feature on home ---------- */
+.studio-band { background: var(--loess); }
+.studio-feature { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(36px, 6vw, 104px); align-items: center; }
+.studio-feature .pics { position: relative; padding-bottom: 14%; }
+.studio-feature .pics .main { aspect-ratio: 4 / 5; width: 82%; }
+.studio-feature .pics .side { position: absolute; bottom: 0; inset-inline-end: 0; width: 46%; aspect-ratio: 1; border: 10px solid var(--loess); }
+.studio-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(34,33,30,.25); }
+.studio-list a { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-block: 14px; border-bottom: 1px solid rgba(34,33,30,.25); text-decoration: none; font-family: var(--display); font-size: 1.25rem; transition: padding .3s var(--ease); }
+.studio-list a:hover { padding-inline-start: 8px; color: var(--copper); }
+.studio-list .small { font-family: var(--body); color: var(--mute); font-size: .88rem; }
+@media (max-width: 860px) { .studio-feature { grid-template-columns: 1fr; } }

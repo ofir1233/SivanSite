@@ -59,7 +59,7 @@ function pieceMeta(p) {
 
 function pieceCard(p) {
   return `<a class="piece reveal" href="piece.html?p=${encodeURIComponent(p.id)}" data-cat="${esc(p.cat)}">
-    <div class="fig"><img src="${esc(p.images[0])}" alt="${esc(p.name)}" loading="lazy">${p.sold ? '<span class="sold">נמכרה</span>' : ""}</div>
+    <div class="fig${p.mood ? " mood" : ""}"><img src="${esc(p.images[0])}" alt="${esc(p.name)}" loading="lazy">${p.sold ? '<span class="sold">נמכרה</span>' : ""}</div>
     <span class="t">${esc(p.name)}</span>
     <span class="m num">${esc(pieceMeta(p))}</span>
   </a>`;
@@ -96,7 +96,7 @@ if (typeof PIECES !== "undefined") {
     const p = PIECES.find(x => x.id === id) || PIECES[0];
     document.title = `${p.name} | SIVAN NAVE`;
     holder.querySelector("[data-gallery]").innerHTML = p.images.map((src, i) =>
-      `<figure class="fig ${i === 0 ? "ratio-45" : "ratio-43"}"><img src="${esc(src)}" alt="${esc(p.name)}${i ? ", תמונה נוספת" : ""}" ${i ? 'loading="lazy"' : ""}></figure>`).join("");
+      `<figure class="fig ${i === 0 ? "ratio-45" : "ratio-43"}${p.mood ? " mood" : ""}"><img src="${esc(src)}" alt="${esc(p.name)}${i ? ", תמונה נוספת" : ""}" ${i ? 'loading="lazy"' : ""}></figure>`).join("");
     holder.querySelector("[data-name]").textContent = p.name;
     holder.querySelector("[data-collection-name]").textContent = p.collection || CATEGORIES[p.cat] || "";
     const priceEl = holder.querySelector("[data-price]");

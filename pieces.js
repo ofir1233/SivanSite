@@ -10,73 +10,136 @@
 //   cat:     serving / vases / sculpture  (the filters on the collection page)
 //   featured: true shows it on the home page (up to 4)
 //
-// The pieces below are built from the studio photos that exist today. Names, sizes and prices are to be confirmed
-// by Sivan, and the images are replaced after the product photo day.
+//   mood:    true marks AI visualization images (not Sivan's work); the site shows a "הדמיה · AI" tag on them.
+//
+// For now every piece below is an AI visualization with a placeholder name. Before the site goes live, replace
+// each one with a real piece of Sivan's: real photos, real name, size and price, and remove `mood: true`.
 
 const PIECES = [
   {
-    id: "sea-plates",
-    name: "צלחות הגשה בזיגוג ים",
+    id: "white-bowl",
+    name: "קערת הגשה לבנה",
     cat: "serving",
     collection: "כלי הגשה",
     price: null,
     status: null,
     size: null,
-    material: "אבנית, זיגוג בגוני ים וחרדל",
-    story: "צלחות שנזרקו על האובניים ונפתחו לצורה אובלית ביד. הזיגוג נאסף בשוליים ומשאיר את גוף החימר חשוף בקצה, כך שכל צלחת יוצאת אחרת.",
-    images: ["images/work/sea-plates.jpg", "images/studio/plates.jpg"],
+    material: "זיגוג לבן על אבנית בהירה",
+    story: "קערה רחבה ונמוכה שמחזיקה מנה שלמה. הזיגוג הלבן נעצר לפני השוליים ומשאיר קו דק של חימר חשוף.",
+    images: ["images/atmosphere/pieces/white-bowl.jpg", "images/atmosphere/pieces/white-bowl-detail.jpg"],
+    mood: true,
     featured: true
   },
   {
-    id: "deep-blue-bowls",
-    name: "קערות עמוקות בזיגוג כחול",
-    cat: "serving",
-    collection: "כלי הגשה",
-    price: null,
-    status: null,
-    size: null,
-    material: "אבנית, זיגוג כחול עמוק",
-    story: "קערות שמחזיקות מנה שלמה. החוץ נשאר בגוון החימר, והפנים מזוגג בכחול שמתעבה בתחתית.",
-    images: ["images/work/blue-bowls.jpg", "images/studio/plates.jpg"],
-    featured: true
-  },
-  {
-    id: "white-vases",
-    name: "אגרטלים לבנים",
+    id: "ash-jar",
+    name: "כד אפר",
     cat: "vases",
     collection: "אגרטלים",
     price: null,
     status: null,
     size: null,
-    material: "חימר לבן, ללא זיגוג חיצוני",
-    story: "צורות רכות עם פתח בגוף הכלי, שנבנו מכמה חלקים שנזרקו על האובניים וחוברו יחד.",
-    images: ["images/work/white-vases.jpg", "images/studio/shelves.jpg"],
+    material: "אבנית עם גרגירים, זיגוג אפר",
+    story: "כד עגול ושקט, עם זיגוג אפר שמתעבה בקפלים ונעלם בשוליים.",
+    images: ["images/atmosphere/pieces/ash-jar.jpg", "images/atmosphere/pieces/ash-jar-detail.jpg"],
+    mood: true,
     featured: true
   },
   {
-    id: "white-bowls",
-    name: "סט קערות לבנות",
+    id: "basalt-vase",
+    name: "אגרטל בזלת",
+    cat: "vases",
+    collection: "אגרטלים",
+    price: null,
+    status: null,
+    size: null,
+    material: "חימר כהה, זיגוג מט",
+    story: "אגרטל גבוה ודק בגוון בזלת, לענף אחד או לעמוד לבד.",
+    images: ["images/atmosphere/pieces/basalt-vase.jpg", "images/atmosphere/pieces/basalt-vase-detail.jpg"],
+    mood: true,
+    featured: true
+  },
+  {
+    id: "cups",
+    name: "סט ספלים",
     cat: "serving",
     collection: "כלי הגשה",
     price: null,
     status: null,
     size: null,
-    material: "אבנית בהירה, זיגוג לבן",
-    story: "קערות יומיומיות לשולחן, בגוון לבן חם שמשאיר את האוכל במרכז.",
-    images: ["images/work/white-bowls.jpg", "images/studio/shelves.jpg"],
+    material: "אבנית בהירה, זיגוג חלבי",
+    story: "ספלים בלי ידית, נוחים לכף היד, לקפה של בוקר או לתה של ערב.",
+    images: ["images/atmosphere/pieces/cups.jpg"],
+    mood: true,
     featured: true
   },
   {
-    id: "figurines",
-    name: "פסלונים מחימר",
+    id: "sand-bowls",
+    name: "קערות חול",
+    cat: "serving",
+    collection: "כלי הגשה",
+    price: null,
+    status: null,
+    size: null,
+    material: "אבנית, זיגוג חול וזיגוג פחם",
+    story: "סט קערות בגדלים שונים, בגווני החול והאבן של מיתר.",
+    images: ["images/atmosphere/pieces/sand-bowls.jpg"],
+    mood: true,
+    featured: false
+  },
+  {
+    id: "branch-vase",
+    name: "אגרטל ענף",
+    cat: "vases",
+    collection: "אגרטלים",
+    price: null,
+    status: null,
+    size: null,
+    material: "אבנית, ללא זיגוג חיצוני",
+    story: "צורה רכה עם צוואר צר, שנבנתה לענף יבש אחד.",
+    images: ["images/atmosphere/pieces/branch-vase.jpg"],
+    mood: true,
+    featured: false
+  },
+  {
+    id: "columns",
+    name: "עמודים",
     cat: "sculpture",
     collection: "פסלים",
     price: null,
     status: null,
     size: null,
-    material: "חימר, לפני שריפה",
-    story: "דמויות של בעלי החיים שמסביב לסטודיו במיתר, מפוסלות ביד. בתמונה הן עוד מחכות לשריפה בתנור.",
-    images: ["images/studio/figurines.jpg"],
+    material: "אבנית בגוונים בהירים וכהים",
+    story: "קבוצת צורות גבוהות שעומדות יחד כמו נוף קטן.",
+    images: ["images/atmosphere/pieces/columns.jpg"],
+    mood: true,
+    featured: false
+  },
+  {
+    id: "linen-vase",
+    name: "אגרטל קטן על פשתן",
+    cat: "vases",
+    collection: "אגרטלים",
+    price: null,
+    status: null,
+    size: null,
+    material: "אבנית בהירה, זיגוג מט",
+    story: "אגרטל קטן לשולחן, לפרח אחד או לעמוד ריק באור החלון.",
+    images: ["images/atmosphere/pieces/linen-vase.jpg"],
+    mood: true,
+    featured: false
+  },
+  {
+    id: "amphora",
+    name: "כד גבוה עם ידיות",
+    cat: "sculpture",
+    collection: "פסלים",
+    price: null,
+    status: null,
+    size: null,
+    material: "אבנית, זיגוג כהה שזורם מהשפה",
+    story: "כד גבוה בהשראת כלי האגירה הקדומים של הנגב, עם זיגוג שזורם מהשפה ונעצר באמצע הגוף.",
+    images: ["images/atmosphere/pieces/amphora.jpg"],
+    mood: true,
     featured: false
   }
 ];
