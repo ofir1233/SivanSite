@@ -14,5 +14,5 @@ Replace each one with a real photo after the product photo day, saving it under 
 | glaze-detail.jpg | Commissions, opening image |
 | table-bowl.jpg | Commissions, "for the home" |
 | desert-niche.jpg | Commissions, "for architects" |
-| sivan-portrait-1.jpg | About, portrait (AI portrait made from real photos of Sivan, with her consent requested) |
+| sivan-portrait-1.jpg | About, portrait (AI portrait made from real photos of Sivan) |
 | sivan-portrait-2.jpg | Home, about section |
