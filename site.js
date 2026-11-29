@@ -1,149 +1,167 @@
-// ---- Easy edits -----------------------------------------------------------
-// Prices: leave null to show "מחיר לפי בקשה" (price on request).
-// To show a real price, put the text in quotes, for example: workshop: "180 ₪ למשתתף".
-// Then in index.html change that card's button "לפרטים ומחיר" to "לפרטים ולהרשמה",
-// and in its data-wa text change "ואשמח לפרטים ולמחיר" to "ואשמח לפרטים".
-const PRICES = {
-  workshop: null,   // סדנה למתחילים
-  course: null,     // כרטיסייה ל-4 מפגשים
-  event: null,      // ימי הולדת וגיבוש
-  couples: null,    // סדנת אובניים לשניים
-};
-const WHATSAPP = "972509809049"; // 050-9809049 in international format
-// ---------------------------------------------------------------------------
+// ---------- Settings you may need to change ----------
 
-document.documentElement.classList.add("js");
+// WhatsApp number in international format, digits only (used on the studio pages only).
+const WHATSAPP = "972509809049";
 
-document.querySelectorAll("[data-price]").forEach(el => {
-  const price = PRICES[el.dataset.price];
-  el.textContent = price ? `מחיר: ${price}` : "מחיר לפי בקשה";
-});
+// Where inquiry forms are sent. Fill CONTACT_EMAIL with Sivan's email.
+// Optional: FORM_ENDPOINT can hold a form service address (for example https://formspree.io/f/xxxx);
+// when it is set, forms are sent there directly without opening the visitor's email app.
+const CONTACT_EMAIL = "";
+const FORM_ENDPOINT = "";
 
-// Every button with data-wa opens WhatsApp with a ready message.
-document.querySelectorAll("[data-wa]").forEach(el => {
-  el.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(el.dataset.wa)}`;
-  el.target = "_blank";
-  el.rel = "noopener";
-  // Screen readers hear that the button opens WhatsApp when its text does not say so.
-  if (!el.hasAttribute("aria-label") && !el.textContent.includes("וואטסאפ")) el.insertAdjacentHTML("beforeend", '<span class="sr-only"> (בוואטסאפ)</span>');
-});
+// ---------- Below this line nothing needs editing ----------
 
-// Opening videos: one full-screen video on phones, three side by side on wider screens.
-// Only the set on screen loads and plays. It pauses when scrolled away, when the tab is hidden
-// or with the pause button, and motion-sensitive visitors get the still frames.
-const phoneQuery = matchMedia("(max-width: 900px)"); // same breakpoint as styles.css
-const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const pauseBtn = document.querySelector(".hero-pause");
-let heroOnScreen = true, stopped = false;
-const syncVideos = () => document.querySelectorAll(".hero-media video").forEach(video => {
-  const shown = video.matches(phoneQuery.matches ? ".hero-phone" : ".hero-reel video");
-  if (shown && !video.poster) video.poster = video.dataset.poster;
-  const play = shown && !calm && !stopped && heroOnScreen && !document.hidden;
-  if (play && !video.getAttribute("src")) video.src = video.dataset.src;
-  play ? video.play().catch(() => {}) : video.pause();
-});
-if (!calm) {
-  pauseBtn.hidden = false;
-  pauseBtn.addEventListener("click", () => { stopped = !stopped; pauseBtn.setAttribute("aria-pressed", stopped); syncVideos(); });
-}
-phoneQuery.addEventListener("change", syncVideos);
-document.addEventListener("visibilitychange", syncVideos);
-new IntersectionObserver(entries => { heroOnScreen = entries[entries.length - 1].isIntersecting; syncVideos(); })
-  .observe(document.querySelector(".hero"));
-syncVideos();
+document.documentElement.classList.remove("no-js");
 
-document.getElementById("year").textContent = new Date().getFullYear();
+// Year in the footer
+document.querySelectorAll("[data-year]").forEach(el => { el.textContent = new Date().getFullYear(); });
 
-// Mobile menu: the button opens and closes the navigation.
+// Header border once the page scrolls
+const header = document.querySelector(".site-header");
+const onScroll = () => header && header.classList.toggle("scrolled", window.scrollY > 8);
+onScroll();
+window.addEventListener("scroll", onScroll, { passive: true });
+
+// Mobile menu
 const menuBtn = document.querySelector(".menu-btn");
-const nav = document.getElementById("site-nav");
-const setMenu = open => {
-  nav.classList.toggle("open", open);
-  menuBtn.setAttribute("aria-expanded", open);
-  menuBtn.setAttribute("aria-label", open ? "סגירת תפריט" : "תפריט");
-};
-menuBtn.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
-nav.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
-document.addEventListener("keydown", e => {
-  if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); menuBtn.focus(); }
-});
-document.addEventListener("click", e => {
-  if (nav.classList.contains("open") && !e.target.closest(".top")) setMenu(false);
-});
-// Keyboard users: the menu closes when focus moves past the header.
-document.querySelector(".top").addEventListener("focusout", e => {
-  if (nav.classList.contains("open") && e.relatedTarget && !e.relatedTarget.closest(".top")) setMenu(false);
-});
-
-// Highlight the menu item of the section on screen.
-const links = [...nav.querySelectorAll("a[href^='#']")];
-const observer = new IntersectionObserver(entries => {
-  const hits = entries.filter(e => e.isIntersecting).map(e => e.target.id);
-  if (!hits.length) return;
-  // Side-by-side cards enter together: prefer the one that was clicked in the menu.
-  const id = hits.includes(location.hash.slice(1)) ? location.hash.slice(1) : hits[0];
-  links.forEach(a => a.hash === `#${id}` ? a.setAttribute("aria-current", "location") : a.removeAttribute("aria-current"));
-}, { rootMargin: "-45% 0px -50% 0px" });
-document.querySelectorAll("#main > section:not(.offers), .offer[id]").forEach(el => observer.observe(el));
-
-// Sections fade in as they scroll into view (a plain scroll check, so nothing can stay hidden).
-const reveals = [...document.querySelectorAll(".about-layout, .offers-grid, .step-list, .gallery .grid, .voices-list, .faq .wrap, .contact-grid")];
-reveals.forEach(el => el.classList.add("reveal"));
-const reveal = () => {
-  const line = innerHeight ? innerHeight * 0.92 : Infinity;
-  reveals.forEach(el => { if (el.getBoundingClientRect().top < line) el.classList.add("shown"); });
-};
-addEventListener("scroll", reveal, { passive: true });
-addEventListener("resize", reveal);
-reveal();
-
-// Gallery: tap a photo to see it large. Arrows, swipe and Esc work too.
-const lightbox = document.querySelector(".lightbox");
-if (lightbox && lightbox.showModal) {
-  const tiles = [...document.querySelectorAll(".gallery .tile")];
-  const n = tiles.length;
-  const bigImg = lightbox.querySelector(".lb-img");
-  const photo = i => tiles[(i + n) % n].querySelector("img");
-  const srcOf = img => img.currentSrc || img.src;
-  const captionOf = tile => tile.querySelector("figcaption").textContent;
-  let at = 0, opener = null, x0 = null, y0 = 0;
-  const show = i => {
-    at = (i + n) % n;
-    bigImg.src = srcOf(photo(at));
-    bigImg.alt = photo(at).alt;
-    lightbox.querySelector(".lb-text").textContent = captionOf(tiles[at]);
-    lightbox.querySelector(".lb-count").textContent = `${at + 1} מתוך ${n}`;
-    if (!lightbox.open) lightbox.showModal();
-    [at - 1, at + 1].forEach(j => { new Image().src = srcOf(photo(j)); }); // the neighbours load in advance
-  };
-  tiles.forEach((tile, i) => {
-    const btn = document.createElement("button");
-    btn.className = "tile-open";
-    btn.type = "button";
-    btn.setAttribute("aria-label", `הגדלת התמונה: ${captionOf(tile)}`);
-    btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-6 6M4 20l6-6"/></svg>';
-    btn.addEventListener("click", () => { opener = btn; show(i); });
-    tile.append(btn);
+if (menuBtn) {
+  menuBtn.addEventListener("click", () => {
+    const open = document.body.classList.toggle("menu-open");
+    menuBtn.setAttribute("aria-expanded", String(open));
   });
-  // Right to left: "next" sits on the left.
-  lightbox.querySelector(".lb-close").addEventListener("click", () => lightbox.close());
-  lightbox.querySelector(".lb-next").addEventListener("click", () => show(at + 1));
-  lightbox.querySelector(".lb-prev").addEventListener("click", () => show(at - 1));
-  lightbox.addEventListener("keydown", e => {
-    if (e.key === "ArrowLeft") show(at + 1);
-    else if (e.key === "ArrowRight") show(at - 1);
+  document.querySelectorAll(".mobile-nav a").forEach(a => a.addEventListener("click", () => {
+    document.body.classList.remove("menu-open");
+    menuBtn.setAttribute("aria-expanded", "false");
+  }));
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && document.body.classList.contains("menu-open")) {
+      document.body.classList.remove("menu-open");
+      menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.focus();
+    }
   });
-  // A click on the dark space around the photo closes it.
-  lightbox.addEventListener("click", e => { if (e.target === lightbox || e.target.classList.contains("lb-figure")) lightbox.close(); });
-  // Swipe: dragging the photo to the right brings in the next one from the left. Two fingers (zoom) are ignored.
-  lightbox.addEventListener("touchstart", e => {
-    x0 = e.touches.length > 1 ? null : e.touches[0].clientX;
-    y0 = e.touches[0].clientY;
-  }, { passive: true });
-  lightbox.addEventListener("touchend", e => {
-    if (x0 === null) return;
-    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(dx > 0 ? at + 1 : at - 1);
-  }, { passive: true });
-  lightbox.addEventListener("close", () => { if (opener) opener.focus(); });
 }
+
+// WhatsApp links: any element with data-wa gets a link with that ready message
+document.querySelectorAll("[data-wa]").forEach(a => {
+  a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(a.dataset.wa)}`;
+  a.target = "_blank";
+  a.rel = "noopener";
+});
+
+// ---------- Collection ----------
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function pieceMeta(p) {
+  if (p.sold) return "נמכרה";
+  return [p.status, p.price].filter(Boolean).join(" · ") || (CATEGORIES[p.cat] || "");
+}
+
+function pieceCard(p) {
+  return `<a class="piece reveal" href="piece.html?p=${encodeURIComponent(p.id)}" data-cat="${esc(p.cat)}">
+    <div class="fig"><img src="${esc(p.images[0])}" alt="${esc(p.name)}" loading="lazy">${p.sold ? '<span class="sold">נמכרה</span>' : ""}</div>
+    <span class="t">${esc(p.name)}</span>
+    <span class="m num">${esc(pieceMeta(p))}</span>
+  </a>`;
+}
+
+if (typeof PIECES !== "undefined") {
+  // Home: featured
+  const featured = document.querySelector("[data-featured]");
+  if (featured) featured.innerHTML = PIECES.filter(p => p.featured).slice(0, 4).map(pieceCard).join("");
+
+  // Collection page: grid + filters
+  const grid = document.querySelector("[data-collection]");
+  if (grid) {
+    const breakHtml = grid.querySelector(".story-break")?.outerHTML || "";
+    const render = cat => {
+      const list = PIECES.filter(p => cat === "all" || p.cat === cat);
+      let html = list.map(pieceCard);
+      if (cat === "all" && breakHtml) html.splice(Math.min(3, html.length), 0, breakHtml);
+      grid.innerHTML = html.join("") || '<p class="lede">עוד אין כאן יצירות. כתבו לי ואספר מה יוצא מהתנור בקרוב.</p>';
+      observe(grid.querySelectorAll(".reveal"));
+    };
+    const buttons = document.querySelectorAll("[data-filter]");
+    buttons.forEach(b => b.addEventListener("click", () => {
+      buttons.forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      render(b.dataset.filter);
+    }));
+    render("all");
+  }
+
+  // Piece page
+  const holder = document.querySelector("[data-piece]");
+  if (holder) {
+    const id = new URLSearchParams(location.search).get("p");
+    const p = PIECES.find(x => x.id === id) || PIECES[0];
+    document.title = `${p.name} | SIVAN NAVE`;
+    holder.querySelector("[data-gallery]").innerHTML = p.images.map((src, i) =>
+      `<figure class="fig ${i === 0 ? "ratio-45" : "ratio-43"}"><img src="${esc(src)}" alt="${esc(p.name)}${i ? ", תמונה נוספת" : ""}" ${i ? 'loading="lazy"' : ""}></figure>`).join("");
+    holder.querySelector("[data-name]").textContent = p.name;
+    holder.querySelector("[data-collection-name]").textContent = p.collection || CATEGORIES[p.cat] || "";
+    const priceEl = holder.querySelector("[data-price]");
+    priceEl.textContent = p.sold ? "נמכרה" : [p.price, p.status].filter(Boolean).join(" · ");
+    priceEl.hidden = !priceEl.textContent;
+    holder.querySelector("[data-story]").textContent = p.story || "";
+    const specs = [["מידות", p.size], ["חומר וזיגוג", p.material], ["ייצור", "נזרק, נשרף ומזוגג ביד בסטודיו במיתר"]]
+      .filter(([, v]) => v).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("");
+    holder.querySelector("[data-specs]").innerHTML = specs;
+    const buy = holder.querySelector("[data-buy]");
+    buy.href = `contact.html?piece=${encodeURIComponent(p.id)}#atelier`;
+    buy.textContent = p.sold ? "לבקשת יצירה דומה" : "לרכישה";
+    holder.querySelector("[data-custom]").href = `commissions.html?piece=${encodeURIComponent(p.id)}#request`;
+    const more = document.querySelector("[data-more]");
+    if (more) more.innerHTML = PIECES.filter(x => x.id !== p.id).slice(0, 3).map(pieceCard).join("");
+  }
+}
+
+// Pre-fill forms when arriving from a piece
+const fromPiece = new URLSearchParams(location.search).get("piece");
+if (fromPiece && typeof PIECES !== "undefined") {
+  const p = PIECES.find(x => x.id === fromPiece);
+  if (p) document.querySelectorAll("textarea[data-prefill]").forEach(t => {
+    t.value = t.dataset.prefill.replace("{name}", p.name);
+  });
+}
+
+// ---------- Forms ----------
+document.querySelectorAll("form[data-inquiry]").forEach(form => {
+  const status = form.querySelector(".form-status");
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const data = new FormData(form);
+    const subject = form.dataset.inquiry;
+    const lines = [];
+    for (const [k, v] of data.entries()) {
+      if (k.startsWith("_") || !String(v).trim()) continue;
+      const label = form.querySelector(`[name="${k}"]`)?.dataset.label || k;
+      lines.push(`${label}: ${v}`);
+    }
+    const body = lines.join("\n");
+    const show = (msg) => { if (status) { status.textContent = msg; status.classList.add("show"); status.focus?.(); } };
+
+    if (FORM_ENDPOINT) {
+      try {
+        const res = await fetch(FORM_ENDPOINT, { method: "POST", headers: { Accept: "application/json" }, body: data });
+        if (!res.ok) throw new Error(res.status);
+        form.reset();
+        show(form.dataset.thanks || "תודה. הפנייה התקבלה, ואחזור אליכם בתוך יומיים.");
+        return;
+      } catch (err) { /* fall back to email */ }
+    }
+    location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    show("נפתח חלון מייל עם הפרטים שמילאתם. נשאר רק לשלוח אותו.");
+  });
+});
+
+// ---------- Reveal on scroll ----------
+var io;
+function observe(els) {
+  if (!("IntersectionObserver" in window)) { els.forEach(el => el.classList.add("in")); return; }
+  io = io || new IntersectionObserver(entries => entries.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+  }), { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+  els.forEach(el => io.observe(el));
+}
+observe(document.querySelectorAll(".reveal"));
