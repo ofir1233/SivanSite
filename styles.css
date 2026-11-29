@@ -370,3 +370,38 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
 .studio-list a:hover { padding-inline-start: 8px; color: var(--copper); }
 .studio-list .small { font-family: var(--body); color: var(--mute); font-size: .88rem; }
 @media (max-width: 860px) { .studio-feature { grid-template-columns: 1fr; } }
+
+/* ---------- Workshop cards (studio) ---------- */
+.ws-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 40px); }
+.ws-card { background: #F7F6F2; border: 1px solid var(--line); display: grid; grid-template-rows: auto 1fr; min-width: 0; }
+.ws-card .fig { aspect-ratio: 4 / 3; }
+.ws-card .chip, .ws-card .badge { position: absolute; top: 14px; font-size: .76rem; letter-spacing: .1em; padding: 4px 12px; }
+.ws-card .chip { inset-inline-start: 14px; background: var(--chalk); color: var(--basalt); }
+.ws-card .badge { inset-inline-end: 14px; background: var(--copper); color: var(--chalk); }
+.ws-body { padding: clamp(22px, 3vw, 36px); display: grid; gap: 12px; align-content: start; }
+.ws-body .kicker { font-size: .8rem; letter-spacing: .12em; color: var(--copper); font-weight: 600; }
+.ws-body h3 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); }
+.ws-body .meta { font-size: .92rem; color: var(--mute); }
+.ws-body p { color: var(--basalt); }
+.checks { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 8px; font-size: .96rem; }
+.checks li { display: flex; gap: 10px; align-items: flex-start; }
+.checks svg { width: 16px; height: 16px; flex: none; margin-top: 5px; color: var(--copper); }
+.ws-foot { margin-top: 10px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+.ws-foot .price { font-family: var(--display); font-size: 1.25rem; }
+.ws-card.wide { grid-column: 1 / -1; grid-template-columns: 1.1fr 1fr; grid-template-rows: auto; }
+.ws-card.wide .fig { aspect-ratio: auto; height: 100%; min-height: 360px; }
+@media (max-width: 860px) {
+  .ws-grid { grid-template-columns: 1fr; }
+  .ws-card.wide { grid-template-columns: 1fr; }
+  .ws-card.wide .fig { aspect-ratio: 4 / 3; min-height: 0; }
+}
+
+/* ---------- Instagram strip (home) ---------- */
+.ig-strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; text-decoration: none; position: relative; }
+.ig-strip .fig { aspect-ratio: 1; }
+.ig-strip .fig img { transition: transform 1s var(--ease); }
+.ig-strip:hover .fig img { transform: scale(1.04); }
+.ig-cta { grid-column: 1 / -1; font-size: .95rem; color: var(--mute); padding-top: 6px; }
+@media (max-width: 640px) { .ig-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ig-strip .fig:nth-child(n+4) { display: none; } }
+.ws-card.flip .fig { order: 2; }
+@media (max-width: 860px) { .ws-card.flip .fig { order: 0; } }
