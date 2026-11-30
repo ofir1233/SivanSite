@@ -33,7 +33,7 @@ const NEWSLETTER = {
   title: "10% הנחה על הסדנה הראשונה שלך",
   text: "הצטרפו לרשימת הסטודיו וקבלו למייל קוד של 10% הנחה לסדנה הראשונה, וגם מועדי סדנאות חדשים לפני כולם.",
   button: "אני רוצה להצטרף",
-  thanks: "תודה! שלחתי לך מייל לאישור ההרשמה. קוד ההנחה יגיע מיד אחרי האישור.",
+  thanks: "שלחתי לך מייל לאישור ההרשמה. כדאי לבדוק גם בתיקיית הספאם. קוד ההנחה יגיע מיד אחרי האישור.",
   delaySeconds: 8,     // shows after this many seconds, or when the visitor scrolls half the page
   quietDays: 14,       // a visitor who closed it does not see it again for this many days
 };
@@ -279,7 +279,9 @@ if (nl && (NEWSLETTER.formUrl || nlPreview)) {
   };
   // Someone who already tapped WhatsApp or the phone is on their way: no popup for them.
   document.addEventListener("click", e => { if (e.target.closest("[data-wa], a[href*='wa.me'], a[href^='tel:']")) contacted = true; });
+  const doneBtn = nl.querySelector(".nl-done");
   nl.querySelector(".nl-close").addEventListener("click", close);
+  doneBtn.addEventListener("click", close);
   nlBackdrop.addEventListener("click", close);
   nl.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
   form.addEventListener("submit", async e => {
@@ -294,8 +296,13 @@ if (nl && (NEWSLETTER.formUrl || nlPreview)) {
     try {
       // Brevo does not let the site read its answer (no-cors), so a sent request counts as success.
       await fetch(NEWSLETTER.formUrl, { method: "POST", mode: "no-cors", body: data });
-      [...form.children].forEach(el => { if (el !== msg) el.hidden = true; });
+      // After signing up: a short thank-you with a clear close button in place of the form.
+      [...form.children].forEach(el => { el.hidden = el !== msg && el !== doneBtn; });
+      nl.querySelector(".nl-title").textContent = "תודה שנרשמת!";
+      nl.querySelector(".nl-text").hidden = true;
       msg.textContent = NEWSLETTER.thanks;
+      doneBtn.hidden = false;
+      doneBtn.focus();
       store.set("nl-joined", "1");
       track("newsletter_signup", { method: "popup" });
       track("generate_lead", { method: "newsletter", link_location: "newsletter_popup" });
