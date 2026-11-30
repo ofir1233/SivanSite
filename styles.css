@@ -694,3 +694,64 @@ h2 { line-height: 1.1; }
 /* big display sizes need more tightening than small headings */
 .hero-copy h1 { letter-spacing: -.04em; word-spacing: -.02em; }
 h2 { letter-spacing: -.03em; }
+
+/* ==========================================================================
+   Contact, redesigned: one text column and one straight portrait, aligned
+   to a shared top and bottom. Details sit as a quiet two-column directory.
+   ========================================================================== */
+.contact { padding: clamp(72px, 9vw, 128px) 0; }
+.contact-grid, .contact-grid:has(.contact-photo) {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(48px, 7vw, 112px); align-items: stretch;
+}
+.contact-main { display: flex; flex-direction: column; min-width: 0; }
+.contact-main h2 { font-size: clamp(40px, 4.6vw, 60px); margin-bottom: 18px; text-wrap: balance; }
+.contact-main .lead { max-width: 27em; text-wrap: pretty; margin: 0; font-size: 19px; line-height: 1.75; }
+.contact .heard { margin-top: 34px; }
+.contact .heard legend { font-size: 15px; font-weight: 500; color: #cbbba2; margin-bottom: 12px; }
+.contact .heard span { min-height: 42px; padding: 6px 20px; border-radius: 999px; border-width: 1px; font-size: 16px; }
+.contact .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.contact .actions .btn { min-width: 210px; justify-content: center; }
+
+/* details: a hairline above, then a calm 2 x n grid of label over value */
+.contact-list { margin-top: auto; padding-top: 6px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
+.contact-main .actions + .contact-list { margin-top: 48px; border-top: 1px solid rgba(243, 234, 215, .22); }
+.contact-list li { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 10px; align-items: center;
+                   padding: 16px 0; border-bottom: 1px solid rgba(243, 234, 215, .12); }
+.contact-list i { grid-row: 1; width: auto; height: auto; border: 0 !important; background: none !important; border-radius: 0; }
+.contact-list i svg { width: 15px; height: 15px; stroke-width: 1.6; }
+.contact-list li > span { grid-row: 1; font-size: 14px; color: #bfae94; }
+.contact-list a { grid-column: 1 / -1; grid-row: 2; padding-block: 2px 0; margin-block: 0; font-size: 18px; font-weight: 500; color: #fff;
+                  text-decoration: none; overflow-wrap: anywhere; }
+.contact-list a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.contact-list li:last-child { grid-column: 1 / -1; }
+
+/* the portrait: straight, tall, with a fine offset frame like a mounted print */
+.contact-photo { position: relative; margin: 0; padding: 0; background: none; border-radius: 0; transform: none; box-shadow: none !important;
+                 align-self: stretch; display: flex; flex-direction: column; }
+.contact-photo picture::before { content: ""; position: absolute; inset: 18px 18px -18px -18px; border: 1px solid rgba(224, 180, 143, .5); pointer-events: none; }
+.contact-photo picture { position: relative; flex: 1; display: block; min-height: 0; }
+.contact-photo img { position: relative; width: 100%; height: 100%; min-height: 520px; aspect-ratio: auto; object-fit: cover; object-position: 50% 22%;
+                     border-radius: 2px; }
+.contact-photo figcaption { margin-top: 34px; font-size: 14px; letter-spacing: .02em; color: #bfae94; text-align: start; }
+
+@media (max-width: 1180px) and (min-width: 901px) {
+  .contact-grid:has(.contact-photo) { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); }
+  .contact-side { grid-column: auto; }
+}
+@media (max-width: 900px) {
+  .contact-grid, .contact-grid:has(.contact-photo) { grid-template-columns: 1fr; gap: 48px; }
+  .contact-photo { order: -1; width: 100%; max-width: 440px; margin-inline: auto; }
+  .contact-photo picture::before { inset: 14px 14px -14px -14px; }
+  .contact-photo img { min-height: 0; aspect-ratio: 4 / 5; }
+  .contact .actions .btn { flex: 1 1 100%; min-width: 0; }
+}
+@media (max-width: 560px) {
+  .contact-photo { max-width: 86%; }
+  .contact-list { column-gap: 20px; }
+  .contact-list a { font-size: 16.5px; }
+}
+@media (max-width: 340px) { .contact-list { grid-template-columns: 1fr; } }
+/* FAQ: let both columns shrink, so the list never pushes past the screen on tablets */
+.faq-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); }
+.faq-layout > * { min-width: 0; }
+@media (max-width: 1180px) { .contact-photo picture::before { inset: 12px 12px -12px -12px; } }
