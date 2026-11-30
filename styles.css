@@ -758,3 +758,8 @@ h2 { letter-spacing: -.03em; }
 .faq-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); }
 .faq-layout > * { min-width: 0; }
 @media (max-width: 1180px) { .contact-photo picture::before { inset: 12px 12px -12px -12px; } }
+
+/* AI mood images in the gallery carry a small honest tag */
+.tile.ai::before { content: "הדמיה · AI"; position: absolute; top: 10px; inset-inline-start: 10px; z-index: 1; pointer-events: none;
+                   font-size: 12px; letter-spacing: .06em; background: rgba(250, 246, 239, .9); color: #5b4a3f; padding: 2px 8px; border-radius: 2px; }
+@media (max-width: 900px) { .tile.ai::before { font-size: 11px; top: 8px; inset-inline-start: 8px; padding: 1px 6px; } }
