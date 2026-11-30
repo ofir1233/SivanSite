@@ -315,6 +315,9 @@ details p a { color: var(--clay-dark); font-weight: 700; }
                text-align: center; text-wrap: wrap; overflow-wrap: anywhere; }
 .foot-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .foot-credit a:hover { color: #d1c3ab; }
+/* "כניסת מנהל": a quiet link to the private dashboard, only the owner's Google account can open it. */
+.admin-link { color: inherit; opacity: .7; text-decoration: none; }
+.admin-link:hover { opacity: 1; text-decoration: underline; }
 @media (max-width: 900px) {
   .foot-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
   .foot-brand { grid-column: 1 / -1; text-align: center; }
