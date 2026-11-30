@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ההרשמה אושרה | סטודיו חרס · סיוון נווה</title>
+<!-- The page Brevo opens after a visitor confirms the newsletter signup. Not for search engines. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#faf6ef">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@500;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .thanks { min-height: calc(100svh - 73px); display: grid; place-items: center; padding: 40px 20px 64px; }
+  .thanks-card { width: min(720px, 100%); display: grid; grid-template-columns: 1fr 1.15fr; background: var(--cream); border: 1px solid var(--line);
+    border-radius: 10px; overflow: hidden; box-shadow: 0 20px 60px rgba(46, 38, 33, .12); }
+  .thanks-photo { margin: 0; position: relative; }
+  .thanks-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 58% 60%; }
+  .thanks-body { padding: 40px 36px 34px; }
+  .thanks-body h1 { font-size: clamp(32px, 4vw, 42px); margin-bottom: 12px; }
+  .thanks-body p { color: var(--muted); }
+  .thanks-code { margin: 22px 0 6px; padding: 18px 16px 14px; text-align: center; background: #fff; border: 1.5px dashed #c9a483; border-radius: 8px; }
+  .thanks-code b { display: block; font: 700 34px/1 var(--serif); letter-spacing: .25em; color: var(--clay-dark); direction: ltr; }
+  .thanks-code span { display: block; margin-top: 8px; font-size: 15px; color: var(--muted); }
+  .thanks-body .actions { margin-top: 22px; }
+  .thanks-back { display: inline-block; margin-top: 14px; color: var(--clay-dark); font-weight: 700; }
+  @media (max-width: 680px) {
+    .thanks { padding-top: 20px; }
+    .thanks-card { grid-template-columns: 1fr; }
+    .thanks-photo img { position: static; height: 170px; }
+    .thanks-body { padding: 26px 22px 26px; }
+    .thanks-body .btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="./" aria-label="סטודיו חרס, סיוון נווה. לדף הבית">
+      <img class="logo" src="images/logo.svg" alt="" width="70" height="50">
+    </a>
+  </div>
+</header>
+
+<main class="thanks">
+  <div class="thanks-card">
+    <figure class="thanks-photo"><picture><source srcset="images/studio/popup-bowls.webp" type="image/webp"><img src="images/studio/popup-bowls.jpg" alt="" width="900" height="503"></picture></figure>
+    <div class="thanks-body">
+      <p class="eyebrow">ההרשמה אושרה</p>
+      <h1>איזה כיף שהצטרפתם!</h1>
+      <p>מעכשיו תשמעו ראשונים על מועדי סדנאות חדשים בסטודיו. קוד ההנחה בדרך אליכם במייל, והנה הוא גם כאן:</p>
+      <div class="thanks-code"><b>SIVAN10</b><span>10% הנחה על הסדנה הראשונה שלכם</span></div>
+      <div class="actions">
+        <a class="btn" id="thanks-wa" href="https://wa.me/972509809049" target="_blank" rel="noopener">לקביעת סדנה בוואטסאפ</a>
+      </div>
+      <a class="thanks-back" href="./">חזרה לאתר</a>
+    </div>
+  </div>
+</main>
+
+<script>
+// Same Google Analytics property as the main site (GA4_ID in site.js).
+const GA4_ID = "G-BEPMNPRQSJ";
+window.dataLayer = window.dataLayer || [];
+function gtag() { dataLayer.push(arguments); }
+const tag = document.createElement("script");
+tag.async = true;
+tag.src = `https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`;
+document.head.append(tag);
+gtag("js", new Date());
+gtag("config", GA4_ID);
+gtag("event", "newsletter_confirmed");
+const wa = document.getElementById("thanks-wa");
+wa.href = "https://wa.me/972509809049?text=" + encodeURIComponent("היי סיוון, נרשמתי לרשימה ואשמח לקבוע סדנה.\nקוד ההנחה: SIVAN10\nמה מעניין אותי:\nמתי נוח:");
+wa.addEventListener("click", () => {
+  gtag("event", "whatsapp_click", { link_location: "thanks_page" });
+  gtag("event", "generate_lead", { method: "whatsapp", link_location: "thanks_page" });
+});
+</script>
+</body>
+</html>
