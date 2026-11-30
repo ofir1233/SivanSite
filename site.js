@@ -12,7 +12,7 @@ const PRICES = {
 const WHATSAPP = "972509809049"; // 050-9809049 in international format
 // Google Analytics 4: paste the Measurement ID between the quotes, for example "G-AB12CD34EF".
 // While it is empty, nothing is loaded and nothing is tracked.
-const GA4_ID = "";
+const GA4_ID = "G-BEPMNPRQSJ";
 // ---------------------------------------------------------------------------
 
 // ---- Analytics ------------------------------------------------------------
