@@ -16,12 +16,13 @@ const GA4_ID = "G-BEPMNPRQSJ";
 
 // Announcement bar at the very top. Set to null to hide it.
 // id: change it whenever the text changes, so visitors who closed the old one see the new one.
-// wa: the ready WhatsApp message that the bar opens (&#10; is not needed here, use \n for a new line).
+// href: where the bar leads (here, the "for businesses" section).
+// wa: or instead, a ready WhatsApp message that the bar opens (use \n for a new line). Leave it out to use href.
 const PROMO_BAR = {
   id: "b2b-gifts-1",
   text: "מתנה לעובדים שנוצרה בידיים: קרמיקה בהתאמה אישית לעסקים, מ-10 יחידות",
   cta: "לפרטים ←",
-  wa: "היי סיוון, הגעתי מהאתר ואשמח לפרטים על כלי קרמיקה בהתאמה אישית לעסק.\nשם החברה:\nכמה יחידות בערך:\nלמתי צריך:",
+  href: "#business",
 };
 
 // Newsletter popup. It stays off until formUrl holds the address of the Brevo signup form
@@ -74,6 +75,7 @@ if (promo && PROMO_BAR && store.get("promo-closed") !== PROMO_BAR.id) {
   promo.querySelector(".promo-cta").textContent = PROMO_BAR.cta;
   const promoLink = promo.querySelector(".promo-link");
   if (PROMO_BAR.wa) promoLink.dataset.wa = PROMO_BAR.wa;
+  else if (PROMO_BAR.href) promoLink.href = PROMO_BAR.href;
   promoLink.addEventListener("click", () => track("promo_bar_click", { promo_id: PROMO_BAR.id }));
   promo.querySelector(".promo-close").addEventListener("click", () => {
     promo.hidden = true;
