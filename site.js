@@ -105,7 +105,10 @@ document.addEventListener("click", e => {
   const link = e.target.closest("a[href]");
   if (!link) return;
   const where = placeOf(link);
-  if (link.matches("[data-wa], a[href*='wa.me']")) {
+  // The site credit in the footer goes to the site builder, not to Sivan: tracked on its own, not as a lead.
+  if (link.matches(".site-credit")) {
+    track("site_credit_click", { link_location: "footer_credit" });
+  } else if (link.matches("[data-wa], a[href*='wa.me']")) {
     track("whatsapp_click", { link_location: where, heard_from: heardFrom || "not_answered" });
     track("generate_lead", { method: "whatsapp", link_location: where });
   } else if (link.protocol === "tel:") {
@@ -282,7 +285,7 @@ if (nl && (NEWSLETTER.formUrl || nlPreview)) {
     if (max > 0 && scrollY / max > 0.5) open();
   };
   // Someone who already tapped WhatsApp or the phone is on their way: no popup for them.
-  document.addEventListener("click", e => { if (e.target.closest("[data-wa], a[href*='wa.me'], a[href^='tel:']")) contacted = true; });
+  document.addEventListener("click", e => { const link = e.target.closest("[data-wa], a[href*='wa.me'], a[href^='tel:']"); if (link && !link.matches(".site-credit")) contacted = true; });
   const doneBtn = nl.querySelector(".nl-done");
   nl.querySelector(".nl-close").addEventListener("click", close);
   doneBtn.addEventListener("click", close);

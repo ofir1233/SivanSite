@@ -311,6 +311,9 @@ details p a { color: var(--clay-dark); font-weight: 700; }
 .foot-col a:hover { color: #fff; text-decoration: underline; }
 .foot-copy { width: min(1120px, 100% - 40px); margin: 40px auto 0; padding-top: 18px; border-top: 1px solid rgba(234, 225, 192, .15);
              font-size: 14px; color: #bfae95; text-align: center; }
+.foot-credit { margin: 8px auto 0; font-size: 12px; color: #ab9a83; text-align: center; }
+.foot-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.foot-credit a:hover { color: #d1c3ab; }
 @media (max-width: 900px) {
   .foot-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
   .foot-brand { grid-column: 1 / -1; text-align: center; }
