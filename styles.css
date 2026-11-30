@@ -674,13 +674,18 @@ nav a { font-weight: 500; }
 }
 
 /* ==========================================================================
-   Trial: Secular One for headings (body text and quotes stay as they are).
+   Trial: Secular One for all text on the site.
    Secular One has a single weight, so headings use 400 to avoid fake bold.
    ========================================================================== */
-:root { --display: "Secular One", "Assistant", "Segoe UI", Arial, sans-serif; }
+:root { --display: "Secular One", "Assistant", "Segoe UI", Arial, sans-serif;
+        --sans: var(--display); --serif: var(--display); }
+/* one weight only: never fake a bold */
+html { font-synthesis: none; }
+body { letter-spacing: 0; }
 h1, h2, h3, .hero-copy h1, summary, .step-list b, .sign b, .ig-text b,
 .faq-more-title, .foot-title, .about-facts b {
-  font-family: var(--display); font-weight: 400; letter-spacing: 0;
+  font-family: var(--display); font-weight: 400; letter-spacing: -.015em; word-spacing: -.02em;
 }
-h2 { line-height: 1.15; }
-.hero-copy h1 { line-height: 1.08; }
+h1, h2, .hero-copy h1 { letter-spacing: -.02em; word-spacing: -.03em; }
+h2 { line-height: 1.1; }
+.hero-copy h1 { line-height: 1.02; }
