@@ -759,7 +759,7 @@ h2 { letter-spacing: -.03em; }
          box-shadow: 0 1px 2px rgba(40, 28, 20, .18), 0 14px 26px -10px rgba(60, 40, 30, .45);
          transition: transform .35s ease, box-shadow .35s ease; }
 .print-main { position: relative; z-index: 2; width: 74%; margin-inline-start: 2%; transform: rotate(-3deg); }
-.print-glaze { position: absolute; z-index: 3; top: 0; inset-inline-end: 0; width: 40%; transform: rotate(8deg); }
+.print-bowl { position: absolute; z-index: 3; top: 0; inset-inline-end: 0; width: 40%; transform: rotate(8deg); }
 .print-hands { position: absolute; z-index: 3; bottom: 3%; inset-inline-end: 4%; width: 48%; transform: rotate(-8deg); }
 .print-photo { position: relative; display: block; background: #2b2420; }
 .print-photo img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
@@ -769,7 +769,7 @@ h2 { letter-spacing: -.03em; }
   background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(45, 22, 8, .38) 100%),
               linear-gradient(115deg, rgba(255, 150, 70, .3), rgba(255, 190, 120, .08) 30%, transparent 55%),
               rgba(255, 176, 96, .1); }
-.print-glaze .print-photo::before { background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(45, 22, 8, .38) 100%),
+.print-bowl .print-photo::before { background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(45, 22, 8, .38) 100%),
               linear-gradient(250deg, rgba(255, 120, 60, .32), transparent 40%), rgba(255, 176, 96, .1); }
 /* film grain */
 .print-photo::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .14;
@@ -778,17 +778,17 @@ h2 { letter-spacing: -.03em; }
 .print-date { position: absolute; z-index: 2; right: 6%; bottom: 5%; direction: ltr; unicode-bidi: isolate;
   font: 700 clamp(9px, 1.15vw, 14px)/1 "Courier New", ui-monospace, monospace; letter-spacing: .12em; color: #ff9a3c;
   text-shadow: 0 0 3px rgba(255, 110, 20, .9), 0 0 8px rgba(255, 90, 0, .5); opacity: .92; }
-.print-glaze .print-date, .print-hands .print-date { font-size: clamp(8px, .85vw, 11px); }
+.print-bowl .print-date, .print-hands .print-date { font-size: clamp(8px, .85vw, 11px); }
 .print figcaption { padding: .55em 0 .7em; text-align: center; font: 500 15px/1.2 var(--sans); color: #6b5d53; }
-.print-glaze figcaption, .print-hands figcaption { font-size: 13px; }
+.print-bowl figcaption, .print-hands figcaption { font-size: 13px; }
 @media (hover: hover) {
   .print:hover { z-index: 4; transform: rotate(0deg) translateY(-6px) scale(1.03); box-shadow: 0 2px 4px rgba(40, 28, 20, .16), 0 24px 40px -12px rgba(60, 40, 30, .5); }
 }
 @media (max-width: 600px) {
   .print-date { font-size: 11px; }
-  .print-glaze .print-date, .print-hands .print-date { font-size: 8px; letter-spacing: .08em; }
+  .print-bowl .print-date, .print-hands .print-date { font-size: 8px; letter-spacing: .08em; }
   .print figcaption { font-size: 13px; }
-  .print-glaze figcaption, .print-hands figcaption { font-size: 11px; }
+  .print-bowl figcaption, .print-hands figcaption { font-size: 11px; }
 }
 @media (prefers-reduced-motion: reduce) { .print { transition: none; } }
 @media print { .print { box-shadow: none; border: 1px solid #ddd; } .print-photo::before, .print-photo::after { display: none; } }
