@@ -204,7 +204,7 @@ if (lightbox && lightbox.showModal) {
   const bigImg = lightbox.querySelector(".lb-img");
   const photo = i => tiles[(i + n) % n].querySelector("img");
   const srcOf = img => img.currentSrc || img.src;
-  const captionOf = tile => tile.querySelector("figcaption").textContent + (tile.classList.contains("ai") ? " · הדמיה AI" : "");
+  const captionOf = tile => tile.querySelector("figcaption").textContent;
   let at = 0, opener = null, x0 = null, y0 = 0;
   const show = i => {
     at = (i + n) % n;
