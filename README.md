@@ -19,7 +19,7 @@ Then open http://127.0.0.1:8780
   with `walk-1.jpg` to `walk-3.jpg` as stills. To swap one, save the new file under the same name. Visitors can stop them with the pause button in the corner of the opening.
 - **Gallery:** real photos from the studio in `images/studio/`. To swap one, save a new photo under the same name.
   Each photo has a short caption and a longer `alt` description (read aloud to blind visitors), both in `index.html`. Tapping a photo opens it large, so a new photo looks best at about 1080px on its long side.
-- **Sivan's photos:** `images/sivan.jpg` (the small round one), `images/sivan-studio.jpg` (About) and `images/sivan-flowers.jpg` (next to the contact details).
+- **Sivan's photos:** `images/sivan.jpg` (the small round one), `images/sivan-studio.jpg` (About), shown as a stack of film prints with `images/studio/carving.jpg` and `images/studio/piece-blue-bowl.jpg` (swap a print in `index.html`; the date stamps and captions are there too) and `images/sivan-flowers.jpg` (next to the contact details).
 - **Texts:** all texts are in `index.html`.
 - **FAQ:** each question and its answer are written in the list near the bottom of `index.html`, in the FAQPage block near the top (for Google), and in `llms.txt`. Change all three.
 - **Phone / WhatsApp number:** `WHATSAPP` in `site.js`, and in `index.html` search for `9049` and change the number in every match (call links, the visible number and the Google block at the top, each written a little differently).
