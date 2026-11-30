@@ -29,10 +29,10 @@ const PROMO_BAR = {
 // To preview it before that, open the site with ?nl-preview at the end of the address.
 const NEWSLETTER = {
   formUrl: "",
-  title: "הסדנה הראשונה שלך, עם מתנה מאיתנו",
-  text: "הצטרפו לרשימת הסטודיו: מועדי סדנאות חדשים לפני כולם, והטבה לסדנה הראשונה ישר למייל.",
+  title: "הנחה על הסדנה הראשונה שלך",
+  text: "הצטרפו לרשימת הסטודיו וקבלו למייל קוד הנחה לסדנה הראשונה, וגם מועדי סדנאות חדשים לפני כולם.",
   button: "אני רוצה להצטרף",
-  thanks: "תודה! שלחתי לך מייל לאישור ההרשמה. ההטבה תגיע מיד אחרי האישור.",
+  thanks: "תודה! שלחתי לך מייל לאישור ההרשמה. קוד ההנחה יגיע מיד אחרי האישור.",
   delaySeconds: 8,     // shows after this many seconds, or when the visitor scrolls half the page
   quietDays: 14,       // a visitor who closed it does not see it again for this many days
 };
