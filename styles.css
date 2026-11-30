@@ -672,3 +672,15 @@ nav a { font-weight: 500; }
   .business { padding: 72px 0; }
   .business-grid { grid-template-columns: 1fr; max-width: 520px; margin-inline: auto; }
 }
+
+/* ==========================================================================
+   Trial: Secular One for headings (body text and quotes stay as they are).
+   Secular One has a single weight, so headings use 400 to avoid fake bold.
+   ========================================================================== */
+:root { --display: "Secular One", "Assistant", "Segoe UI", Arial, sans-serif; }
+h1, h2, h3, .hero-copy h1, summary, .step-list b, .sign b, .ig-text b,
+.faq-more-title, .foot-title, .about-facts b {
+  font-family: var(--display); font-weight: 400; letter-spacing: 0;
+}
+h2 { line-height: 1.15; }
+.hero-copy h1 { line-height: 1.08; }
