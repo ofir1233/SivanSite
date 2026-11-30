@@ -691,3 +691,6 @@ h2 { line-height: 1.1; }
 .hero-copy h1 { line-height: 1.02; }
 /* quotes read as text, not headings: Rubik medium */
 .about-quote p, .voice blockquote p, .about-motto { font-family: var(--sans); font-weight: 500; }
+/* big display sizes need more tightening than small headings */
+.hero-copy h1 { letter-spacing: -.04em; word-spacing: -.02em; }
+h2 { letter-spacing: -.03em; }
