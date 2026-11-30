@@ -607,8 +607,9 @@ nav a { font-weight: 500; }
   display: grid; grid-template-columns: 1fr 1.2fr; background: var(--cream); color: var(--ink); border-radius: 10px;
   box-shadow: 0 24px 70px rgba(0, 0, 0, .35); opacity: 0; transform: translate(-50%, -46%); transition: opacity .3s, transform .3s; }
 .nl.in { opacity: 1; transform: translate(-50%, -50%); }
-.nl-photo { margin: 0; }
-.nl-photo img { width: 100%; height: 100%; min-height: 100%; object-fit: cover; object-position: 60% 30%; }
+.nl-photo { margin: 0; position: relative; }
+@media (min-width: 601px) { .nl-photo img { position: absolute; inset: 0; } } /* the form sets the height, the photo fills it */
+.nl-photo img { width: 100%; height: 100%; min-height: 100%; object-fit: cover; object-position: 50% 20%; }
 .nl-body { padding: 36px 34px 28px; }
 .nl .eyebrow { margin-bottom: 6px; }
 .nl-close { top: 12px; inset-inline-end: 12px; transform: none; z-index: 1; color: var(--brown); background: rgba(250, 246, 239, .92); }
@@ -630,7 +631,7 @@ nav a { font-weight: 500; }
   .nl { left: 0; right: 0; top: auto; bottom: 0; width: 100%; max-height: 92%; grid-template-columns: 1fr; border-radius: 14px 14px 0 0;
     transform: translateY(16px); }
   .nl.in { transform: none; }
-  .nl-photo img { height: 96px; min-height: 0; object-position: 50% 36%; }
+  .nl-photo img { height: 120px; min-height: 0; object-position: 50% 15%; }
   .nl-body { padding: 18px 20px calc(16px + env(safe-area-inset-bottom)); }
   .nl-title { font-size: 23px; }
   .nl-text { font-size: 15px; margin-bottom: 8px; }
