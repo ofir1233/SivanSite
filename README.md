@@ -21,7 +21,7 @@ Then open http://127.0.0.1:8780
   Each photo has a short caption and a longer `alt` description (read aloud to blind visitors), both in `index.html`. Tapping a photo opens it large, so a new photo looks best at about 1080px on its long side.
 - **Sivan's photos:** `images/sivan.jpg` (the small round one), `images/sivan-studio.jpg` (About) and `images/sivan-flowers.jpg` (next to the contact details).
 - **Texts:** all texts are in `index.html`.
-- **FAQ:** each question and its answer are written twice in `index.html`: in the list near the bottom, and in the FAQPage block near the top (for Google). Change both.
+- **FAQ:** each question and its answer are written in the list near the bottom of `index.html`, in the FAQPage block near the top (for Google), and in `llms.txt`. Change all three.
 - **Phone / WhatsApp number:** `WHATSAPP` in `site.js`, and in `index.html` search for `9049` and change the number in every match (call links, the visible number and the Google block at the top, each written a little differently).
 - **WhatsApp messages:** the ready text of each button is its `data-wa` in `index.html`; `&#10;` starts a new line.
 
@@ -34,6 +34,12 @@ Then open http://127.0.0.1:8780
 - **Search Console:** `robots.txt` and `sitemap.xml` are in the root. Verify the site with a DNS record (Domain property),
   or paste Google's HTML tag where the comment in the `<head>` of `index.html` says. Update `<lastmod>` in `sitemap.xml` after big changes.
 - **Instagram bio link:** `https://heresbysivan.com/?utm_source=instagram&utm_medium=social&utm_campaign=bio`
+
+## Google and AI assistants (SEO)
+
+- **Google block at the top of `index.html`:** describes the studio, Sivan and the four workshops for Google and AI assistants. If a workshop, the phone or the address changes, change it there too.
+- **`llms.txt`:** a short plain-text summary of the studio for AI assistants (ChatGPT, Claude, Perplexity and others). Keep it in step with the site: workshops, FAQ, phone and address.
+- **`robots.txt`:** lets every search engine and AI assistant read the site. Do not add `Disallow` lines for them, or the studio stops showing up in their answers.
 
 ## Live site
 
