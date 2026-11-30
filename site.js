@@ -29,8 +29,8 @@ const PROMO_BAR = {
 // To preview it before that, open the site with ?nl-preview at the end of the address.
 const NEWSLETTER = {
   formUrl: "",
-  title: "הנחה על הסדנה הראשונה שלך",
-  text: "הצטרפו לרשימת הסטודיו וקבלו למייל קוד הנחה לסדנה הראשונה, וגם מועדי סדנאות חדשים לפני כולם.",
+  title: "10% הנחה על הסדנה הראשונה שלך",
+  text: "הצטרפו לרשימת הסטודיו וקבלו למייל קוד של 10% הנחה לסדנה הראשונה, וגם מועדי סדנאות חדשים לפני כולם.",
   button: "אני רוצה להצטרף",
   thanks: "תודה! שלחתי לך מייל לאישור ההרשמה. קוד ההנחה יגיע מיד אחרי האישור.",
   delaySeconds: 8,     // shows after this many seconds, or when the visitor scrolls half the page
