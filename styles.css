@@ -675,7 +675,7 @@ nav a { font-weight: 500; }
 
 /* ==========================================================================
    Trial: Secular One for headings and quotes, Rubik (same geometric feel, real weights) for body text, nav and buttons.
-   Secular One has a single weight, so headings use 400 to avoid fake bold.
+   Secular One has a single weight, so it is set to 400 to avoid fake bold.
    ========================================================================== */
 :root { --display: "Secular One", "Assistant", "Segoe UI", Arial, sans-serif;
         --sans: "Rubik", "Assistant", "Segoe UI", Arial, sans-serif; --serif: var(--display); }
