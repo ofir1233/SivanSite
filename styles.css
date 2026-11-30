@@ -632,7 +632,7 @@ nav a { font-weight: 500; }
     transform: translateY(16px); }
   .nl.in { transform: none; }
   /* on a phone the strip shows the studio's glazed pieces: a face does not crop well into a thin strip */
-  .nl-photo img { height: 110px; min-height: 0; object-position: 50% 40%; }
+  .nl-photo img { height: 130px; min-height: 0; object-position: 50% 58%; }
   .nl-body { padding: 18px 20px calc(16px + env(safe-area-inset-bottom)); }
   .nl-title { font-size: 23px; }
   .nl-text { font-size: 15px; margin-bottom: 8px; }
