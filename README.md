@@ -25,6 +25,16 @@ Then open http://127.0.0.1:8780
 - **Phone / WhatsApp number:** `WHATSAPP` in `site.js`, and in `index.html` search for `9049` and change the number in every match (call links, the visible number and the Google block at the top, each written a little differently).
 - **WhatsApp messages:** the ready text of each button is its `data-wa` in `index.html`; `&#10;` starts a new line.
 
+## Analytics and Google
+
+- **Google Analytics 4:** paste the Measurement ID (looks like `G-AB12CD34EF`) into `GA4_ID` at the top of `site.js`.
+  While it is empty nothing is loaded. Events sent: `whatsapp_click` and `phone_click` (with `link_location`, the part of the page),
+  `generate_lead` for both (mark it as a key event in GA4), and `heard_about_us` when a visitor answers "איך שמעת עלינו?".
+- **"איך שמעת עלינו?":** the choice in the contact section is added to the end of every WhatsApp message ("שמעתי עלייך דרך: ...").
+- **Search Console:** `robots.txt` and `sitemap.xml` are in the root. Verify the site with a DNS record (Domain property),
+  or paste Google's HTML tag where the comment in the `<head>` of `index.html` says. Update `<lastmod>` in `sitemap.xml` after big changes.
+- **Instagram bio link:** `https://heresbysivan.com/?utm_source=instagram&utm_medium=social&utm_campaign=bio`
+
 ## Live site
 
 The site is live on GitHub Pages at https://heresbysivan.com/. A change pushed to the `main` branch goes online
