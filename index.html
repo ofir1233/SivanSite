@@ -519,20 +519,24 @@
 </a>
 
 <!-- Newsletter popup: texts and the Brevo form address are set in site.js (NEWSLETTER). It never shows while formUrl is empty. -->
+<div class="nl-backdrop" hidden></div>
 <aside class="nl" role="dialog" aria-labelledby="nl-title" aria-describedby="nl-text" hidden>
   <button class="nl-close" type="button" aria-label="סגירה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  <p class="eyebrow">ניוזלטר הסטודיו</p>
-  <h2 id="nl-title" class="nl-title"></h2>
-  <p id="nl-text" class="nl-text"></p>
-  <form class="nl-form" novalidate>
-    <label class="sr-only" for="nl-email">כתובת מייל</label>
-    <input id="nl-email" name="EMAIL" type="email" autocomplete="email" inputmode="email" placeholder="כתובת המייל שלך" required dir="ltr">
-    <label class="nl-consent"><input name="OPT_IN" type="checkbox" value="1" required> <span>אני מסכים/ה לקבל מסטודיו חרס מיילים עם מועדי סדנאות והטבות (דבר פרסומת). אפשר להסיר בכל רגע.</span></label>
-    <!-- leave empty: a hidden field that only spam bots fill in -->
-    <input class="nl-trap" name="email_address_check" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <button class="btn" type="submit"></button>
-    <p class="nl-msg" role="status" aria-live="polite"></p>
-  </form>
+  <figure class="nl-photo"><picture><source srcset="images/studio/popup-bowls.webp" type="image/webp"><img src="images/studio/popup-bowls.jpg" alt="" width="900" height="503" loading="lazy"></picture></figure>
+  <div class="nl-body">
+    <p class="eyebrow">ניוזלטר הסטודיו</p>
+    <h2 id="nl-title" class="nl-title"></h2>
+    <p id="nl-text" class="nl-text"></p>
+    <form class="nl-form" novalidate>
+      <label class="sr-only" for="nl-email">כתובת מייל</label>
+      <input id="nl-email" name="EMAIL" type="email" autocomplete="email" inputmode="email" placeholder="כתובת המייל שלך" required dir="ltr">
+      <label class="nl-consent"><input name="OPT_IN" type="checkbox" value="1" required> <span>אני מסכים/ה לקבל מסטודיו חרס מיילים עם מועדי סדנאות והטבות (דבר פרסומת). אפשר להסיר בכל רגע.</span></label>
+      <!-- leave empty: a hidden field that only spam bots fill in -->
+      <input class="nl-trap" name="email_address_check" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" type="submit"></button>
+      <p class="nl-msg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
 </aside>
 
 <dialog class="lightbox" aria-label="תמונות מהסטודיו">

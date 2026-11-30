@@ -243,6 +243,7 @@ if (lightbox && lightbox.showModal) {
 // Newsletter popup: one email field and a consent box (the Israeli spam law asks for consent in advance).
 // The address goes to the Brevo form in NEWSLETTER.formUrl, and Brevo sends the confirmation email.
 const nl = document.querySelector(".nl");
+const nlBackdrop = document.querySelector(".nl-backdrop");
 const nlPreview = new URLSearchParams(location.search).has("nl-preview");
 if (nl && (NEWSLETTER.formUrl || nlPreview)) {
   const DAY = 864e5;
@@ -258,13 +259,18 @@ if (nl && (NEWSLETTER.formUrl || nlPreview)) {
     if (shown || contacted || nav.classList.contains("open") || (lightbox && lightbox.open)) return;
     shown = true;
     nl.hidden = false;
+    nlBackdrop.hidden = false;
     requestAnimationFrame(() => nl.classList.add("in"));
+    // On a computer it opens in the middle of the screen, so the email field gets the focus.
+    // On a phone it is a sheet at the bottom, and the keyboard should not jump up by itself.
+    if (!phoneQuery.matches) form.EMAIL.focus({ preventScroll: true });
     track("popup_view", { popup: "newsletter" });
     removeEventListener("scroll", onScroll);
   };
   const close = () => {
     nl.classList.remove("in");
     nl.hidden = true;
+    nlBackdrop.hidden = true;
     store.set("nl-closed", String(Date.now()));
   };
   const onScroll = () => {
@@ -274,6 +280,7 @@ if (nl && (NEWSLETTER.formUrl || nlPreview)) {
   // Someone who already tapped WhatsApp or the phone is on their way: no popup for them.
   document.addEventListener("click", e => { if (e.target.closest("[data-wa], a[href*='wa.me'], a[href^='tel:']")) contacted = true; });
   nl.querySelector(".nl-close").addEventListener("click", close);
+  nlBackdrop.addEventListener("click", close);
   nl.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
   form.addEventListener("submit", async e => {
     e.preventDefault();
