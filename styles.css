@@ -591,7 +591,7 @@ nav a { font-weight: 500; }
    Announcement bar (top) and newsletter popup. Texts live in site.js.
    ========================================================================== */
 .promo { background: var(--brown); color: #faf6ef; font-size: 15px; line-height: 1.4; --ring: #f0c9a4; }
-.promo[hidden], .nl[hidden], .nl-form [hidden] { display: none; }
+.promo[hidden], .nl[hidden], .nl-backdrop[hidden], .nl-form [hidden] { display: none; }
 .promo-row { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; position: relative; padding-inline: 36px; }
 .promo-link { text-decoration: none; padding: 8px 0; text-align: center; }
 .promo-cta { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; color: #f0c9a4; white-space: nowrap; }
@@ -599,13 +599,20 @@ nav a { font-weight: 500; }
 .promo-close, .nl-close { position: absolute; inset-inline-end: 0; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; padding: 9px;
   border: 0; background: transparent; color: inherit; cursor: pointer; border-radius: 50%; }
 .promo-close svg, .nl-close svg { width: 100%; height: 100%; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; }
-.nl { position: fixed; z-index: 30; inset-inline-end: 20px; bottom: 84px; width: min(400px, calc(100% - 40px));
-  background: var(--cream); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 28px 26px 22px;
-  box-shadow: 0 18px 50px rgba(46, 38, 33, .28); opacity: 0; transform: translateY(16px); transition: opacity .3s, transform .3s; }
-.nl.in { opacity: 1; transform: none; }
+/* Newsletter popup. On a computer: a window in the middle of the screen with a studio photo beside the form
+   (centered popups convert best there). On a phone: a sheet at the bottom with a short photo strip, never a full
+   screen, as Google asks (it should not hide the page's content). */
+.nl-backdrop { position: fixed; inset: 0; z-index: 29; background: rgba(30, 22, 18, .5); }
+.nl { position: fixed; z-index: 30; left: 50%; top: 50%; width: min(780px, calc(100% - 48px)); max-height: calc(100% - 48px); overflow: auto;
+  display: grid; grid-template-columns: 1fr 1.2fr; background: var(--cream); color: var(--ink); border-radius: 10px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .35); opacity: 0; transform: translate(-50%, -46%); transition: opacity .3s, transform .3s; }
+.nl.in { opacity: 1; transform: translate(-50%, -50%); }
+.nl-photo { margin: 0; }
+.nl-photo img { width: 100%; height: 100%; min-height: 100%; object-fit: cover; object-position: 50% 20%; }
+.nl-body { padding: 36px 34px 28px; }
 .nl .eyebrow { margin-bottom: 6px; }
-.nl-close { top: 18px; inset-inline-end: 10px; transform: none; color: var(--muted); }
-.nl-title { font-size: 27px; margin-bottom: 8px; padding-inline-end: 24px; }
+.nl-close { top: 12px; inset-inline-end: 12px; transform: none; z-index: 1; color: var(--brown); background: rgba(250, 246, 239, .92); }
+.nl-title { font-size: 30px; margin-bottom: 8px; padding-inline-end: 24px; }
 .nl-text { color: var(--muted); font-size: 16px; line-height: 1.6; }
 .nl-form { display: grid; gap: 12px; margin-top: 6px; }
 .nl-form input[type=email] { width: 100%; min-height: 48px; padding: 10px 14px; font: inherit; font-size: 16px; border: 1px solid #cdbba5;
@@ -619,13 +626,17 @@ nav a { font-weight: 500; }
 @media (max-width: 600px) {
   .promo { font-size: 13.5px; }
   .promo-row { padding-inline: 4px 32px; }
-  /* on phones the popup is a sheet at the bottom of the screen, not a box over the content */
-  .nl { inset-inline: 0; bottom: 0; width: 100%; border-radius: 14px 14px 0 0; border-bottom: 0; padding: 22px 20px calc(18px + env(safe-area-inset-bottom)); }
+  .nl-backdrop { display: none; }
+  .nl { left: 0; right: 0; top: auto; bottom: 0; width: 100%; max-height: 92%; grid-template-columns: 1fr; border-radius: 14px 14px 0 0;
+    transform: translateY(16px); }
+  .nl.in { transform: none; }
+  .nl-photo img { height: 84px; min-height: 0; object-position: 50% 22%; }
+  .nl-body { padding: 18px 20px calc(16px + env(safe-area-inset-bottom)); }
   .nl-title { font-size: 23px; }
   .nl-text { font-size: 15px; margin-bottom: 8px; }
 }
-@media (prefers-reduced-motion: reduce) { .nl { transition: none; transform: none; } }
-@media print { .promo, .nl { display: none !important; } }
+@media (prefers-reduced-motion: reduce) { .nl { transition: none; } }
+@media print { .promo, .nl, .nl-backdrop { display: none !important; } }
 
 /* gift voucher strip (under the four offers) and the "for businesses" section */
 .voucher { flex-direction: row; margin-top: 24px; background: #f3e6d6; }
