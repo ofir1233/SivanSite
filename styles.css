@@ -84,7 +84,7 @@ nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px
 
 /* a slow ribbon of what happens in the studio, right under the opening */
 .marquee { overflow: hidden; background: var(--clay-dark); color: #f7e7d3; padding: 14px 0; border-block: 1px solid rgba(255, 255, 255, .08); }
-.marquee-track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
+.marquee-track { display: flex; width: max-content; animation: marquee 76s linear infinite; }
 .marquee span { display: inline-flex; align-items: center; gap: 28px; padding-inline-end: 28px; white-space: nowrap;
                 font: 500 20px/1.2 var(--serif); }
 .marquee span::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #e0b48f; }
