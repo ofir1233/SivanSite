@@ -285,7 +285,7 @@ details p a { color: var(--clay-dark); font-weight: 700; }
 .contact-grid:has(.contact-photo) { grid-template-columns: minmax(220px, .7fr) 1fr 1fr; gap: 48px; }
 .contact-photo { margin: 0; padding: 10px 10px 12px; background: #fff; border-radius: 18px; transform: rotate(2deg);
                  box-shadow: 0 24px 50px rgba(0, 0, 0, .3); }
-.contact-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 74% 50%; border-radius: 10px; }
+.contact-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; border-radius: 10px; }
 @media (max-width: 1180px) and (min-width: 901px) {
   .contact-grid:has(.contact-photo) { grid-template-columns: 260px 1fr; }
   .contact-side { grid-column: 1 / -1; }
