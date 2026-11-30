@@ -13,6 +13,29 @@ const WHATSAPP = "972509809049"; // 050-9809049 in international format
 // Google Analytics 4: paste the Measurement ID between the quotes, for example "G-AB12CD34EF".
 // While it is empty, nothing is loaded and nothing is tracked.
 const GA4_ID = "G-BEPMNPRQSJ";
+
+// Announcement bar at the very top. Set to null to hide it.
+// id: change it whenever the text changes, so visitors who closed the old one see the new one.
+// wa: the ready WhatsApp message that the bar opens (&#10; is not needed here, use \n for a new line).
+const PROMO_BAR = {
+  id: "b2b-gifts-1",
+  text: "מתנה לעובדים שנוצרה בידיים: קרמיקה בהתאמה אישית לעסקים, מ-10 יחידות",
+  cta: "לפרטים ←",
+  wa: "היי סיוון, הגעתי מהאתר ואשמח לפרטים על כלי קרמיקה בהתאמה אישית לעסק.\nשם החברה:\nכמה יחידות בערך:\nלמתי צריך:",
+};
+
+// Newsletter popup. It stays off until formUrl holds the address of the Brevo signup form
+// (Brevo > Forms > your form > Share > the form's action address, it starts with https://...sibforms.com/serve/).
+// To preview it before that, open the site with ?nl-preview at the end of the address.
+const NEWSLETTER = {
+  formUrl: "",
+  title: "הסדנה הראשונה שלך, עם מתנה מאיתנו",
+  text: "הצטרפו לרשימת הסטודיו: מועדי סדנאות חדשים לפני כולם, והטבה לסדנה הראשונה ישר למייל.",
+  button: "אני רוצה להצטרף",
+  thanks: "תודה! שלחתי לך מייל לאישור ההרשמה. ההטבה תגיע מיד אחרי האישור.",
+  delaySeconds: 8,     // shows after this many seconds, or when the visitor scrolls half the page
+  quietDays: 14,       // a visitor who closed it does not see it again for this many days
+};
 // ---------------------------------------------------------------------------
 
 // ---- Analytics ------------------------------------------------------------
@@ -29,6 +52,7 @@ if (GA4_ID) {
 const track = (name, params = {}) => { if (GA4_ID) gtag("event", name, params); };
 // Where on the page a link was clicked: the section id, or header / footer / floating button.
 const placeOf = el => el.closest(".wa-float") ? "floating_button"
+  : el.closest(".promo") ? "promo_bar"
   : el.closest(".top") ? "header" : el.closest(".foot") ? "footer"
   : el.closest(".offer[id]")?.id || el.closest("section[id]")?.id || "page";
 
@@ -38,6 +62,25 @@ document.querySelectorAll("[data-price]").forEach(el => {
   const price = PRICES[el.dataset.price];
   el.textContent = price ? `מחיר: ${price}` : "מחיר לפי בקשה";
 });
+
+// Announcement bar: filled from PROMO_BAR, and stays closed for a visitor who closed it.
+const store = {
+  get: k => { try { return localStorage.getItem(k); } catch { return null; } },
+  set: (k, v) => { try { localStorage.setItem(k, v); } catch {} },
+};
+const promo = document.querySelector(".promo");
+if (promo && PROMO_BAR && store.get("promo-closed") !== PROMO_BAR.id) {
+  promo.querySelector(".promo-text").textContent = PROMO_BAR.text;
+  promo.querySelector(".promo-cta").textContent = PROMO_BAR.cta;
+  const promoLink = promo.querySelector(".promo-link");
+  if (PROMO_BAR.wa) promoLink.dataset.wa = PROMO_BAR.wa;
+  promoLink.addEventListener("click", () => track("promo_bar_click", { promo_id: PROMO_BAR.id }));
+  promo.querySelector(".promo-close").addEventListener("click", () => {
+    promo.hidden = true;
+    store.set("promo-closed", PROMO_BAR.id);
+  });
+  promo.hidden = false;
+}
 
 // "How did you hear about us?" in the contact section: the answer is added to every WhatsApp message.
 let heardFrom = "";
@@ -193,4 +236,67 @@ if (lightbox && lightbox.showModal) {
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(dx > 0 ? at + 1 : at - 1);
   }, { passive: true });
   lightbox.addEventListener("close", () => { if (opener) opener.focus(); });
+}
+
+// Newsletter popup: one email field and a consent box (the Israeli spam law asks for consent in advance).
+// The address goes to the Brevo form in NEWSLETTER.formUrl, and Brevo sends the confirmation email.
+const nl = document.querySelector(".nl");
+const nlPreview = new URLSearchParams(location.search).has("nl-preview");
+if (nl && (NEWSLETTER.formUrl || nlPreview)) {
+  const DAY = 864e5;
+  const closedAt = Number(store.get("nl-closed")) || 0;
+  const done = store.get("nl-joined") === "1";
+  const form = nl.querySelector(".nl-form");
+  const msg = nl.querySelector(".nl-msg");
+  nl.querySelector(".nl-title").textContent = NEWSLETTER.title;
+  nl.querySelector(".nl-text").textContent = NEWSLETTER.text;
+  form.querySelector("button[type=submit]").textContent = NEWSLETTER.button;
+  let shown = false, contacted = false;
+  const open = () => {
+    if (shown || contacted || nav.classList.contains("open") || (lightbox && lightbox.open)) return;
+    shown = true;
+    nl.hidden = false;
+    requestAnimationFrame(() => nl.classList.add("in"));
+    track("popup_view", { popup: "newsletter" });
+    removeEventListener("scroll", onScroll);
+  };
+  const close = () => {
+    nl.classList.remove("in");
+    nl.hidden = true;
+    store.set("nl-closed", String(Date.now()));
+  };
+  const onScroll = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    if (max > 0 && scrollY / max > 0.5) open();
+  };
+  // Someone who already tapped WhatsApp or the phone is on their way: no popup for them.
+  document.addEventListener("click", e => { if (e.target.closest("[data-wa], a[href*='wa.me'], a[href^='tel:']")) contacted = true; });
+  nl.querySelector(".nl-close").addEventListener("click", close);
+  nl.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const email = form.EMAIL.value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.textContent = "נראה שחסר משהו בכתובת המייל."; form.EMAIL.focus(); return; }
+    if (!form.OPT_IN.checked) { msg.textContent = "כדי להצטרף צריך לסמן את תיבת ההסכמה."; form.OPT_IN.focus(); return; }
+    if (form.email_address_check.value) return; // a bot
+    if (!NEWSLETTER.formUrl) { msg.textContent = "תצוגה מקדימה: הטופס עוד לא מחובר ל-Brevo, אז לא נשלח כלום."; return; }
+    const data = new URLSearchParams({ EMAIL: email, OPT_IN: "1", email_address_check: "", locale: "he" });
+    form.querySelector("button[type=submit]").disabled = true;
+    try {
+      // Brevo does not let the site read its answer (no-cors), so a sent request counts as success.
+      await fetch(NEWSLETTER.formUrl, { method: "POST", mode: "no-cors", body: data });
+      [...form.children].forEach(el => { if (el !== msg) el.hidden = true; });
+      msg.textContent = NEWSLETTER.thanks;
+      store.set("nl-joined", "1");
+      track("newsletter_signup", { method: "popup" });
+      track("generate_lead", { method: "newsletter", link_location: "newsletter_popup" });
+    } catch {
+      msg.textContent = "משהו השתבש בשליחה. אפשר לנסות שוב, או לכתוב לי בוואטסאפ.";
+      form.querySelector("button[type=submit]").disabled = false;
+    }
+  });
+  if (nlPreview || (!done && Date.now() - closedAt > NEWSLETTER.quietDays * DAY)) {
+    setTimeout(open, (nlPreview ? 1 : NEWSLETTER.delaySeconds) * 1000);
+    addEventListener("scroll", onScroll, { passive: true });
+  }
 }
