@@ -25,6 +25,17 @@ Then open http://127.0.0.1:8780
 - **Phone / WhatsApp number:** `WHATSAPP` in `site.js`, and in `index.html` search for `9049` and change the number in every match (call links, the visible number and the Google block at the top, each written a little differently).
 - **WhatsApp messages:** the ready text of each button is its `data-wa` in `index.html`; `&#10;` starts a new line.
 
+## Announcement bar and newsletter
+
+- **Announcement bar (the thin line at the top):** `PROMO_BAR` in `site.js` holds its text, the link words and the WhatsApp message it opens.
+  Change `id` whenever you change the text, so visitors who closed the old one see the new one. `PROMO_BAR = null` hides it.
+- **Newsletter popup:** `NEWSLETTER` in `site.js`. It stays off until `formUrl` holds the address of the Brevo signup form.
+  To see it before that, open the site with `?nl-preview` at the end of the address. It shows after 8 seconds or half a page of scrolling,
+  never to someone who already tapped WhatsApp or the phone, and not again for 14 days after it was closed.
+- **Spam law:** the consent box is not ticked in advance, and Brevo should be set to double opt-in. Every newsletter needs the word
+  "פרסומת" at the start of its subject, the studio's name and address, and an unsubscribe link.
+- **Events sent:** `promo_bar_click`, `popup_view`, `newsletter_signup` (mark it as a key event in GA4), and `generate_lead` with `method: newsletter`.
+
 ## Analytics and Google
 
 - **Google Analytics 4:** paste the Measurement ID (looks like `G-AB12CD34EF`) into `GA4_ID` at the top of `site.js`.
