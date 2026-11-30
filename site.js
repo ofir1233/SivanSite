@@ -109,6 +109,8 @@ document.addEventListener("click", e => {
   } else if (link.protocol === "tel:") {
     track("phone_click", { link_location: where });
     track("generate_lead", { method: "phone", link_location: where });
+  } else if (link.matches(".google-reviews")) {
+    track("google_reviews_click", { link_location: where });
   }
 });
 
