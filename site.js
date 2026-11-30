@@ -28,7 +28,7 @@ const PROMO_BAR = {
 // (Brevo > Forms > your form > Share > the form's action address, it starts with https://...sibforms.com/serve/).
 // To preview it before that, open the site with ?nl-preview at the end of the address.
 const NEWSLETTER = {
-  formUrl: "",
+  formUrl: "https://e2f024a9.sibforms.com/serve/MUIFACo7NFSdCNCHZ3rk6sQV0JHyjYeGvaZF7pnHgfZtLRMMpwtYcQDZXjj-jtkwSlRVcOp9MxWYikwP02KWb1YDUDSCN4LD8BcYimBfo1zS37nDsoceui7lYl0vlFAado_MN3a6fYa3019NjrGUJnftmnac7u--vugPx_WqpbT4We6CScCK9rNezBslwd7__eeYOT_I32W58cTwHw==",
   title: "10% הנחה על הסדנה הראשונה שלך",
   text: "הצטרפו לרשימת הסטודיו וקבלו למייל קוד של 10% הנחה לסדנה הראשונה, וגם מועדי סדנאות חדשים לפני כולם.",
   button: "אני רוצה להצטרף",
@@ -280,7 +280,7 @@ if (nl && (NEWSLETTER.formUrl || nlPreview)) {
     if (!form.OPT_IN.checked) { msg.textContent = "כדי להצטרף צריך לסמן את תיבת ההסכמה."; form.OPT_IN.focus(); return; }
     if (form.email_address_check.value) return; // a bot
     if (!NEWSLETTER.formUrl) { msg.textContent = "תצוגה מקדימה: הטופס עוד לא מחובר ל-Brevo, אז לא נשלח כלום."; return; }
-    const data = new URLSearchParams({ EMAIL: email, OPT_IN: "1", email_address_check: "", locale: "he" });
+    const data = new URLSearchParams({ EMAIL: email, email_address_check: "", locale: "he", html_type: "simple" });
     form.querySelector("button[type=submit]").disabled = true;
     try {
       // Brevo does not let the site read its answer (no-cors), so a sent request counts as success.
