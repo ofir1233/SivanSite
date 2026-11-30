@@ -674,11 +674,11 @@ nav a { font-weight: 500; }
 }
 
 /* ==========================================================================
-   Trial: Secular One for all text on the site.
+   Trial: Secular One for headings and quotes, Rubik (same geometric feel, real weights) for body text, nav and buttons.
    Secular One has a single weight, so headings use 400 to avoid fake bold.
    ========================================================================== */
 :root { --display: "Secular One", "Assistant", "Segoe UI", Arial, sans-serif;
-        --sans: var(--display); --serif: var(--display); }
+        --sans: "Rubik", "Assistant", "Segoe UI", Arial, sans-serif; --serif: var(--display); }
 /* one weight only: never fake a bold */
 html { font-synthesis: none; }
 body { letter-spacing: 0; }
@@ -689,3 +689,5 @@ h1, h2, h3, .hero-copy h1, summary, .step-list b, .sign b, .ig-text b,
 h1, h2, .hero-copy h1 { letter-spacing: -.02em; word-spacing: -.03em; }
 h2 { line-height: 1.1; }
 .hero-copy h1 { line-height: 1.02; }
+/* quotes read as text, not headings: Rubik medium */
+.about-quote p, .voice blockquote p, .about-motto { font-family: var(--sans); font-weight: 500; }
