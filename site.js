@@ -10,7 +10,27 @@ const PRICES = {
   couples: null,    // סדנת אובניים לשניים
 };
 const WHATSAPP = "972509809049"; // 050-9809049 in international format
+// Google Analytics 4: paste the Measurement ID between the quotes, for example "G-AB12CD34EF".
+// While it is empty, nothing is loaded and nothing is tracked.
+const GA4_ID = "";
 // ---------------------------------------------------------------------------
+
+// ---- Analytics ------------------------------------------------------------
+window.dataLayer = window.dataLayer || [];
+function gtag() { dataLayer.push(arguments); }
+if (GA4_ID) {
+  const tag = document.createElement("script");
+  tag.async = true;
+  tag.src = `https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`;
+  document.head.append(tag);
+  gtag("js", new Date());
+  gtag("config", GA4_ID);
+}
+const track = (name, params = {}) => { if (GA4_ID) gtag("event", name, params); };
+// Where on the page a link was clicked: the section id, or header / footer / floating button.
+const placeOf = el => el.closest(".wa-float") ? "floating_button"
+  : el.closest(".top") ? "header" : el.closest(".foot") ? "footer"
+  : el.closest(".offer[id]")?.id || el.closest("section[id]")?.id || "page";
 
 document.documentElement.classList.add("js");
 
@@ -19,9 +39,36 @@ document.querySelectorAll("[data-price]").forEach(el => {
   el.textContent = price ? `מחיר: ${price}` : "מחיר לפי בקשה";
 });
 
+// "How did you hear about us?" in the contact section: the answer is added to every WhatsApp message.
+let heardFrom = "";
+const waText = el => heardFrom ? `${el.dataset.wa}\nשמעתי עלייך דרך: ${heardFrom}` : el.dataset.wa;
+const setWaLinks = () => document.querySelectorAll("[data-wa]").forEach(el => {
+  el.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(waText(el))}`;
+});
+document.querySelectorAll("input[name='heard-from']").forEach(input => input.addEventListener("change", () => {
+  heardFrom = input.value;
+  setWaLinks();
+  track("heard_about_us", { source: heardFrom });
+}));
+setWaLinks();
+
+// Clicks on WhatsApp and phone links are counted in Google Analytics (with where on the page they were).
+// Both also send generate_lead, which can be marked as a key event (conversion) in GA4.
+document.addEventListener("click", e => {
+  const link = e.target.closest("a[href]");
+  if (!link) return;
+  const where = placeOf(link);
+  if (link.matches("[data-wa], a[href*='wa.me']")) {
+    track("whatsapp_click", { link_location: where, heard_from: heardFrom || "not_answered" });
+    track("generate_lead", { method: "whatsapp", link_location: where });
+  } else if (link.protocol === "tel:") {
+    track("phone_click", { link_location: where });
+    track("generate_lead", { method: "phone", link_location: where });
+  }
+});
+
 // Every button with data-wa opens WhatsApp with a ready message.
 document.querySelectorAll("[data-wa]").forEach(el => {
-  el.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(el.dataset.wa)}`;
   el.target = "_blank";
   el.rel = "noopener";
   // Screen readers hear that the button opens WhatsApp when its text does not say so.

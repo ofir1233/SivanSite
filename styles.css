@@ -270,6 +270,17 @@ details p a { color: var(--clay-dark); font-weight: 700; }
 .contact .eyebrow { color: #e0b48f; }
 .contact .lead { color: #d9ccb6; }
 .contact .btn-ghost { color: #fff; border-color: #f3ead7; }
+/* "How did you hear about us?" choices in the contact section */
+.heard { border: 0; margin: 22px 0 0; padding: 0; min-width: 0; }
+.heard legend { padding: 0; margin-bottom: 10px; font-weight: 600; color: #fff; }
+.heard-options { display: flex; flex-wrap: wrap; gap: 10px; }
+.heard label { position: relative; cursor: pointer; }
+.heard input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.heard span { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border: 1.5px solid rgba(243, 234, 215, .5);
+  border-radius: 999px; color: #f3ead7; font-size: 16px; transition: background .2s, border-color .2s; }
+.heard label:hover span { border-color: #f3ead7; }
+.heard input:checked + span { background: #f3ead7; border-color: #f3ead7; color: var(--brown); font-weight: 700; }
+.heard input:focus-visible + span { outline: 3px solid var(--ring); outline-offset: 3px; }
 .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
 .contact-grid:has(.contact-photo) { grid-template-columns: minmax(220px, .7fr) 1fr 1fr; gap: 48px; }
 .contact-photo { margin: 0; padding: 10px 10px 12px; background: #fff; border-radius: 18px; transform: rotate(2deg);
