@@ -562,6 +562,10 @@ nav a { font-weight: 500; }
    hairlines only, no cards, quote marks, stars or avatars. Grows from 2 to 6 quotes by adding
    <figure class="voice"> markup only: 2 or 4 → two columns, 3, 5 or 6 → three. */
 .voices { --voice-gap: clamp(28px, 3.4vw, 48px); padding: 112px 0; border-bottom: 1px solid var(--line); }
+.voices-more { margin-top: 48px; text-align: center; }
+.google-reviews { display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px; border: 1px solid var(--line); border-radius: 999px; color: inherit; text-decoration: none; font-weight: 600; transition: border-color .2s, background .2s; }
+.google-reviews:hover, .google-reviews:focus-visible { border-color: var(--clay); background: rgba(168,85,47,.06); }
+.google-reviews .stars { color: #e3a008; letter-spacing: 2px; font-size: 15px; }
 .voices-list { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 48px; }
 .voice { margin: 0; padding: 28px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; }
 .voice blockquote { margin: 0; flex: 1; }
