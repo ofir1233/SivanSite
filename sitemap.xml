@@ -3,12 +3,46 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://heresbysivan.com/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <image:image><image:loc>https://heresbysivan.com/images/og-image.jpg</image:loc></image:image>
     <image:image><image:loc>https://heresbysivan.com/images/sivan-studio.jpg</image:loc></image:image>
     <image:image><image:loc>https://heresbysivan.com/images/studio/room.jpg</image:loc></image:image>
     <image:image><image:loc>https://heresbysivan.com/images/studio/wheel-corner.jpg</image:loc></image:image>
     <image:image><image:loc>https://heresbysivan.com/images/studio/plates.jpg</image:loc></image:image>
     <image:image><image:loc>https://heresbysivan.com/images/studio/offer-couples.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://heresbysivan.com/couples.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://heresbysivan.com/images/studio/offer-couples.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://heresbysivan.com/birthday.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://heresbysivan.com/images/studio/offer-events.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://heresbysivan.com/team.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://heresbysivan.com/images/studio/team-evening.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://heresbysivan.com/bachelorette.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://heresbysivan.com/images/studio/painting.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://heresbysivan.com/beginners.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://heresbysivan.com/images/studio/offer-workshop.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://heresbysivan.com/gift-voucher.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://heresbysivan.com/images/studio/gift-bags.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://heresbysivan.com/en.html</loc>
+    <lastmod>2026-12-01</lastmod>
   </url>
 </urlset>

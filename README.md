@@ -58,3 +58,10 @@ The site is live on GitHub Pages at https://heresbysivan.com/. A change pushed t
 within a few minutes, and browsers may keep showing the old version for up to 10 minutes, so reload (or open a private window)
 to check. A custom domain (for example `sivan-ceramics.co.il`) can be connected in the repository's Pages settings; then change
 the three full addresses at the top of `index.html` (canonical, og:url and og:image).
+
+## Workshop pages (for Google and AI search)
+
+Each workshop has its own page, so Google and AI assistants find the studio when people search for a specific thing ("סדנת אובניים לזוג", "יום הולדת קרמיקה", "שובר מתנה סדנת קרמיקה"):
+`couples.html`, `beginners.html`, `birthday.html`, `bachelorette.html`, `team.html`, `gift-voucher.html`, and `en.html` in English.
+They share `landing.css` (look) and `landing.js` (Google Analytics clicks). Each page has its questions written twice: in the visible list and in the block at the top (`FAQPage`). Change both.
+When prices are decided, add them to these pages too: AI assistants answer "how much does it cost" from pages that state a price.
