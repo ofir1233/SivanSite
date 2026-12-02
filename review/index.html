@@ -4,15 +4,46 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>בקשת ביקורת · סטודיו חרס</title>
-<!-- Sivan's page for sending Google-review requests over WhatsApp after a workshop (Google Apps Script web app, PIN-protected). -->
-<meta http-equiv="refresh" content="0; url=https://script.google.com/macros/s/AKfycbyRZuwEbu6c8jtPYqva6n7Gs8yWCnOOFMoQ1Eb-vxxsnwb_oAd6B-jn06l4JZwp4Atx2A/exec">
+<title>אזור אישי · סטודיו חרס</title>
+<!-- Personal area: Sivan's WhatsApp review-request page (Google Apps Script web app, Google sign-in).
+     On Android, Samsung Internet and in-app browsers can't show Google's one-time permission pop-up
+     (it gets stuck on about:blank), so there we hand the link to Chrome. -->
+<noscript><meta http-equiv="refresh" content="0; url=https://script.google.com/macros/s/AKfycbyRZuwEbu6c8jtPYqva6n7Gs8yWCnOOFMoQ1Eb-vxxsnwb_oAd6B-jn06l4JZwp4Atx2A/exec"></noscript>
 <style>
-  body { margin:0; min-height:100vh; display:grid; place-items:center; background:#FAF6EF; color:#2E2621; font:16px/1.6 system-ui, sans-serif; text-align:center; }
-  a { color:#A8552F; font-weight:600; }
+  body { margin:0; min-height:100vh; display:grid; place-items:center; background:#FAF6EF; color:#2E2621; font:17px/1.6 system-ui, sans-serif; text-align:center; padding:24px; box-sizing:border-box; }
+  a.btn { display:inline-block; margin-top:14px; background:#A8552F; color:#fff; text-decoration:none; font-weight:700; border-radius:14px; padding:14px 22px; }
+  a.alt { display:block; margin-top:12px; color:#6B6058; font-size:14px; }
+  .hide { display:none; }
 </style>
 </head>
 <body>
-  <p>פותח את עמוד בקשת הביקורת...<br><a href="https://script.google.com/macros/s/AKfycbyRZuwEbu6c8jtPYqva6n7Gs8yWCnOOFMoQ1Eb-vxxsnwb_oAd6B-jn06l4JZwp4Atx2A/exec">לחיצה כאן אם זה לא קורה לבד</a></p>
+  <div>
+    <p id="msg">פותח את האזור האישי...</p>
+    <div id="chromeBox" class="hide">
+      <a class="btn" id="chromeBtn" href="#">פתיחה בכרום</a>
+      <a class="alt" id="directLink" href="#">להמשיך בדפדפן הזה</a>
+    </div>
+    <a class="alt" id="fallback" href="https://script.google.com/macros/s/AKfycbyRZuwEbu6c8jtPYqva6n7Gs8yWCnOOFMoQ1Eb-vxxsnwb_oAd6B-jn06l4JZwp4Atx2A/exec">לחיצה כאן אם זה לא קורה לבד</a>
+  </div>
+<script>
+  (function () {
+    var target = 'https://script.google.com/macros/s/AKfycbyRZuwEbu6c8jtPYqva6n7Gs8yWCnOOFMoQ1Eb-vxxsnwb_oAd6B-jn06l4JZwp4Atx2A/exec';
+    var ua = navigator.userAgent || '';
+    var android = /Android/i.test(ua);
+    var badBrowser = /SamsungBrowser|; wv\)|FBAN|FBAV|Instagram|WhatsApp|Line\/|MiuiBrowser|HuaweiBrowser/i.test(ua);
+    if (android && badBrowser) {
+      var intent = 'intent://' + target.replace(/^https:\/\//, '') +
+        '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(target) + ';end';
+      document.getElementById('msg').textContent = 'האזור האישי עובד הכי טוב בכרום.';
+      document.getElementById('chromeBtn').href = intent;
+      document.getElementById('directLink').href = target;
+      document.getElementById('chromeBox').className = '';
+      document.getElementById('fallback').className = 'hide';
+      location.href = intent;
+    } else {
+      location.replace(target);
+    }
+  })();
+</script>
 </body>
 </html>
