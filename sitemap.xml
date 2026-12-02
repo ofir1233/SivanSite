@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://heresbysivan.com/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <image:image><image:loc>https://heresbysivan.com/images/og-image.jpg</image:loc></image:image>
     <image:image><image:loc>https://heresbysivan.com/images/sivan-studio.jpg</image:loc></image:image>
     <image:image><image:loc>https://heresbysivan.com/images/studio/room.jpg</image:loc></image:image>
@@ -13,7 +13,7 @@
   </url>
   <url>
     <loc>https://heresbysivan.com/couples.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <image:image><image:loc>https://heresbysivan.com/images/studio/offer-couples.jpg</image:loc></image:image>
   </url>
   <url>
@@ -38,11 +38,21 @@
   </url>
   <url>
     <loc>https://heresbysivan.com/gift-voucher.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <image:image><image:loc>https://heresbysivan.com/images/studio/gift-bags.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://heresbysivan.com/en.html</loc>
     <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://heresbysivan.com/beer-sheva.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <image:image><image:loc>https://heresbysivan.com/images/studio/shelves.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://heresbysivan.com/wheel-vs-handbuilding.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <image:image><image:loc>https://heresbysivan.com/images/studio/carving.jpg</image:loc></image:image>
   </url>
 </urlset>

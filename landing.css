@@ -27,3 +27,5 @@
   .landing-hero { grid-template-columns: 1fr; gap: 24px; }
   .landing-photo { order: -1; }
 }
+.landing-body ul { color: var(--muted); padding-inline-start: 1.2em; margin: 0 0 1em; }
+.landing-body li { margin: 6px 0; }
