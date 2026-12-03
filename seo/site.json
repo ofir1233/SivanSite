@@ -1,0 +1,34 @@
+{
+  "base_url": "https://heresbysivan.com/",
+  "phone_display": "050-9809049",
+  "phone_tel": "+972509809049",
+  "whatsapp": "972509809049",
+  "google_reviews": "https://www.google.com/search?kgmid=/g/11xm25z6t9",
+  "waze": "https://waze.com/ul?q=%D7%A6%D7%A7%D7%9C%D7%92%2013%20%D7%9E%D7%99%D7%AA%D7%A8&navigate=yes",
+  "brand": "סטודיו חרס",
+  "footer_links": [
+    ["couples.html", "סדנה לזוגות"],
+    ["pottery-wheel.html", "סדנת אובניים"],
+    ["birthday.html", "יום הולדת קרמיקה"],
+    ["team.html", "גיבוש וערב צוות"],
+    ["bachelorette.html", "מסיבת רווקות"],
+    ["beginners.html", "סדנה וחוג למתחילים"],
+    ["gift-voucher.html", "שובר מתנה"],
+    ["beer-sheva.html", "סדנת קרמיקה באזור באר שבע"],
+    ["wheel-vs-handbuilding.html", "אובניים או פיסול ביד?"],
+    ["first-workshop.html", "מדריך לסדנה ראשונה"],
+    ["en.html", "English"]
+  ],
+  "handmade_pages": {
+    "index.html": "סדנת קרמיקה מיתר",
+    "couples.html": "סדנת אובניים לזוג",
+    "birthday.html": "יום הולדת קרמיקה",
+    "team.html": "גיבוש בסדנת קרמיקה",
+    "bachelorette.html": "מסיבת רווקות קרמיקה",
+    "beginners.html": "סדנת קרמיקה למתחילים",
+    "gift-voucher.html": "שובר מתנה לסדנת קרמיקה",
+    "beer-sheva.html": "סדנת קרמיקה באר שבע",
+    "wheel-vs-handbuilding.html": "אובניים או פיסול ביד",
+    "en.html": "pottery workshop Beer Sheva"
+  }
+}

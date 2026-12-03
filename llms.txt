@@ -36,6 +36,10 @@
 - [סדנת קרמיקה באזור באר שבע, עומר ולהבים](https://heresbysivan.com/beer-sheva.html)
 - [אובניים או פיסול ביד: מה ההבדל](https://heresbysivan.com/wheel-vs-handbuilding.html)
 - [English: pottery workshops near Be'er Sheva](https://heresbysivan.com/en.html)
+<!-- seo/build.py pages -->
+- [מדריך לסדנת קרמיקה ראשונה](https://heresbysivan.com/first-workshop.html)
+- [סדנת אובניים](https://heresbysivan.com/pottery-wheel.html)
+<!-- /seo/build.py pages -->
 
 ## שאלות נפוצות
 
