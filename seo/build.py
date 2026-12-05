@@ -25,7 +25,7 @@ SEO = ROOT / "seo"
 SITE = json.loads((SEO / "site.json").read_text(encoding="utf-8"))
 BASE = SITE["base_url"]
 
-MIN_WORDS = 350          # words of real copy (lead + sections), FAQ not counted
+MIN_WORDS = 350          # words of real copy (lead + summary + sections), FAQ not counted
 MIN_FAQ = 4
 MAX_SIMILARITY = 0.12    # share of 4-word phrases a page may have in common with another page
 TITLE_MAX = 70
@@ -105,6 +105,15 @@ def page_copy_from_html(src):
     return strip_tags(text)
 
 
+HE_MONTHS = ["ינואר", "פברואר", "מרץ", "אפריל", "מאי", "יוני", "יולי", "אוגוסט",
+             "ספטמבר", "אוקטובר", "נובמבר", "דצמבר"]
+
+
+def he_date(iso):
+    y, m, d = (int(x) for x in iso.split("-"))
+    return f"{d} ב{HE_MONTHS[m - 1]} {y}"
+
+
 def image_size(path):
     try:
         from PIL import Image
@@ -130,6 +139,8 @@ def ld_json(p):
         "about": {"@id": BASE + "#studio"},
         "primaryImageOfPage": img,
         "dateModified": p["lastmod"],
+        "author": {"@id": BASE + "#sivan"},
+        "speakable": {"@type": "SpeakableSpecification", "cssSelector": ["h1", ".landing-answer"]},
         "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": SITE["brand"], "item": BASE},
             {"@type": "ListItem", "position": 2, "name": p["crumb"], "item": url},
@@ -157,6 +168,8 @@ def ld_json(p):
             "areaServed": [{"@type": t, "name": n} for t, n in area],
             "image": img, "url": url,
         })
+        if p.get("audience"):
+            graph[-1]["audience"] = {"@type": "PeopleAudience", "audienceType": p["audience"]}
     graph.append({
         "@type": "FAQPage", "@id": url + "#faq",
         "mainEntity": [{"@type": "Question", "name": plain(f["q"]),
@@ -169,9 +182,22 @@ def ld_json(p):
 
 def footer_nav(indent="    "):
     lang = {"en.html": ' lang="en"'}
-    links = "\n".join(f'{indent}  <a href="{h}"{lang.get(h, "")}>{esc(t)}</a>'
-                      for h, t in SITE["footer_links"])
-    return f'{indent}<nav class="landing-foot-links" aria-label="סדנאות">\n{links}\n{indent}</nav>'
+
+    def nav(label, items):
+        links = "\n".join(f'{indent}  <a href="{h}"{lang.get(h, "")}>{esc(t)}</a>' for h, t in items)
+        return f'{indent}<nav class="landing-foot-links" aria-label="{label}">\n{links}\n{indent}</nav>'
+    out = nav("סדנאות", SITE["footer_links"])
+    if SITE.get("footer_guides"):
+        out += "\n" + nav("מדריכים", SITE["footer_guides"])
+    return out
+
+
+def facts_html(p):
+    """Short label/value facts (place, length, who it suits...). Easy for Google and AI answers to quote."""
+    if not p.get("facts"):
+        return ""
+    rows = "\n".join(f"      <div><dt>{esc(k)}</dt><dd>{inline(v)}</dd></div>" for k, v in p["facts"])
+    return f'    <dl class="landing-facts">\n{rows}\n    </dl>'
 
 
 def render(p):
@@ -182,7 +208,7 @@ def render(p):
     sections = "\n".join(f"    <h2>{esc(s['h2'])}</h2>\n{blocks(s['body'])}" for s in p["sections"])
     faq = "\n".join(f"      <details><summary>{esc(plain(f['q']))}</summary><p>{inline(f['a'])}</p></details>"
                     for f in p["faq"])
-    names = dict(SITE["footer_links"])
+    names = dict(SITE["footer_links"] + SITE.get("footer_guides", []))
     related = " · ".join(f'<a href="{r}">{esc(names.get(r, r))}</a>' for r in p["related"])
     t, d = esc(p["title"]), esc(p["description"])
     return f"""<!doctype html>
@@ -201,6 +227,8 @@ def render(p):
 <meta property="og:site_name" content="סטודיו חרס - סיוון נווה">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{BASE}{img}.jpg">
+<meta property="og:image:alt" content="{esc(p['image']['alt'])}">
+<meta property="article:modified_time" content="{p['lastmod']}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#faf6ef">
@@ -241,6 +269,8 @@ def render(p):
   </div>
 
   <article class="landing-body">
+    <p class="landing-answer"><strong>בקצרה:</strong> {inline(p['summary'])}</p>
+{facts_html(p)}
 {sections}
 
     <h2>שאלות נפוצות</h2>
@@ -253,6 +283,7 @@ def render(p):
       <a class="btn" href="{wa}" target="_blank" rel="noopener">שליחת הודעה בוואטסאפ</a>
       <a class="btn btn-ghost" href="tel:{SITE['phone_tel']}"><bdi dir="ltr">{SITE['phone_display']}</bdi></a>
     </div>
+    <p class="landing-byline">נכתב על ידי <a href="./#about">סיוון נווה</a>, אמנית וקדרית, בעלת סטודיו חרס במיתר · עודכן ב-<time datetime="{p['lastmod']}">{he_date(p['lastmod'])}</time></p>
     <p class="landing-related">עוד בסטודיו: {related} · <a href="./">כל הסדנאות</a></p>
   </article>
 </main>
@@ -271,7 +302,7 @@ def render(p):
 # ---------------------------------------------------------------- checks
 
 
-REQUIRED = ["slug", "primary_keyword", "title", "description", "h1", "eyebrow", "crumb", "lead",
+REQUIRED = ["slug", "primary_keyword", "title", "description", "h1", "eyebrow", "crumb", "lead", "summary",
             "image", "whatsapp_text", "sections", "faq", "cta", "related", "lastmod"]
 
 
@@ -315,10 +346,17 @@ def check(pages):
             if p[field] in seen_meta:
                 e(f"{field} is the same as on {seen_meta[p[field]]}")
             seen_meta[p[field]] = name
-        copy = p["lead"] + " " + " ".join(plain(b) for s in p["sections"] for b in s["body"] + [s["h2"]])
+        copy = p["lead"] + " " + plain(p["summary"]) + " " + " ".join(plain(b) for s in p["sections"] for b in s["body"] + [s["h2"]])
         n = len(words(copy))
         if n < MIN_WORDS:
-            e(f"only {n} words of copy (lead + sections); write at least {MIN_WORDS} so the page is not thin")
+            e(f"only {n} words of copy (lead, summary, sections); write at least {MIN_WORDS} so the page is not thin")
+        sw = len(words(plain(p["summary"])))
+        if not 25 <= sw <= 90:
+            e(f"summary is {sw} words; keep it 25-90, a direct answer AI assistants can quote")
+        if kw not in p["summary"]:
+            e(f'primary keyword "{kw}" is not in the summary')
+        if p.get("kind", "service") != "guide" and len(p.get("facts", [])) < 3:
+            e("add at least 3 facts (place, length, who it suits...)")
         if len(p["faq"]) < MIN_FAQ:
             e(f"only {len(p['faq'])} questions; add at least {MIN_FAQ}")
         sh = shingles(copy)
@@ -341,7 +379,7 @@ def check(pages):
                 e(f"link to {href}: no such page")
         if len(p["related"]) < 2:
             e("link to at least 2 related pages")
-    for h, _ in SITE["footer_links"]:
+    for h, _ in SITE["footer_links"] + SITE.get("footer_guides", []):
         if not (ROOT / h).exists() and h not in own:
             errors.append(f"site.json: footer link {h} has no page")
     return errors, warnings
@@ -350,7 +388,8 @@ def check(pages):
 
 
 def update_footers():
-    pat = re.compile(r'( *)<nav class="landing-foot-links" aria-label="סדנאות">.*?</nav>', re.S)
+    pat = re.compile(r'( *)<nav class="landing-foot-links" aria-label="סדנאות">.*?</nav>'
+                     r'(?:\n *<nav class="landing-foot-links" aria-label="מדריכים">.*?</nav>)?', re.S)
     changed = []
     for f in sorted(ROOT.glob("*.html")):
         src = f.read_text(encoding="utf-8")
@@ -358,6 +397,23 @@ def update_footers():
         if new != src:
             f.write_text(new, encoding="utf-8")
             changed.append(f.name)
+    home = ROOT / "index.html"
+    src = home.read_text(encoding="utf-8")
+    lang = {"en.html": ' lang="en"'}
+
+    def col(label, title, items):
+        links = "\n".join(f'      <a href="{h}"{lang.get(h, "")}>{esc(t)}</a>' for h, t in items)
+        return (f'    <div class="foot-col" role="navigation" aria-label="{label}">\n'
+                f'      <p class="foot-title">{title}</p>\n{links}\n    </div>')
+    cols = col("סדנאות לפי אירוע", "לפי אירוע", SITE["footer_links"])
+    if SITE.get("footer_guides"):
+        cols += "\n" + col("מדריכים", "מדריכים", SITE["footer_guides"])
+    pat = re.compile(r' *<div class="foot-col" role="navigation" aria-label="סדנאות לפי אירוע">.*?</div>'
+                     r'(?:\n *<div class="foot-col" role="navigation" aria-label="מדריכים">.*?</div>)?', re.S)
+    new = pat.sub(lambda m: cols, src)
+    if new != src:
+        home.write_text(new, encoding="utf-8")
+        changed.append(home.name)
     return changed
 
 
@@ -376,7 +432,7 @@ def update_sitemap(pages):
 def update_llms(pages):
     path = ROOT / "llms.txt"
     src = path.read_text(encoding="utf-8")
-    lines = "\n".join(f"- [{p['crumb']}]({BASE}{p['slug']}.html)" for p in pages)
+    lines = "\n".join(f"- [{p['crumb']}]({BASE}{p['slug']}.html): {plain(p['summary'])}" for p in pages)
     block = f"<!-- seo/build.py pages -->\n{lines}\n<!-- /seo/build.py pages -->"
     pat = re.compile(r"<!-- seo/build.py pages -->.*?<!-- /seo/build.py pages -->", re.S)
     if pat.search(src):

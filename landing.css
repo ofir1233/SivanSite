@@ -29,3 +29,19 @@
 }
 .landing-body ul { color: var(--muted); padding-inline-start: 1.2em; margin: 0 0 1em; }
 .landing-body li { margin: 6px 0; }
+.landing-foot-links + .landing-foot-links { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.15); }
+.landing-answer { margin: 0 0 8px; padding: 18px 22px; background: var(--sand); border-radius: var(--radius); color: var(--ink) !important; font-size: 18px; }
+.landing-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px 24px; margin: 18px 0 8px; padding: 0; }
+.landing-facts div { border-top: 1px solid var(--line); padding-top: 8px; }
+.landing-facts dt { font-size: 14px; color: var(--muted); }
+.landing-facts dd { margin: 2px 0 0; color: var(--ink); }
+.landing-byline { margin-top: 28px; font-size: 15px; }
+/* styles.css turns every <nav> into the phone menu (hidden, absolutely placed). The breadcrumbs and
+   footer links on these pages are not that menu: keep them in the page flow on phones too. */
+@media (max-width: 900px) {
+  .crumbs, .landing-foot-links { display: flex; flex-wrap: wrap; flex-direction: row; position: static; max-height: none;
+    overflow: visible; padding: 0; background: none; border: 0; box-shadow: none; }
+  .crumbs { gap: 6px; }
+  .landing-foot-links { gap: 4px 16px; }
+  .crumbs a, .landing-foot-links a { padding: 4px 0; font-size: 15px; border-bottom: 0; }
+}

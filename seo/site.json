@@ -7,17 +7,70 @@
   "waze": "https://waze.com/ul?q=%D7%A6%D7%A7%D7%9C%D7%92%2013%20%D7%9E%D7%99%D7%AA%D7%A8&navigate=yes",
   "brand": "סטודיו חרס",
   "footer_links": [
-    ["couples.html", "סדנה לזוגות"],
-    ["pottery-wheel.html", "סדנת אובניים"],
-    ["birthday.html", "יום הולדת קרמיקה"],
-    ["team.html", "גיבוש וערב צוות"],
-    ["bachelorette.html", "מסיבת רווקות"],
-    ["beginners.html", "סדנה וחוג למתחילים"],
-    ["gift-voucher.html", "שובר מתנה"],
-    ["beer-sheva.html", "סדנת קרמיקה באזור באר שבע"],
-    ["wheel-vs-handbuilding.html", "אובניים או פיסול ביד?"],
-    ["first-workshop.html", "מדריך לסדנה ראשונה"],
-    ["en.html", "English"]
+    [
+      "couples.html",
+      "סדנה לזוגות"
+    ],
+    [
+      "pottery-wheel.html",
+      "סדנת אובניים"
+    ],
+    [
+      "beginners.html",
+      "סדנה וחוג למתחילים"
+    ],
+    [
+      "private-lesson.html",
+      "שיעור קרמיקה פרטי"
+    ],
+    [
+      "kids.html",
+      "סדנת קרמיקה לילדים"
+    ],
+    [
+      "family.html",
+      "סדנת הורה וילד"
+    ],
+    [
+      "birthday.html",
+      "יום הולדת קרמיקה"
+    ],
+    [
+      "bat-mitzvah.html",
+      "בת מצווה בקרמיקה"
+    ],
+    [
+      "bachelorette.html",
+      "מסיבת רווקות"
+    ],
+    [
+      "women.html",
+      "סדנה לנשים"
+    ],
+    [
+      "team.html",
+      "גיבוש וערב צוות"
+    ],
+    [
+      "teachers.html",
+      "גיבוש לצוות חינוך"
+    ],
+    [
+      "corporate-gifts.html",
+      "מתנות קרמיקה לעובדים"
+    ],
+    [
+      "gift-voucher.html",
+      "שובר מתנה"
+    ],
+    [
+      "beer-sheva.html",
+      "סדנת קרמיקה באזור באר שבע"
+    ],
+    [
+      "en.html",
+      "English"
+    ]
   ],
   "handmade_pages": {
     "index.html": "סדנת קרמיקה מיתר",
@@ -30,5 +83,35 @@
     "beer-sheva.html": "סדנת קרמיקה באר שבע",
     "wheel-vs-handbuilding.html": "אובניים או פיסול ביד",
     "en.html": "pottery workshop Beer Sheva"
-  }
+  },
+  "footer_guides": [
+    [
+      "first-workshop.html",
+      "מדריך לסדנה ראשונה"
+    ],
+    [
+      "wheel-vs-handbuilding.html",
+      "אובניים או פיסול ביד?"
+    ],
+    [
+      "price-guide.html",
+      "כמה עולה סדנת קרמיקה"
+    ],
+    [
+      "kids-age.html",
+      "מגיל כמה קרמיקה"
+    ],
+    [
+      "date-ideas-negev.html",
+      "רעיונות לדייט בדרום"
+    ],
+    [
+      "birthday-ideas.html",
+      "רעיונות ליום הולדת"
+    ],
+    [
+      "experience-gift.html",
+      "מתנה חווייתית לזוג"
+    ]
+  ]
 }
