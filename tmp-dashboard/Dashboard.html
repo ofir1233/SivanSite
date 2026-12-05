@@ -986,9 +986,9 @@ function renderPages() {
     + rows.map(p => {
       const g = p.g || { c: 0, i: 0 }, gp = p.gp || { c: 0, i: 0 };
       const det = openPage === p.path ? `<tr class="pdet"><td colspan="10"><div class="small muted" style="margin-bottom:6px">${p.nq ? `החיפושים שהביאו את הדף (${p.nq}):` : 'עוד אין חיפושים שהביאו את הדף.'} ${p.idx && p.idx.crawl ? '· גוגל ביקר לאחרונה ' + p.idx.crawl.split('-').reverse().slice(0, 2).join('.') : ''} ${p.ga.org ? '· ' + p.ga.org + ' ביקורים מגוגל' : ''} ${p.ga.ai ? '· ' + p.ga.ai + ' מ-AI' : ''}</div>
-          <div class="qs">${(p.top || []).map(q => `<span class="chip">${esc(q[0])} · ${nf.format(q[2])} הופעות · מקום ${Math.round(q[3])}</span>`).join('')}</div>${p.q ? `<div class="small muted" style="margin-top:8px">שאלת ה-AI של הדף: "${esc(p.q)}"</div>` : ''}</td></tr>` : '';
-      return `<tr><td class="q"><a href="https://heresbysivan.com/${esc(p.path)}" target="_blank" rel="noopener" style="color:inherit">${esc(p.name)}</a> ${p.kind === 'guide' ? '<span class="chip">מדריך</span>' : ''}${p.src === 'build' && p.lastmod && (Date.now() - Date.parse(p.lastmod)) < 14 * 864e5 ? ' <span class="chip acc">חדש</span>' : ''}</td>
-        <td>${pIdx(p)}</td><td class="small">${esc(p.primary)}</td>
+          <div class="qs">${(p.top || []).map(q => `<span class="chip">${esc(q[0])} · ${nf.format(q[2])} הופעות · מקום ${Math.round(q[3])}</span>`).join('')}</div>${p.q ? `<div class="small muted" style="margin-top:8px">שאלת ה-AI של הדף: "${esc(p.q)}"</div>` : ''}<div class="small" style="margin-top:8px">heresbysivan.com/${esc(p.path)}</div></td></tr>` : '';
+      return `<tr><td class="q"><span class="pname">${esc(p.name)}</span> ${p.kind === 'guide' ? '<span class="chip">מדריך</span>' : ''}${p.src === 'build' && p.lastmod && (Date.now() - Date.parse(p.lastmod)) < 14 * 864e5 ? ' <span class="chip acc">חדש</span>' : ''}</td>
+        <td class="pst">${pIdx(p)}</td><td class="small">${esc(p.primary)}</td>
         <td class="c">${posBadge(p.kw && p.kw.p)}</td>
         <td class="c n">${g.i ? nf.format(g.i) : '<span class="muted">0</span>'}${g.i || gp.i ? ' ' + badge(g.i, gp.i).replace('badge', 'badge sm') : ''}</td>
         <td class="c n hide-m">${g.c ? nf.format(g.c) : '<span class="muted">0</span>'}</td>
