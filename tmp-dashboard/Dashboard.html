@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap">
+<style>
+  :root {
+    --bg:#f2f3f5; --card:#fff; --ink:#16181d; --text:#2b2f36; --muted:#8a8f98; --soft:#eef0f3;
+    --accent:#c2643a; --up:#1f9d61; --up-soft:#e3f5ec; --down:#d14343; --down-soft:#fbe7e7;
+    --shadow:0 1px 2px rgba(16,24,40,.04), 0 6px 24px rgba(16,24,40,.06);
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 Heebo, system-ui, sans-serif; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:1240px; margin:0 auto; padding:32px 28px 56px; }
+
+  .top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; margin-bottom:28px; }
+  .hello { color:var(--muted); font-weight:500; font-size:15px; }
+  h1 { margin:2px 0 0; font-size:34px; font-weight:800; color:var(--ink); letter-spacing:-.5px; }
+  .actions { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .pill { display:inline-flex; align-items:center; gap:8px; height:44px; padding:0 18px; border-radius:999px; background:var(--card); box-shadow:var(--shadow); font-weight:500; color:var(--text); white-space:nowrap; }
+  .pill svg { width:18px; height:18px; color:var(--muted); }
+  .pill .sep { width:1px; height:18px; background:#e3e5e9; }
+  button.dark { font:inherit; font-weight:600; height:44px; padding:0 20px 0 8px; border:0; border-radius:999px; background:var(--ink); color:#fff; cursor:pointer; display:inline-flex; align-items:center; gap:12px; }
+  button.dark .ic { width:30px; height:30px; border-radius:50%; background:#fff; color:var(--ink); display:grid; place-items:center; order:2; }
+  button.dark .ic svg { width:16px; height:16px; }
+  button.dark:disabled { opacity:.7; cursor:wait; }
+  button.dark:disabled .ic svg { animation:spin 1s linear infinite; }
+  @keyframes spin { to { transform:rotate(-360deg); } }
+
+  .grid { display:grid; grid-template-columns:repeat(12, 1fr); gap:20px; }
+  .card { background:var(--card); border-radius:22px; box-shadow:var(--shadow); padding:22px 24px; min-width:0; }
+  .s3 { grid-column:span 3; } .s4 { grid-column:span 4; } .s5 { grid-column:span 5; } .s7 { grid-column:span 7; } .s8 { grid-column:span 8; }
+  .head { margin-bottom:18px; }
+  h2 { margin:0; font-size:17px; font-weight:700; color:var(--ink); }
+  .sub { color:var(--muted); font-size:13.5px; margin-top:2px; }
+
+  .kpi { display:flex; flex-direction:column; gap:16px; }
+  .kpi .row1 { display:flex; align-items:center; justify-content:space-between; }
+  .icon { width:44px; height:44px; border-radius:50%; background:var(--soft); display:grid; place-items:center; color:var(--ink); }
+  .icon svg { width:20px; height:20px; }
+  .kpi .label { color:var(--muted); font-weight:500; font-size:14px; }
+  .kpi .numrow { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .kpi .num { font-size:38px; font-weight:800; color:var(--ink); line-height:1; letter-spacing:-1px; font-variant-numeric:tabular-nums; }
+  .badge { display:inline-flex; align-items:center; gap:3px; font-size:12.5px; font-weight:600; padding:3px 9px; border-radius:999px; white-space:nowrap; direction:ltr; }
+  .badge.up { color:var(--up); background:var(--up-soft); }
+  .badge.down { color:var(--down); background:var(--down-soft); }
+  .badge.flat { color:var(--muted); background:var(--soft); direction:rtl; }
+  .kpi .foot { color:var(--muted); font-size:12.5px; }
+
+  .chart-wrap { padding-left:30px; }
+  .chart { height:250px; display:flex; flex-direction:column; }
+  .plot { position:relative; flex:1; display:flex; align-items:flex-end; gap:6px; direction:ltr; }
+  .bars { position:absolute; inset:34px 0 0 0; display:flex; align-items:flex-end; gap:6px; }
+  .gridline { position:absolute; left:0; right:0; border-top:1px dashed #e3e5e9; }
+  .gridline span { position:absolute; right:100%; margin-right:8px; top:-9px; font-size:11.5px; color:var(--muted); }
+  .col { flex:1; min-width:3px; height:100%; display:flex; align-items:flex-end; position:relative; }
+  .colbar { width:100%; border-radius:8px 8px 3px 3px; background:var(--ink); transition:opacity .15s; }
+  .col.zero .colbar { background:var(--soft); }
+  .col.hl .colbar { background:var(--accent); }
+  .col:hover .colbar { opacity:.75; }
+  .tip { position:absolute; left:50%; transform:translate(-50%, -8px); background:var(--ink); color:#fff; font-size:12px; font-weight:600; padding:4px 9px; border-radius:999px; white-space:nowrap; pointer-events:none; opacity:0; }
+  .tip::after { content:""; position:absolute; top:100%; left:50%; margin-left:-4px; border:4px solid transparent; border-top-color:inherit; }
+  .col.hl .tip { opacity:1; background:var(--accent); }
+  .col.hl .tip::after { border-top-color:var(--accent); }
+  .col:hover .tip { opacity:1; background:var(--ink); z-index:2; }
+  .col:hover .tip::after { border-top-color:var(--ink); }
+  .xaxis { display:flex; justify-content:space-between; direction:ltr; margin-top:10px; font-size:12px; color:var(--muted); }
+
+  .rank { display:flex; flex-direction:column; gap:16px; }
+  .rk .line { display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:7px; }
+  .rk .name { font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .rk .val { font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; }
+  .rk .nums { display:inline-flex; align-items:baseline; gap:8px; flex-shrink:0; }
+  .rk .pct { color:var(--muted); font-weight:500; font-size:12.5px; }
+  .track { height:7px; background:var(--soft); border-radius:999px; overflow:hidden; }
+  .fill { height:100%; background:var(--ink); border-radius:999px; }
+  .rk:first-child .fill { background:var(--accent); }
+  .empty { color:var(--muted); padding:22px 0; text-align:center; font-size:14px; }
+
+  table { width:100%; border-collapse:collapse; }
+  th { text-align:right; color:var(--muted); font-weight:500; font-size:13px; padding:0 8px 10px; }
+  td { padding:12px 8px; border-top:1px solid var(--soft); vertical-align:middle; }
+  td.q { font-weight:500; color:var(--ink); }
+  td.n { font-variant-numeric:tabular-nums; font-weight:600; white-space:nowrap; }
+  .pos { display:inline-block; vertical-align:middle; min-width:40px; text-align:center; padding:2px 8px; border-radius:999px; background:var(--soft); font-weight:600; font-size:13px; }
+  .pos.good { background:var(--up-soft); color:var(--up); }
+
+  @media (max-width:1100px) { .s3 { grid-column:span 6; } .s4, .s5, .s7, .s8 { grid-column:span 12; } }
+  @media (max-width:640px) {
+    .wrap { padding:20px 14px 40px; } h1 { font-size:28px; }
+    .grid { gap:12px; } .card { padding:16px; border-radius:18px; }
+    .kpi { gap:12px; } .kpi .num { font-size:28px; } .icon { width:36px; height:36px; } .icon svg { width:17px; height:17px; }
+    .kpi .foot { display:none; }
+    .bars { gap:3px; } .colbar { border-radius:4px 4px 2px 2px; } .chart { height:210px; }
+    .actions { width:100%; } .pill { flex:1; justify-content:center; }
+  }
+  @media (max-width:360px) { .s3 { grid-column:span 12; } }
+
+  /* ---- tabs ---- */
+  .tabs { display:flex; gap:6px; padding:6px; background:var(--card); border-radius:999px; box-shadow:var(--shadow); margin:-8px 0 24px; overflow-x:auto; scrollbar-width:none; }
+  .tabs::-webkit-scrollbar { display:none; }
+  .tab { font:inherit; font-weight:600; font-size:14.5px; border:0; background:transparent; color:var(--muted); height:40px; padding:0 18px; border-radius:999px; cursor:pointer; white-space:nowrap; display:inline-flex; align-items:center; gap:8px; }
+  .tab:hover { color:var(--ink); }
+  .tab.on { background:var(--ink); color:#fff; }
+  .tab .cnt { font-size:11.5px; background:var(--accent); color:#fff; border-radius:999px; padding:0 7px; line-height:18px; }
+  .view { display:none; } .view.on { display:grid; }
+  .s6 { grid-column:span 6; } .s12 { grid-column:span 12; }
+  .demo { background:#fff6e8; color:#8a5a12; border-radius:14px; padding:10px 16px; margin:-12px 0 20px; font-size:13.5px; font-weight:500; }
+
+  /* ---- generic ---- */
+  .tscroll { overflow-x:auto; margin:0 -8px; padding:0 8px; }
+  .tscroll table { min-width:640px; }
+  th.c, td.c { text-align:center; }
+  .muted { color:var(--muted); }
+  .small { font-size:12.5px; }
+  .chip { display:inline-flex; align-items:center; gap:4px; font-size:12px; font-weight:600; padding:2px 9px; border-radius:999px; background:var(--soft); color:var(--text); white-space:nowrap; }
+  .chip.acc { background:#f8e9e1; color:var(--accent); }
+  .chip.up { background:var(--up-soft); color:var(--up); }
+  .chip.down { background:var(--down-soft); color:var(--down); }
+  .chip.warn { background:#fff3dc; color:#a86a00; }
+  .delta { font-size:12px; font-weight:700; margin-inline-start:6px; direction:ltr; display:inline-block; }
+  .delta.up { color:var(--up); } .delta.down { color:var(--down); }
+  .pos.mid { background:#fff3dc; color:#a86a00; }
+  .pos.far { background:var(--down-soft); color:var(--down); }
+  .pos.none { background:transparent; color:#c4c8cf; }
+  tr.me td { background:#fbf4ef; }
+  tr.me td:first-child { border-radius:0 10px 10px 0; } tr.me td:last-child { border-radius:10px 0 0 10px; }
+  .spark { width:84px; height:26px; display:block; }
+  .potential { font-weight:700; color:var(--accent); white-space:nowrap; }
+  .kpi .num small { font-size:16px; font-weight:600; color:var(--muted); letter-spacing:0; }
+  .note { background:var(--soft); border-radius:14px; padding:12px 14px; font-size:13.5px; color:var(--text); }
+  .note b { color:var(--ink); }
+  .btn { font:inherit; font-weight:600; font-size:13.5px; border:0; height:36px; padding:0 14px; border-radius:999px; background:var(--soft); color:var(--ink); cursor:pointer; white-space:nowrap; display:inline-flex; align-items:center; gap:6px; }
+  .btn:hover { background:#e4e7eb; }
+  .btn.dark { background:var(--ink); color:#fff; } .btn.dark:hover { opacity:.88; }
+  .btn.acc { background:var(--accent); color:#fff; }
+  .btn.sm { height:28px; padding:0 10px; font-size:12.5px; }
+  .btn:disabled { opacity:.55; cursor:wait; }
+  .headrow { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:18px; }
+  .headrow .head { margin:0; }
+
+  /* ---- opportunities ---- */
+  .opps { display:flex; flex-direction:column; gap:10px; }
+  .opp { display:flex; gap:12px; align-items:flex-start; padding:12px 14px; border-radius:14px; background:#fafbfc; border:1px solid var(--soft); }
+  .opp .dot { width:34px; height:34px; border-radius:50%; flex-shrink:0; display:grid; place-items:center; font-size:15px; background:var(--soft); }
+  .opp .body { flex:1; min-width:0; }
+  .opp .t { font-weight:600; color:var(--ink); }
+  .opp .w { color:var(--muted); font-size:13px; margin-top:2px; }
+  .opp .btn { flex-shrink:0; }
+
+  /* ---- competitor matrix ---- */
+  .matrix th { font-size:12px; line-height:1.25; vertical-align:bottom; }
+  .matrix th.me { color:var(--accent); }
+  .matrix td { padding:9px 6px; }
+  .bar2 { display:flex; align-items:center; gap:10px; }
+  .bar2 .track { flex:1; }
+  .ccard { border:1px solid var(--soft); border-radius:16px; padding:14px 16px; }
+  .ccard h3 { margin:0 0 2px; font-size:15px; color:var(--ink); }
+  .ccard .meta { color:var(--muted); font-size:12.5px; margin-bottom:8px; }
+  .ccard .kv { font-size:13px; margin-top:6px; }
+  .ccard .kv b { color:var(--ink); font-weight:600; }
+  .cgrid { display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:12px; }
+  .stars { color:#e8a33d; letter-spacing:-1px; }
+
+  /* ---- GEO ---- */
+  .geo td.q { font-weight:500; max-width:360px; }
+  .cell { width:34px; height:34px; border-radius:10px; display:inline-grid; place-items:center; font-weight:700; font-size:15px; cursor:pointer; border:0; font-family:inherit; position:relative; }
+  .cell.y { background:var(--up-soft); color:var(--up); }
+  .cell.n { background:var(--down-soft); color:var(--down); }
+  .cell.u { background:var(--soft); color:#b8bcc4; }
+  .cell.man::after { content:""; position:absolute; top:3px; left:3px; width:6px; height:6px; border-radius:50%; background:var(--accent); }
+  .others { margin-top:4px; display:flex; flex-wrap:wrap; gap:4px; }
+  .rate { display:flex; flex-direction:column; gap:14px; }
+  .funnel { display:grid; grid-template-columns:repeat(6, 1fr); gap:10px; }
+  .fstep { background:var(--soft); border-radius:16px; padding:14px 14px 12px; position:relative; overflow:hidden; }
+  .fstep .fill { position:absolute; inset:auto 0 0 0; height:5px; background:var(--accent); }
+  .fstep .n { font-size:28px; font-weight:800; color:var(--ink); line-height:1.1; font-variant-numeric:tabular-nums; }
+  .fstep .n small { font-size:14px; color:var(--muted); font-weight:600; }
+  .fstep .l { font-size:13px; color:var(--muted); font-weight:500; }
+  tr.pdet td { background:#fafbfc; padding:10px 12px 14px; }
+  .pdet .qs { display:flex; flex-wrap:wrap; gap:6px; }
+  .aidots { display:inline-flex; gap:3px; direction:ltr; }
+  .aidots i { width:9px; height:9px; border-radius:50%; background:#dfe2e6; display:inline-block; }
+  .aidots i.y { background:var(--up); } .aidots i.n { background:var(--down); }
+  @media (max-width:900px) { .funnel { grid-template-columns:repeat(3, 1fr); } }
+  .legend { display:flex; gap:14px; flex-wrap:wrap; font-size:12.5px; color:var(--muted); margin-top:12px; }
+  .legend span { display:inline-flex; align-items:center; gap:6px; }
+  .legend i { width:12px; height:12px; border-radius:4px; display:inline-block; }
+
+  /* ---- tasks board ---- */
+  .board { display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; }
+  .colm { background:#f7f8fa; border-radius:18px; padding:14px; min-height:200px; }
+  .colm h3 { margin:2px 4px 12px; font-size:14.5px; color:var(--ink); display:flex; justify-content:space-between; }
+  .colm h3 span { color:var(--muted); font-weight:500; }
+  .task { background:#fff; border-radius:14px; padding:12px 14px; box-shadow:0 1px 2px rgba(16,24,40,.05); margin-bottom:10px; }
+  .task .t { font-weight:600; color:var(--ink); font-size:14px; }
+  .task .w { color:var(--muted); font-size:12.5px; margin-top:3px; }
+  .task .meta { display:flex; flex-wrap:wrap; gap:5px; margin-top:9px; align-items:center; }
+  .task .mv { margin-inline-start:auto; display:flex; gap:4px; }
+  .task .mv button { width:28px; height:28px; border-radius:50%; border:0; background:var(--soft); cursor:pointer; font-size:13px; color:var(--ink); }
+  .task .mv button:hover { background:#e2e5e9; }
+  .done .task .t { text-decoration:line-through; color:var(--muted); }
+  .addform { display:grid; grid-template-columns:2fr 3fr 1fr 1fr 1fr auto; gap:8px; }
+  input.f, select.f, textarea.f { font:inherit; font-size:14px; border:1px solid #e3e5e9; border-radius:12px; padding:9px 12px; background:#fff; color:var(--ink); min-width:0; width:100%; }
+  textarea.f { min-height:200px; line-height:1.6; resize:vertical; }
+  input.f:focus, select.f:focus, textarea.f:focus { outline:2px solid #f3d9cb; border-color:var(--accent); }
+
+  /* ---- settings ---- */
+  .conn { display:flex; align-items:center; gap:12px; padding:12px 0; border-top:1px solid var(--soft); flex-wrap:wrap; }
+  .conn:first-child { border-top:0; }
+  .conn .st { width:10px; height:10px; border-radius:50%; background:#d0d4da; flex-shrink:0; }
+  .conn .st.ok { background:var(--up); }
+  .conn .st.err { background:var(--down); }
+  .conn .nm { font-weight:600; color:var(--ink); min-width:150px; }
+  .conn .ds { color:var(--muted); font-size:13px; flex:1; min-width:200px; }
+  .conn .ds a { color:var(--accent); }
+  .conn .in { display:flex; gap:6px; flex-basis:100%; padding-inline-start:22px; }
+  .conn .in input { max-width:360px; direction:ltr; }
+
+  @media (max-width:1100px) { .s6 { grid-column:span 12; } .board { grid-template-columns:1fr; } .addform { grid-template-columns:1fr 1fr; } .addform .wide { grid-column:span 2; } }
+  @media (max-width:640px) {
+    .tabs { margin:-4px -14px 16px; border-radius:0; padding:6px 10px; }
+    .tab { height:36px; padding:0 13px; font-size:14px; }
+    .opp { flex-wrap:wrap; } .opp .body { flex-basis:calc(100% - 46px); } .opp .btn { margin-inline-start:46px; }
+    .geo td.q { min-width:200px; }
+  }
+
+  /* ---- UX pass ---- */
+  .tscroll td:first-child, .tscroll th:first-child { position:sticky; right:0; background:var(--card); z-index:1; }
+  tr.me td:first-child { background:#fbf4ef; }
+  .task .mv button.confirm { width:auto; padding:0 10px; background:var(--down-soft); color:var(--down); font:inherit; font-size:12px; font-weight:600; }
+  .tab:focus-visible, .btn:focus-visible, .cell:focus-visible, button.dark:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .legend + .legend { margin-top:6px; }
+  @media (max-width:640px) {
+    .tabs { flex-wrap:wrap; justify-content:center; border-radius:18px; margin:-4px 0 16px; gap:4px; }
+    .tab { height:34px; padding:0 12px; font-size:13.5px; }
+    .hide-m { display:none; }
+    #tracked table { min-width:0; }
+    #tracked td, #tracked th { padding-left:4px; padding-right:4px; }
+    /* GEO: כל שאלה ככרטיס, עם שלוש המשבצות מתחתיה */
+    #geoTable table, #geoTable tbody, #geoTable tr, #geoTable td { display:block; min-width:0; }
+    #geoTable thead { display:none; }
+    #geoTable tr { border-top:1px solid var(--soft); padding:12px 0; display:flex; flex-wrap:wrap; gap:8px; }
+    #geoTable td { border:0; padding:0; position:static; }
+    #geoTable td.q { flex-basis:100%; max-width:none; }
+    #geoTable td.c { display:flex; align-items:center; gap:6px; font-size:12.5px; color:var(--muted); }
+    #geoTable td.c::before { content:attr(data-label); }
+    #geoTable td.c + td.c { margin-inline-start:10px; }
+    .headrow { flex-wrap:wrap; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="hello">שלום אופיר</div>
+      <h1>מה קורה באתר</h1>
+    </div>
+    <div class="actions">
+      <span class="pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        <span id="range"></span>
+        <span class="sep"></span>
+        <span id="updated" style="color:var(--muted)"></span>
+      </span>
+      <button class="dark" id="refresh" type="button"><span id="refreshText">רענון</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></span></button>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="לשוניות הדשבורד">
+    <button class="tab on" role="tab" aria-selected="true" data-v="overview">סקירה</button>
+    <button class="tab" role="tab" aria-selected="false" data-v="seo">גוגל (SEO)</button>
+    <button class="tab" role="tab" aria-selected="false" data-v="pages">דפי נחיתה</button>
+    <button class="tab" role="tab" aria-selected="false" data-v="comp">מתחרים</button>
+    <button class="tab" role="tab" aria-selected="false" data-v="geo">AI (GEO)</button>
+    <button class="tab" role="tab" aria-selected="false" data-v="leads">לידים</button>
+    <button class="tab" role="tab" aria-selected="false" data-v="tasks">משימות <span class="cnt" id="taskCnt"></span></button>
+    <button class="tab" role="tab" aria-selected="false" data-v="settings">הגדרות</button>
+  </nav>
+  <!--DEMO-->
+
+  <!-- ===== SEO ===== -->
+  <main class="grid view" id="v-seo">
+    <div class="card kpi s3" id="sk1"></div>
+    <div class="card kpi s3" id="sk2"></div>
+    <div class="card kpi s3" id="sk3"></div>
+    <div class="card kpi s3" id="sk4"></div>
+
+    <section class="card s12">
+      <div class="headrow">
+        <div class="head"><h2>החיפושים שבמעקב</h2><div class="sub" id="trackSub">המקום שלנו בגוגל בכל חיפוש חשוב, 28 הימים האחרונים</div></div>
+        <button class="btn sm" data-goto="settings">עריכת הרשימה</button>
+      </div>
+      <div class="tscroll" id="tracked"></div>
+      <div class="legend"><span><i style="background:var(--up-soft)"></i>מקום 1-3</span><span><i style="background:#fff3dc"></i>4-10 (עמוד ראשון)</span><span><i style="background:var(--down-soft)"></i>11-20</span><span>— לא ב-20 הראשונים</span></div>
+      <div class="legend">
+        <span>"חיפושים בחודש": לפי ההופעות שלנו כשאנחנו בעמוד הראשון (~). אם אנחנו רחוקים, זה מספר מינימום (לפחות). אפשר להקליד מספר מדויק בהגדרות.</span>
+        <span>"פוטנציאל": כמה כניסות נוספות בחודש אם נגיע למקום 1-3.</span>
+      </div>
+    </section>
+
+    <section class="card s7">
+      <div class="head"><h2>הזדמנויות שעולות מהנתונים</h2><div class="sub">מסודר לפי השפעה. כל אחת אפשר להעביר ללוח המשימות</div></div>
+      <div id="seoOpps"></div>
+    </section>
+    <section class="card s5">
+      <div class="head"><h2>חיפושים חדשים</h2><div class="sub">הופיעו החודש ולא בחודש שלפני</div></div>
+      <div id="newQ"></div>
+    </section>
+
+    <section class="card s7">
+      <div class="head"><h2>כל החיפושים שהביאו אותנו</h2><div class="sub">גם כאלה שלא ברשימת המעקב</div></div>
+      <div class="tscroll" id="allQ"></div>
+    </section>
+    <section class="card s5">
+      <div class="head"><h2>שם העסק מול חיפוש כללי</h2><div class="sub">מי שחיפש "סטודיו חרס" כבר מכיר. הצמיחה האמיתית היא בחיפוש הכללי</div></div>
+      <div id="brandSplit"></div>
+    </section>
+  </main>
+
+  <!-- ===== landing pages ===== -->
+  <main class="grid view" id="v-pages">
+    <div class="card kpi s3" id="pk1"></div>
+    <div class="card kpi s3" id="pk2"></div>
+    <div class="card kpi s3" id="pk3"></div>
+    <div class="card kpi s3" id="pk4"></div>
+
+    <section class="card s12">
+      <div class="head"><h2>התקדמות המבצע</h2><div class="sub">כל דף עובר את השלבים האלה, מימין לשמאל. המספר: כמה דפים כבר הגיעו לכל שלב</div></div>
+      <div class="funnel" id="pFunnel"></div>
+    </section>
+
+    <section class="card s12">
+      <div class="headrow">
+        <div class="head"><h2>כל דף, מה הוא מביא</h2><div class="sub" id="pSub">28 הימים האחרונים</div></div>
+      </div>
+      <div class="tscroll" id="pTable"></div>
+      <div class="legend"><span>"מקום": המקום הממוצע בגוגל במילת המפתח של הדף</span><span>"AI": האם ChatGPT, Gemini ו-Perplexity ממליצים עלינו בשאלה של הדף</span><span>גוגל מעדכן בעיכוב של כ-3 ימים</span></div>
+    </section>
+
+    <section class="card s7">
+      <div class="head"><h2>מה לעשות עכשיו, לפי דף</h2><div class="sub">עולה מהנתונים. כל אחד אפשר להעביר למשימות</div></div>
+      <div id="pOpps"></div>
+    </section>
+    <section class="card s5">
+      <div class="head"><h2>דפים מתוכננים</h2><div class="sub">דפים עונתיים, כדאי שיעלו כ-6 שבועות לפני העונה</div></div>
+      <div id="pPlanned"></div>
+    </section>
+  </main>
+
+  <!-- ===== competitors ===== -->
+  <main class="grid view" id="v-comp">
+    <section class="card s12">
+      <div class="headrow">
+        <div class="head"><h2>מי מופיע איפה בגוגל</h2><div class="sub" id="matrixSub">המקום של כל עסק בכל חיפוש. נבדק פעם בשבוע</div></div>
+        <button class="btn sm" id="runSerp">לבדוק עכשיו</button>
+      </div>
+      <div class="tscroll" id="matrix"></div>
+      <div class="legend"><span><i style="background:var(--up-soft)"></i>מקום 1-3</span><span><i style="background:#fff3dc"></i>4-10 (עמוד ראשון)</span><span><i style="background:var(--down-soft)"></i>11-20</span><span>— לא ב-20 הראשונים</span><span><b style="color:var(--up)">▲</b> עלייה מהשבוע שעבר</span></div>
+    </section>
+    <section class="card s6">
+      <div class="head"><h2>נוכחות בעמוד הראשון</h2><div class="sub">בכמה מהחיפושים שבמעקב כל עסק מופיע בעשירייה הראשונה</div></div>
+      <div id="sov"></div>
+    </section>
+    <section class="card s6">
+      <div class="head"><h2>ביקורות בגוגל</h2><div class="sub" id="revSub">דירוג ומספר ביקורות בגוגל מפות</div></div>
+      <div id="reviews"></div>
+    </section>
+    <section class="card s12">
+      <div class="head"><h2>כרטיסי מתחרים</h2><div class="sub">מתוך מחקר המתחרים. מחירים ממקורות ציבוריים</div></div>
+      <div class="cgrid" id="ccards"></div>
+    </section>
+  </main>
+
+  <!-- ===== GEO ===== -->
+  <main class="grid view" id="v-geo">
+    <div class="card kpi s3" id="gk1"></div>
+    <div class="card kpi s3" id="gk2"></div>
+    <div class="card kpi s3" id="gk3"></div>
+    <div class="card kpi s3" id="gk4"></div>
+    <section class="card s12">
+      <div class="headrow">
+        <div class="head"><h2>האם ה-AI ממליץ עלינו?</h2><div class="sub" id="geoSub">שאלות שלקוחות שואלים, נבדקות פעם בשבוע</div></div>
+        <button class="btn sm" id="runGeo">לבדוק עכשיו</button>
+      </div>
+      <div class="tscroll" id="geoTable"></div>
+      <div class="legend">
+        <span><i style="background:var(--up-soft)"></i>ממליץ עלינו</span>
+        <span><i style="background:var(--down-soft)"></i>לא מזכיר אותנו</span>
+        <span><i style="background:var(--soft)"></i>עוד לא נבדק</span>
+        <span><i style="background:var(--accent);border-radius:50%;width:8px;height:8px"></i>סומן ידנית. לחיצה על משבצת מחליפה ✓ / ✗ / ריק</span>
+      </div>
+    </section>
+    <section class="card s6">
+      <div class="head"><h2>מי מוזכר בתשובות של ה-AI</h2><div class="sub">כמה פעמים כל עסק הוזכר, כולל אנחנו</div></div>
+      <div id="geoWho"></div>
+    </section>
+    <section class="card s6">
+      <div class="head"><h2>כניסות מעוזרי AI</h2><div class="sub">ביקורים באתר שהגיעו מ-ChatGPT, Perplexity, Gemini ודומיהם</div></div>
+      <div id="aiSrc"></div>
+    </section>
+  </main>
+
+  <!-- ===== leads ===== -->
+  <main class="grid view" id="v-leads">
+    <div class="card kpi s4" id="lk1"></div>
+    <div class="card kpi s4" id="lk2"></div>
+    <div class="card kpi s4" id="lk3"></div>
+    <section class="card s7">
+      <div class="head"><h2>איזה ערוץ מביא פניות</h2><div class="sub">וואטסאפ, שיחות והרשמות לניוזלטר, לפי המקור של הביקור</div></div>
+      <div class="tscroll" id="leadTable"></div>
+    </section>
+    <section class="card s5">
+      <div class="head"><h2>"איך שמעתם עלינו?"</h2><div class="sub">מה ענו בטופס באתר</div></div>
+      <div id="heard2"></div>
+    </section>
+    <section class="card s12">
+      <div class="note"><b>לידים שלא עוברים באתר</b> (מי שמצא את סיוון בגוגל מפות או קיבל המלצה בוואטסאפ) לא נספרים כאן. כדי לראות את כל התמונה, כדאי לשאול כל לקוח חדש "איך הגעת אלינו" ולסמן את זה במשימות, או להוסיף שדה כזה בטופס.</div>
+    </section>
+  </main>
+
+  <!-- ===== tasks ===== -->
+  <main class="grid view" id="v-tasks">
+    <section class="card s12">
+      <div class="head"><h2>הזדמנויות שעולות מהנתונים</h2><div class="sub">מכל הלשוניות: גוגל, מתחרים, AI וביקורות</div></div>
+      <div id="allOpps"></div>
+    </section>
+    <section class="card s12">
+      <div class="headrow">
+        <div class="head"><h2>לוח משימות</h2><div class="sub">מה עושים כדי לעלות בגוגל ולהופיע בהמלצות של AI</div></div>
+        <span class="muted small" id="saveState"></span>
+      </div>
+      <div class="addform" id="addform">
+        <input class="f" id="ntTitle" placeholder="משימה חדשה">
+        <input class="f wide" id="ntWhy" placeholder="למה? (לא חובה)">
+        <select class="f" id="ntArea"><option>SEO</option><option>GEO</option><option>ביקורות</option><option>אתר</option><option>תוכן</option><option>הגדרות</option></select>
+        <select class="f" id="ntOwner"><option>אופיר</option><option>סיוון</option><option>Claude</option></select>
+        <select class="f" id="ntImpact"><option>גבוה</option><option selected>בינוני</option><option>נמוך</option></select>
+        <button class="btn dark" id="ntAdd">הוספה</button>
+      </div>
+      <div class="board" id="board" style="margin-top:18px"></div>
+    </section>
+  </main>
+
+  <!-- ===== settings ===== -->
+  <main class="grid view" id="v-settings">
+    <section class="card s12">
+      <div class="head"><h2>חיבורים</h2><div class="sub">המפתחות נשמרים רק בחשבון הגוגל שלך ולא מוצגים בדף</div></div>
+      <div id="conns"></div>
+    </section>
+    <section class="card s6">
+      <div class="head"><h2>חיפושים במעקב</h2><div class="sub">חיפוש אחד בכל שורה</div></div>
+      <textarea class="f" id="cfgKw"></textarea>
+    </section>
+    <section class="card s6">
+      <div class="head"><h2>שאלות ל-AI</h2><div class="sub">שאלה אחת בכל שורה, כמו שלקוח היה שואל</div></div>
+      <textarea class="f" id="cfgQ"></textarea>
+    </section>
+    <section class="card s7">
+      <div class="head"><h2>מתחרים</h2><div class="sub">שם | אתר | מילים לזיהוי (מופרדות בפסיק) | חיפוש בגוגל מפות</div></div>
+      <textarea class="f" id="cfgC" style="direction:rtl"></textarea>
+    </section>
+    <section class="card s5">
+      <div class="head"><h2>מספר חיפושים מדויק</h2><div class="sub">אם יש לך נתון מ-Keyword Planner: חיפוש | מספר בחודש</div></div>
+      <textarea class="f" id="cfgVol"></textarea>
+    </section>
+    <section class="card s12" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+      <button class="btn dark" id="cfgSave">שמירת ההגדרות</button>
+      <span class="muted small" id="cfgState">החיפושים החדשים יופיעו אחרי הרענון הבא</span>
+    </section>
+  </main>
+
+  <!-- ===== overview ===== -->
+
+  <main class="grid view on" id="v-overview">
+    <div class="card kpi s3" id="k1"></div>
+    <div class="card kpi s3" id="k2"></div>
+    <div class="card kpi s3" id="k3"></div>
+    <div class="card kpi s3" id="k4"></div>
+
+    <section class="card s12">
+      <div class="head"><h2>מאיפה הגיעו המבקרים</h2><div class="sub" id="originsSub">כל מקור בנפרד, כולל הקישור בביו ובסטורי של אינסטגרם</div></div>
+      <div id="origins"></div>
+    </section>
+
+    <section class="card s8">
+      <div class="head"><h2>מבקרים בכל יום</h2><div class="sub" id="dailySub">כמה אנשים שונים נכנסו לאתר</div></div>
+      <div class="chart-wrap" id="daily"></div>
+    </section>
+    <section class="card s4">
+      <div class="head"><h2>מאיפה הגיעו</h2><div class="sub">סוג המקור של כל ביקור</div></div>
+      <div id="channels"></div>
+    </section>
+
+    <section class="card s4">
+      <div class="head"><h2>ערים</h2><div class="sub">לפי מיקום המכשיר, בערך</div></div>
+      <div id="cities"></div>
+    </section>
+    <section class="card s4">
+      <div class="head"><h2>אתרים וקישורים</h2><div class="sub">כולל הקישור מהביו באינסטגרם</div></div>
+      <div id="sources"></div>
+    </section>
+    <section class="card s4">
+      <div class="head"><h2>"איך שמעתם עלינו?"</h2><div class="sub">מה ענו בטופס באתר</div></div>
+      <div id="heard"></div>
+    </section>
+
+    <section class="card s7">
+      <div class="head"><h2>מה חיפשו בגוגל</h2><div class="sub" id="gscSub">החיפושים שבהם האתר הופיע בגוגל</div></div>
+      <div id="gsc"></div>
+    </section>
+    <section class="card s5">
+      <div class="head"><h2>איפה לחצו על וואטסאפ</h2><div class="sub">מאיזה מקום בדף יצאה ההודעה</div></div>
+      <div id="wa"></div>
+    </section>
+  </main>
+</div>
+
+<script>
+let DATA = <?!= data ?>;
+
+const CHANNELS = {
+  'Direct': 'ישיר', 'Organic Search': 'חיפוש בגוגל', 'Organic Social': 'רשתות חברתיות', 'Referral': 'קישור מאתר אחר',
+  'Unassigned': 'לא ידוע', 'Paid Search': 'פרסום בגוגל', 'Paid Social': 'פרסום ברשתות', 'Email': 'מייל',
+  'Organic Maps': 'גוגל מפות', 'Organic Video': 'וידאו', 'Display': 'באנרים', 'Cross-network': 'קמפיין גוגל'
+};
+const PLACES = {
+  floating_button: 'הכפתור הצף', header: 'התפריט העליון', footer: 'תחתית הדף', promo_bar: 'פס המבצע', thanks_page: 'דף התודה',
+  page: 'מקום אחר בדף', about: 'עליי', workshops: 'סדנאות', courses: 'קורסים', events: 'אירועים', couples: 'זוגות',
+  business: 'לעסקים', team: 'גיבוש צוות', gifts: 'מתנות', gallery: 'גלריה', voices: 'המלצות', contact: 'יצירת קשר'
+};
+const SOURCES = { '(direct)': 'ישיר', 'google': 'גוגל', 'instagram': 'אינסטגרם', 'l.instagram.com': 'אינסטגרם', 'facebook': 'פייסבוק',
+  'm.facebook.com': 'פייסבוק', 'l.facebook.com': 'פייסבוק', 'lm.facebook.com': 'פייסבוק', 'bing': 'בינג', 'chatgpt.com': 'ChatGPT', 'wa.me': 'וואטסאפ', 'whatsapp': 'וואטסאפ' };
+const CITY = { 'Tel Aviv-Yafo': 'תל אביב', 'Tel Aviv': 'תל אביב', 'Beersheba': 'באר שבע', "Be'er Sheva": 'באר שבע', 'Jerusalem': 'ירושלים',
+  'Haifa': 'חיפה', 'Rishon LeTsiyon': 'ראשון לציון', 'Petah Tikva': 'פתח תקווה', 'Ashdod': 'אשדוד', 'Netanya': 'נתניה', 'Holon': 'חולון',
+  'Ramat Gan': 'רמת גן', 'Rehovot': 'רחובות', 'Ashkelon': 'אשקלון', 'Herzliya': 'הרצליה', 'Kfar Saba': 'כפר סבא', "Modi'in-Maccabim-Re'ut": 'מודיעין',
+  'Bat Yam': 'בת ים', "Ra'anana": 'רעננה', 'Hod HaSharon': 'הוד השרון', 'Bnei Brak': 'בני ברק', 'Givatayim': 'גבעתיים', 'Lod': 'לוד', 'Ramla': 'רמלה',
+  'Ness Ziona': 'נס ציונה', 'Yavne': 'יבנה', 'Kiryat Gat': 'קריית גת', 'Ofakim': 'אופקים', 'Netivot': 'נתיבות', 'Sderot': 'שדרות',
+  'Dimona': 'דימונה', 'Eilat': 'אילת', 'Omer': 'עומר', 'Meitar': 'מיתר', 'Lehavim': 'להבים' };
+
+const ICONS = {
+  users: '<path d="M16 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1"/><circle cx="9.5" cy="7.5" r="3.5"/><path d="M21 19v-1a4 4 0 0 0-3-3.9M15.5 4.2a3.5 3.5 0 0 1 0 6.6"/>',
+  eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  chat: '<path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/>'
+};
+
+const nf = new Intl.NumberFormat('he-IL');
+const unknown = v => !v || v === '(not set)';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const $ = id => document.getElementById(id);
+const dm = d => `${d.getDate()}.${d.getMonth() + 1}`;
+
+function badge(now, before) {
+  if (!before && !now) return '<span class="badge flat">אין עדיין נתונים</span>';
+  if (!before) return '<span class="badge flat">חדש</span>';
+  const p = Math.round((now - before) / before * 100);
+  if (p === 0) return '<span class="badge flat">ללא שינוי</span>';
+  return `<span class="badge ${p > 0 ? 'up' : 'down'}">${p > 0 ? '↗' : '↘'} ${Math.abs(p)}%</span>`;
+}
+
+function kpi(el, icon, label, now, before) {
+  el.innerHTML = `<div class="row1"><span class="label">${label}</span><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[icon]}</svg></span></div>
+    <div class="numrow"><span class="num">${nf.format(now)}</span>${badge(now, before)}</div>
+    <div class="foot">לעומת ${DATA.days} הימים שלפני</div>`;
+}
+
+function eventCount(name, range) {
+  return (DATA.ga.events || []).filter(r => r.d[0] === name && (r.d[1] || 'date_range_0') === range).reduce((s, r) => s + r.m[0], 0);
+}
+
+// מאחד שורות שקיבלו אותו שם בעברית (למשל כמה דומיינים של אינסטגרם).
+function merge(rows, keyFn) {
+  const m = new Map();
+  (rows || []).forEach(r => { const k = keyFn(r); m.set(k, (m.get(k) || 0) + r.m[0]); });
+  return [...m].map(([k, v]) => ({ k, v })).sort((a, b) => b.v - a.v);
+}
+
+function ranked(el, rows, max = 6) {
+  if (!rows.length) { el.innerHTML = '<div class="empty">אין עדיין נתונים</div>'; return; }
+  const total = rows.reduce((s, r) => s + r.v, 0), top = rows[0].v || 1;
+  el.innerHTML = '<div class="rank">' + rows.slice(0, max).map(r =>
+    `<div class="rk"><div class="line"><span class="name" title="${esc(r.k)}">${esc(r.k)}</span>
+      <span class="nums"><span class="val">${nf.format(r.v)}</span><span class="pct">${Math.round(r.v / total * 100)}%</span></span></div>
+      <div class="track"><div class="fill" style="width:${(r.v / top * 100).toFixed(1)}%"></div></div></div>`).join('') + '</div>';
+}
+
+// עמודה לכל יום בתקופה, גם בימים בלי ביקורים. היום החזק מודגש.
+function daily(el, rows) {
+  const by = new Map((rows || []).map(r => [r.d[0], r.m[0]]));
+  const end = new Date(DATA.generated), days = [];
+  for (let i = DATA.days - 1; i >= 0; i--) {
+    const d = new Date(end); d.setDate(d.getDate() - i);
+    const key = Utilities_ymd(d);
+    days.push({ d, v: by.get(key) || 0 });
+  }
+  const max = Math.max(...days.map(x => x.v), 1);
+  const nice = max <= 4 ? 4 : max <= 10 ? 10 : Math.ceil(max / 10) * 10;
+  const hl = days.reduce((b, x, i) => x.v >= days[b].v ? i : b, 0);
+  const total = days.reduce((s, x) => s + x.v, 0);
+  $('dailySub').textContent = total ? `היום החזק: ${dm(days[hl].d)}, עם ${nf.format(days[hl].v)} מבקרים` : 'כמה אנשים שונים נכנסו לאתר';
+  const pct = v => (v / nice * 100).toFixed(2);
+  el.innerHTML = `<div class="chart"><div class="plot"><div class="bars">
+      ${[1, .5, 0].map(f => `<div class="gridline" style="bottom:${f * 100}%"><span>${nf.format(Math.round(nice * f))}</span></div>`).join('')}
+      ${days.map((x, i) => `<div class="col${x.v ? '' : ' zero'}${i === hl && x.v ? ' hl' : ''}">
+          <div class="colbar" style="height:${x.v ? pct(x.v) + '%' : '4px'}"></div>
+          <span class="tip" style="bottom:${x.v ? pct(x.v) + '%' : '4px'}">${dm(x.d)} · ${nf.format(x.v)}</span></div>`).join('')}
+    </div></div>
+    <div class="xaxis">${[0, 7, 14, 21, days.length - 1].map(i => `<span>${dm(days[i].d)}</span>`).join('')}</div></div>`;
+}
+function Utilities_ymd(d) {
+  const p = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+  return p.replace(/-/g, '');
+}
+
+function gsc(el) {
+  const g = DATA.gsc;
+  if (!g || g.error) { el.innerHTML = `<div class="empty" title="${esc(g && g.error || '')}">החיבור לחיפושים בגוגל עוד לא הושלם</div>`; return; }
+  if (!g.queries.length) { el.innerHTML = '<div class="empty">אין עדיין נתונים</div>'; return; }
+  $('gscSub').textContent = `${nf.format(Math.round(g.clicks))} כניסות מגוגל מתוך ${nf.format(Math.round(g.impressions))} הופעות בתוצאות`;
+  const rows = g.queries.slice().sort((a, b) => b[1] - a[1] || b[2] - a[2]).slice(0, 8);
+  el.innerHTML = '<table><thead><tr><th>חיפוש</th><th>הופעות</th><th>כניסות</th><th>מקום בגוגל</th></tr></thead><tbody>'
+    + rows.map(q => `<tr><td class="q">${esc(q[0])}</td><td class="n">${nf.format(q[2])}</td><td class="n">${nf.format(q[1])}</td><td><span class="pos${q[3] <= 10 ? ' good' : ''}">${q[3].toFixed(1)}</span></td></tr>`).join('')
+    + '</tbody></table>';
+}
+
+// שם ברור לכל מקור: אינסטגרם ביו / סטורי, גוגל, AI, ישיר וכו'.
+function originName(src, med) {
+  const s = (src || '').toLowerCase(), m = (med || '').toLowerCase();
+  if (s.includes('instagram')) return m === 'bio' ? 'אינסטגרם · קישור בביו' : m === 'story' ? 'אינסטגרם · סטורי' : 'אינסטגרם';
+  if (s.includes('facebook')) return 'פייסבוק';
+  if (AI_NAMES[s]) return 'AI · ' + AI_NAMES[s];
+  if (s === 'google') return m === 'cpc' ? 'גוגל · מודעה' : m === 'organic' ? 'גוגל · חיפוש' : 'גוגל';
+  if (s === '(direct)') return 'ישיר (הקלידו כתובת או קישור שמור)';
+  if (s === 'wa.me' || s.includes('whatsapp')) return 'וואטסאפ';
+  if (!s || s === '(not set)') return 'לא ידוע';
+  return SOURCES[s] || s;
+}
+function origins(el) {
+  const rows = DATA.ga.origins;
+  if (!rows) { el.innerHTML = '<div class="empty">אין עדיין נתונים</div>'; return; }
+  const m = new Map();
+  rows.forEach(r => {
+    const k = originName(r.d[0], r.d[1]);
+    const o = m.get(k) || { k, visits: 0, wa: 0, other: 0 };
+    if (r.d[2] === 'session_start') o.visits += r.m[0]; else if (r.d[2] === 'whatsapp_click') o.wa += r.m[0]; else o.other += r.m[0];
+    m.set(k, o);
+  });
+  const list = [...m.values()].filter(o => o.visits || o.wa || o.other).sort((a, b) => b.visits - a.visits || b.wa - a.wa);
+  if (!list.length) { el.innerHTML = '<div class="empty">אין עדיין נתונים</div>'; return; }
+  const ig = list.filter(o => o.k.startsWith('אינסטגרם')).reduce((s, o) => s + o.visits, 0);
+  $('originsSub').textContent = ig
+    ? `${nf.format(ig)} ביקורים הגיעו מאינסטגרם. נתונים של היום מופיעים כאן בדרך כלל למחרת.`
+    : 'עוד אין ביקורים מאינסטגרם. כניסות מהקישור בביו יופיעו כאן בתוך יום בערך.';
+  const top = list[0].visits || 1;
+  el.innerHTML = '<table class="orig"><thead><tr><th>מקור</th><th class="c">ביקורים</th><th class="c">קליקים לוואטסאפ</th><th class="c hide-m">טלפון וניוזלטר</th></tr></thead><tbody>'
+    + list.slice(0, 12).map(o => `<tr><td class="q">${esc(o.k)}<div class="track" style="margin-top:6px"><div class="fill" style="width:${(o.visits / top * 100).toFixed(1)}%"></div></div></td>`
+      + `<td class="n c">${nf.format(o.visits)}</td><td class="n c">${o.wa ? nf.format(o.wa) : '—'}</td><td class="n c hide-m">${o.other ? nf.format(o.other) : '—'}</td></tr>`).join('')
+    + '</tbody></table>';
+}
+
+function render() {
+  const ga = DATA.ga, t = ga.totals;
+  const end = new Date(DATA.generated), start = new Date(end); start.setDate(start.getDate() - DATA.days + 1);
+  $('range').textContent = `${dm(start)} – ${dm(end)}`;
+  $('updated').textContent = 'עודכן ' + end.toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jerusalem' });
+
+  kpi($('k1'), 'users', 'מבקרים', t.now[0], t.before[0]);
+  kpi($('k2'), 'eye', 'ביקורים באתר', t.now[1], t.before[1]);
+  kpi($('k3'), 'chat', 'קליקים לוואטסאפ', eventCount('whatsapp_click', 'date_range_0'), eventCount('whatsapp_click', 'date_range_1'));
+  kpi($('k4'), 'mail', 'נרשמו לניוזלטר', eventCount('newsletter_signup', 'date_range_0'), eventCount('newsletter_signup', 'date_range_1'));
+
+  origins($('origins'));
+  daily($('daily'), ga.daily);
+  ranked($('channels'), merge(ga.channels, r => CHANNELS[r.d[0]] || r.d[0]));
+  ranked($('cities'), merge(ga.cities, r => unknown(r.d[0]) ? 'לא ידוע' : CITY[r.d[0]] || r.d[0]));
+  ranked($('sources'), merge(ga.sources, r => {
+    const s = SOURCES[r.d[0]] || r.d[0], c = r.d[1];
+    return c && !['(not set)', '(direct)', '(organic)', '(referral)'].includes(c) ? `${s} · ${c}` : s;
+  }));
+  ranked($('heard'), merge((ga.heard || []).filter(r => !unknown(r.d[0])), r => r.d[0]));
+  ranked($('wa'), merge(ga.waPlaces, r => unknown(r.d[0]) ? 'לא ידוע (לפני שהתחלנו למדוד)' : PLACES[r.d[0]] || r.d[0]));
+  gsc($('gsc'));
+}
+
+
+// ======================================================================
+//  SEO · מתחרים · GEO · לידים · משימות · הגדרות
+// ======================================================================
+const ENG = { chatgpt: 'ChatGPT', gemini: 'Gemini', perplexity: 'Perplexity' };
+const AI_NAMES = { 'chatgpt.com': 'ChatGPT', 'chat.openai.com': 'ChatGPT', 'perplexity.ai': 'Perplexity', 'www.perplexity.ai': 'Perplexity',
+  'gemini.google.com': 'Gemini', 'copilot.microsoft.com': 'Copilot', 'claude.ai': 'Claude', 'bard.google.com': 'Gemini' };
+const COMP_INFO = {
+  sansana: { where: 'סנסנה · ~25 דק׳ ממיתר', price: '₪270 למבוגר · ₪850 משפחה', strong: 'Open Studio גמיש, מחירים גלויים באתר', gap: 'אין מסלול למידה רציף' },
+  hamra: { where: 'ניר עקיבא · ~55 דק׳', price: 'לא מפורסם', strong: 'מותג ותיק, מוכר במשרד החינוך', gap: 'רחוק, בלי מחירים באתר' },
+  galit: { where: 'מדרשת בן-גוריון · ~1:15 שעה', price: 'מ-₪280', strong: 'מקום תיירותי, חוויה עם כיבוד', gap: 'רחוק לפעילות קבועה' },
+  einat: { where: 'שדה משה · ~שעה', price: '~₪120-280', strong: 'ימי הולדת, אינסטגרם חזק', gap: 'צביעה על כלים מוכנים, לא חומר' },
+  ellit: { where: 'דרום · משתנה', price: 'מ-₪265', strong: 'דירוגים בפורטל כל סדנה', gap: 'בלי אתר משלה' },
+  basalon: { where: 'פורטל ארצי', price: 'חציון ~₪325', strong: 'תופס מקומות ראשונים בגוגל', gap: 'לוקח עמלה. כדאי להופיע בו' },
+  kolsadna: { where: 'פורטל ארצי', price: 'מ-₪150 בדרום', strong: 'ביקורות של משתמשים', gap: 'לוקח עמלה. כדאי להופיע בו' },
+};
+const KEYS = [
+  { k: 'serper', n: 'Google · מתחרים', d: 'המקום של כל עסק בכל חיפוש. 2,500 בדיקות בחינם, מספיק לבערך שנתיים.', url: 'https://serper.dev/api-key', err: 'serp' },
+  { k: 'places', n: 'ביקורות בגוגל מפות', d: 'דירוג ומספר ביקורות, שלנו ושל המתחרים. דורש חיוב פעיל ב-Google Cloud, בתוך המכסה החינמית.', url: 'https://console.cloud.google.com/google/maps-apis/credentials', err: 'places' },
+  { k: 'gemini', n: 'Gemini', d: 'בדיקת השאלות ב-Gemini, עם חיפוש בגוגל. מפתח חינמי.', url: 'https://aistudio.google.com/apikey', err: 'geo' },
+  { k: 'openai', n: 'ChatGPT', d: 'בדיקת השאלות ב-ChatGPT עם חיפוש באינטרנט. בתשלום, כמה שקלים בחודש.', url: 'https://platform.openai.com/api-keys', err: 'geo' },
+  { k: 'perplexity', n: 'Perplexity', d: 'בדיקת השאלות ב-Perplexity. בתשלום, כמה שקלים בחודש.', url: 'https://www.perplexity.ai/account/api/keys', err: 'geo' },
+];
+
+const norm = s => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
+const pct = v => (v * 100 >= 10 ? Math.round(v * 100) : (v * 100).toFixed(1)) + '%';
+const CTR_CURVE = [0.28, 0.15, 0.10, 0.07, 0.055, 0.045, 0.035, 0.03, 0.025, 0.02];
+const ctrAt = p => p <= 10 ? CTR_CURVE[Math.max(0, Math.round(p) - 1)] : p <= 20 ? 0.008 : 0.002;
+const TOP3 = (CTR_CURVE[0] + CTR_CURVE[1] + CTR_CURVE[2]) / 3;
+const isBrand = q => /חרס|סיוון|סיון|heres|sivan/i.test(q);
+const entities = () => [DATA.cfg.us].concat(DATA.cfg.competitors);
+const entName = id => (entities().find(e => e.id === id) || { name: id }).name.replace(' (אנחנו)', '');
+const last = a => a && a.length ? a[a.length - 1] : null;
+
+function gscMap(rows) {
+  const m = new Map();
+  (rows || []).forEach(r => m.set(norm(r[0]), { q: r[0], c: r[1], i: r[2], p: r[3] }));
+  return m;
+}
+
+function kwStats(kw) {
+  const g = DATA.gsc || {};
+  const cur = gscMap(g.queries).get(norm(kw)), prev = gscMap(g.prevQueries).get(norm(kw));
+  const manual = DATA.cfg.volumes && DATA.cfg.volumes[kw];
+  let vol = null, volKind = '';
+  if (manual) { vol = Number(manual); volKind = 'manual'; }
+  else if (cur && cur.p <= 10) { vol = cur.i; volKind = 'est'; }
+  else if (cur) { vol = cur.i; volKind = 'min'; }
+  const clicks = cur ? cur.c : 0;
+  const target = cur && cur.p <= 3 ? CTR_CURVE[0] : TOP3;
+  const pot = vol ? Math.max(0, Math.round(vol * target - clicks)) : 0;
+  return { kw, cur, prev, vol, volKind, pot, hist: (g.hist || {})[kw] || [] };
+}
+
+function posBadge(p) {
+  if (p == null) return '<span class="pos none">—</span>';
+  const cls = p <= 3 ? ' good' : p <= 10 ? ' mid' : ' far';
+  return `<span class="pos${cls}">${Number(p).toFixed(p >= 10 ? 0 : 1).replace(/\.0$/, '')}</span>`;
+}
+function posDelta(now, before) {
+  if (now == null || before == null) return '';
+  const d = Math.round((before - now) * 10) / 10;
+  if (Math.abs(d) < 0.5) return '';
+  return `<span class="delta ${d > 0 ? 'up' : 'down'}">${d > 0 ? '▲' : '▼'}${Math.abs(d)}</span>`;
+}
+
+// קו מגמה: מקום בגוגל לאורך 12 שבועות. למעלה = מקום טוב יותר.
+function spark(hist) {
+  const pts = [];
+  for (let wk = 12; wk >= 0; wk--) { const h = hist.find(x => x[0] === wk); if (h && h[1] != null) pts.push([12 - wk, h[1]]); }
+  if (pts.length < 2) return '<span class="muted small">אין מספיק נתונים</span>';
+  const maxP = Math.max(10, ...pts.map(p => p[1])), W = 84, H = 26;
+  const xy = pts.map(([x, p]) => [(x / 12 * (W - 4) + 2), (2 + (p - 1) / (maxP - 1) * (H - 4))]);
+  const d = xy.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+  const lastPt = xy[xy.length - 1];
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}" style="direction:ltr"><line x1="2" x2="${W - 2}" y1="${(2 + 2 / (maxP - 1) * (H - 4)).toFixed(1)}" y2="${(2 + 2 / (maxP - 1) * (H - 4)).toFixed(1)}" stroke="#e3e5e9" stroke-dasharray="2 3"/><path d="${d}" fill="none" stroke="#16181d" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${lastPt[0]}" cy="${lastPt[1]}" r="2.6" fill="#c2643a"/></svg>`;
+}
+
+const ICONS2 = {
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  rank: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  spark: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/>',
+  bot: '<rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 16h6"/>',
+  phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+};
+Object.assign(ICONS, ICONS2);
+
+function kpiX(el, icon, label, numHtml, badgeHtml, foot) {
+  el.innerHTML = `<div class="row1"><span class="label">${label}</span><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[icon]}</svg></span></div>
+    <div class="numrow"><span class="num">${numHtml}</span>${badgeHtml || ''}</div><div class="foot">${foot || ''}</div>`;
+}
+function badgeLowerBetter(now, before) {
+  if (!now || !before) return '<span class="badge flat">אין עדיין השוואה</span>';
+  const d = Math.round((before - now) * 10) / 10;
+  if (Math.abs(d) < 0.1) return '<span class="badge flat">ללא שינוי</span>';
+  return `<span class="badge ${d > 0 ? 'up' : 'down'}">${d > 0 ? '↗' : '↘'} ${Math.abs(d)} מקומות</span>`;
+}
+
+// ---------------- SEO ----------------
+function renderSeo() {
+  const g = DATA.gsc;
+  if (!g || g.error) {
+    ['sk1', 'sk2', 'sk3', 'sk4'].forEach(id => $(id).innerHTML = '');
+    $('tracked').innerHTML = '<div class="empty">החיבור ל-Search Console לא עבד בפעם האחרונה. נסו "רענון".</div>';
+    return;
+  }
+  const stats = DATA.cfg.keywords.map(kwStats);
+  const withData = stats.filter(s => s.cur);
+  const wAvg = (arr, key) => { const i = arr.reduce((s, x) => s + x[key].i, 0); return i ? arr.reduce((s, x) => s + x[key].p * x[key].i, 0) / i : 0; };
+  const nb = withData.filter(s => !isBrand(s.kw));
+  const avgNow = wAvg(nb, 'cur'), avgPrev = wAvg(nb.filter(s => s.prev), 'prev');
+  const potential = stats.reduce((s, x) => s + x.pot, 0);
+
+  kpi($('sk1'), 'search', 'כניסות מגוגל', Math.round(g.clicks), Math.round(g.prev ? g.prev.clicks : 0));
+  kpi($('sk2'), 'eye', 'הופעות בתוצאות', Math.round(g.impressions), Math.round(g.prev ? g.prev.impressions : 0));
+  kpiX($('sk3'), 'rank', 'מקום ממוצע בחיפושים במעקב', avgNow ? avgNow.toFixed(1) : '—', badgeLowerBetter(avgNow, avgPrev), 'בלי חיפושים של שם העסק');
+  kpiX($('sk4'), 'spark', 'פוטנציאל לא מנוצל', potential ? '<span dir="ltr">+' + nf.format(potential) + '</span> <small>כניסות</small>' : '—', '', 'בחודש, אם נגיע לטופ 3 בכל החיפושים במעקב');
+
+  if (!(g.queries || []).length) $('trackSub').textContent = 'גוגל עוד לא העביר מילות חיפוש. זה תקין בימים הראשונים אחרי חיבור Search Console, והן יופיעו כאן לבד.';
+  else $('trackSub').textContent = `${withData.length} מתוך ${stats.length} חיפושים כבר מביאים הופעות · ${g.range ? g.range[0].split('-').reverse().slice(0, 2).join('.') + ' – ' + g.range[1].split('-').reverse().slice(0, 2).join('.') : ''}`;
+  const sorted = withData.sort((a, b) => b.pot - a.pot || b.cur.i - a.cur.i).concat(stats.filter(s => !s.cur));
+  $('tracked').innerHTML = `<table><thead><tr><th>חיפוש</th><th class="c">מקום</th><th class="hide-m">מגמה · 12 שבועות</th><th class="c">חיפושים בחודש</th><th class="c hide-m">כניסות</th><th class="c hide-m">% לחיצה</th><th class="c">פוטנציאל</th></tr></thead><tbody>`
+    + sorted.map(s => {
+      const c = s.cur;
+      const vol = s.vol == null ? '<span class="muted">—</span>' : (s.volKind === 'min' ? '<span class="muted small">לפחות </span>' : '') + `<span dir="ltr">${s.volKind === 'est' ? '~' : ''}${nf.format(s.vol)}</span>`;
+      return `<tr><td class="q">${esc(s.kw)}${isBrand(s.kw) ? ' <span class="chip">שם העסק</span>' : ''}</td>
+        <td class="c" style="white-space:nowrap">${posBadge(c && c.p)}${posDelta(c && c.p, s.prev && s.prev.p)}</td>
+        <td class="hide-m">${s.hist.length ? spark(s.hist) : '<span class="muted small">' + (c ? 'אין מספיק נתונים' : 'עוד לא מופיעים') + '</span>'}</td>
+        <td class="c n">${vol}</td><td class="c n hide-m">${c ? nf.format(c.c) : '<span class="muted">0</span>'}</td>
+        <td class="c n hide-m">${c && c.i ? pct(c.c / c.i) : '<span class="muted">—</span>'}</td>
+        <td class="c">${s.pot ? `<span class="potential" dir="ltr">+${nf.format(s.pot)}</span>` : '<span class="muted">—</span>'}</td></tr>`;
+    }).join('') + '</tbody></table>';
+
+  oppList($('seoOpps'), buildOpps().filter(o => o.area === 'SEO').slice(0, 5));
+
+  const prevSet = new Set((g.prevQueries || []).map(r => norm(r[0])));
+  ranked($('newQ'), (g.queries || []).filter(r => !prevSet.has(norm(r[0]))).map(r => ({ k: r[0], v: r[2] })).sort((a, b) => b.v - a.v), 7);
+
+  const tracked = new Set(DATA.cfg.keywords.map(norm));
+  const all = (g.queries || []).slice().sort((a, b) => b[1] - a[1] || b[2] - a[2]).slice(0, 15);
+  $('allQ').innerHTML = all.length ? `<table><thead><tr><th>חיפוש</th><th class="c">הופעות</th><th class="c">כניסות</th><th class="c">מקום</th><th></th></tr></thead><tbody>`
+    + all.map(r => `<tr><td class="q">${esc(r[0])}</td><td class="c n">${nf.format(r[2])}</td><td class="c n">${nf.format(r[1])}</td><td class="c">${posBadge(r[3])}</td>
+      <td>${tracked.has(norm(r[0])) ? '<span class="chip">במעקב</span>' : `<button class="btn sm" data-track="${esc(r[0])}">+ למעקב</button>`}</td></tr>`).join('')
+    + '</tbody></table>' : '<div class="empty">אין עדיין נתונים</div>';
+
+  const brand = { c: 0, i: 0 }, gen = { c: 0, i: 0 };
+  (g.queries || []).forEach(r => { const t = isBrand(r[0]) ? brand : gen; t.c += r[1]; t.i += r[2]; });
+  $('brandSplit').innerHTML = `<div class="rank">
+      <div class="small muted" style="font-weight:600">כניסות</div>${rankRows([{ k: 'חיפוש כללי (סדנה, קרמיקה...)', v: gen.c }, { k: 'שם העסק', v: brand.c }])}
+      <div class="small muted" style="font-weight:600;margin-top:6px">הופעות</div>${rankRows([{ k: 'חיפוש כללי (סדנה, קרמיקה...)', v: gen.i }, { k: 'שם העסק', v: brand.i }])}</div>`;
+}
+
+function rankRows(rows) {
+  const total = rows.reduce((s, r) => s + r.v, 0) || 1, top = Math.max(...rows.map(r => r.v), 1);
+  return rows.map(r => `<div class="rk"><div class="line"><span class="name">${esc(r.k)}</span><span class="nums"><span class="val">${nf.format(Math.round(r.v))}</span><span class="pct">${Math.round(r.v / total * 100)}%</span></span></div>
+    <div class="track"><div class="fill" style="width:${(r.v / top * 100).toFixed(1)}%"></div></div></div>`).join('');
+}
+
+// ---------------- הזדמנויות ----------------
+function buildOpps() {
+  const out = [], g = DATA.gsc || {};
+  const stats = DATA.cfg.keywords.map(kwStats);
+  stats.filter(s => s.cur && s.cur.p > 3 && s.cur.p <= 20 && !isBrand(s.kw)).forEach(s => out.push({
+    area: 'SEO', icon: '🔎', score: s.pot + 5,
+    title: `להעלות את "${s.kw}" ממקום ${Math.round(s.cur.p)} לשלושת הראשונים`,
+    why: `${s.volKind === 'manual' ? '' : '~'}${nf.format(s.vol || 0)} חיפושים בחודש. בטופ 3 זה עוד ~${nf.format(s.pot)} כניסות בחודש. לחזק באתר קטע שעונה בדיוק על החיפוש הזה.`,
+  }));
+  (g.queries || []).filter(r => r[3] <= 10 && r[2] >= 15 && r[1] / r[2] < ctrAt(r[3]) * 0.5).forEach(r => out.push({
+    area: 'SEO', icon: '✏️', score: r[2] * (ctrAt(r[3]) - r[1] / r[2]) + 3,
+    title: `לשפר את הכותרת והתיאור בגוגל עבור "${r[0]}"`,
+    why: `מופיעים במקום ${Math.round(r[3])}, אבל רק ${pct(r[1] / r[2])} לוחצים. במקום הזה מצופה ~${pct(ctrAt(r[3]))}.`,
+  }));
+  stats.filter(s => !s.cur && !isBrand(s.kw)).slice(0, 3).forEach(s => out.push({
+    area: 'SEO', icon: '➕', score: 2,
+    title: `אנחנו לא מופיעים בכלל בחיפוש "${s.kw}"`,
+    why: 'להוסיף באתר טקסט שעונה על החיפוש הזה (כותרת, פסקה או שאלה נפוצה), רק אם זה שירות שסיוון באמת נותנת.',
+  }));
+
+  const serp = last(DATA.serp);
+  if (serp) {
+    Object.keys(serp.r).forEach(kw => {
+      const r = serp.r[kw]; if (!r.p) return;
+      const us = r.p.us || 99;
+      const ahead = Object.keys(r.p).filter(id => id !== 'us' && r.p[id] < us && r.p[id] <= 5);
+      if (ahead.length && us > 3) out.push({
+        area: 'SEO', icon: '🏁', score: 4 + ahead.length,
+        title: `ב-"${kw}" ${ahead.map(entName).join(', ')} לפנינו`,
+        why: `${ahead.map(id => entName(id) + ' במקום ' + r.p[id]).join(', ')}. אנחנו ${us === 99 ? 'לא בעשרים הראשונים' : 'במקום ' + us}.`,
+      });
+    });
+  }
+
+  const geo = last(DATA.geo);
+  if (geo) {
+    Object.keys(geo.r).forEach(q => {
+      const r = geo.r[q], engines = Object.keys(r).filter(e => r[e] && r[e].m != null);
+      if (!engines.length || engines.some(e => r[e].m)) return;
+      const others = [...new Set(engines.flatMap(e => r[e].c || []))];
+      out.push({
+        area: 'GEO', icon: '🤖', score: others.length ? 6 : 3,
+        title: `ה-AI לא ממליץ עלינו כשמבקשים: "${q}"`,
+        why: others.length ? `במקום זה מזכירים את ${others.map(entName).join(', ')}. כדאי עמוד או שאלה נפוצה באתר שעונים בדיוק על זה, ולהופיע באתרים שה-AI מצטט.` : 'כדאי עמוד או שאלה נפוצה באתר שעונים בדיוק על זה, וביקורות שמזכירות את סוג הסדנה.',
+      });
+    });
+  }
+
+  const pl = last(DATA.places);
+  if (pl && pl.r.us) {
+    const mine = pl.r.us[1];
+    Object.keys(pl.r).filter(id => id !== 'us' && pl.r[id][1] > mine).forEach(id => out.push({
+      area: 'ביקורות', icon: '⭐', score: 5,
+      title: `ל${entName(id)} יש ${pl.r[id][1]} ביקורות בגוגל, לנו ${mine}`,
+      why: 'מספר הביקורות משפיע על המקום בגוגל מפות ועל ההמלצות של AI. לבקש ביקורת מכל לקוח בסוף סדנה.',
+    }));
+  }
+  const taken = new Set((DATA.tasks || []).map(t => t.title));
+  return out.filter(o => !taken.has(o.title)).sort((a, b) => b.score - a.score);
+}
+
+function oppList(el, opps, emptyText) {
+  if (!opps.length) { el.innerHTML = `<div class="empty">${emptyText || 'אין כרגע הזדמנויות חדשות. הן יופיעו כשיהיו מספיק נתונים.'}</div>`; return; }
+  el.innerHTML = '<div class="opps">' + opps.map(o => `<div class="opp"><span class="dot">${o.icon}</span>
+    <div class="body"><div class="t">${esc(o.title)}</div><div class="w">${esc(o.why)}</div></div>
+    <button class="btn sm" data-opp="${esc(JSON.stringify({ title: o.title, why: o.why, area: o.area }))}">+ למשימות</button></div>`).join('') + '</div>';
+}
+
+// מערבב בין התחומים, כדי שהזדמנויות של AI וביקורות לא ייבלעו מתחת לגוגל.
+function mixOpps(opps, n) {
+  const by = {}; opps.forEach(o => (by[o.icon] = by[o.icon] || []).push(o));
+  const lists = Object.values(by).sort((a, b) => b[0].score - a[0].score), out = [];
+  for (let i = 0; out.length < n && lists.some(l => l[i]); i++) lists.forEach(l => { if (l[i] && out.length < n) out.push(l[i]); });
+  return out;
+}
+
+// ---------------- דפי נחיתה ----------------
+function pIdx(p) {
+  if (p.live !== 200) return '<span class="chip down">לא באוויר</span>';
+  if (!p.idx) return '<span class="chip">ממתין לבדיקה</span>';
+  if (p.idx.v === 'PASS') return '<span class="chip up">באינדקס</span>';
+  return `<span class="chip warn" title="${esc(p.idx.s || '')}">עוד לא באינדקס</span>`;
+}
+function pAi(p) {
+  if (!p.q) return '<span class="muted small">—</span>';
+  const cells = ENGINES_LIST.map(e => geoCell(p.q, e));
+  if (cells.every(c => c.v === 'u')) return '<span class="muted small">יבדק ביום ראשון</span>';
+  return `<span class="aidots" title="${esc(p.q)}">${cells.map((c, i) => `<i class="${c.v === 'y' ? 'y' : c.v === 'n' ? 'n' : ''}" title="${ENG[ENGINES_LIST[i]]}"></i>`).join('')}</span>`;
+}
+function pageOpps(L) {
+  const out = [], today = Date.now();
+  L.pages.forEach(p => {
+    const age = p.lastmod ? (today - Date.parse(p.lastmod)) / 864e5 : 99;
+    if (p.live === 200 && p.idx && p.idx.v !== 'PASS' && age > 5) out.push({ area: 'SEO', icon: '📥', score: 9,
+      title: `לבקש ב-Search Console הוספה לאינדקס של ${p.path}`,
+      why: `הדף "${p.name}" באוויר ${Math.round(age)} ימים וגוגל עוד לא הכניס אותו (${p.idx.s || 'לא ידוע'}). בדיקת כתובת ← "בקשה להוספה לאינדקס".` });
+    if (p.live !== 200) out.push({ area: 'אתר', icon: '⚠️', score: 10, title: `הדף ${p.path} לא נפתח (${p.live})`, why: 'לבדוק שהוא עלה לאתר ושהכתובת נכונה.' });
+    if (p.g && p.g.i >= 40 && p.g.c / p.g.i < 0.015) out.push({ area: 'SEO', icon: '✏️', score: 6,
+      title: `לשפר את הכותרת והתיאור של "${p.name}"`,
+      why: `${nf.format(p.g.i)} הופעות אבל רק ${pct(p.g.c / p.g.i)} לוחצים. כותרת שעונה בדיוק על החיפוש תביא יותר כניסות.` });
+    if (p.kw && p.kw.p > 3 && p.kw.p <= 15) out.push({ area: 'SEO', icon: '🔎', score: 7 - p.kw.p / 5,
+      title: `לדחוף את "${p.primary}" ממקום ${Math.round(p.kw.p)} לטופ 3`,
+      why: `הדף "${p.name}" כבר בעמוד ${p.kw.p <= 10 ? 'הראשון' : 'השני'}. עוד פסקה שעונה על השאלה, תמונה, וקישורים אליו מדפים אחרים יכולים להקפיץ אותו.` });
+    if (p.ga.s >= 15 && !p.leads) out.push({ area: 'אתר', icon: '💬', score: 5,
+      title: `"${p.name}" מקבל ביקורים בלי פניות`,
+      why: `${p.ga.s} ביקורים ואף לחיצה על וואטסאפ או טלפון. לבדוק שהכפתור בולט ושההודעה המוכנה מתאימה.` });
+    if (p.q) {
+      const cells = ENGINES_LIST.map(e => geoCell(p.q, e)).filter(c => c.v !== 'u');
+      if (cells.length && !cells.some(c => c.v === 'y')) out.push({ area: 'GEO', icon: '🤖', score: 4,
+        title: `ה-AI עוד לא מפנה ל"${p.name}"`,
+        why: `בשאלה "${p.q}" לא ממליצים עלינו. ביקורות שמזכירות את סוג הסדנה ואזכור באתרים חיצוניים עוזרים, וגם הזמן: AI מתעדכן לאט.` });
+    }
+  });
+  const taken = new Set((DATA.tasks || []).map(t => t.title));
+  return out.filter(o => !taken.has(o.title)).sort((a, b) => b.score - a.score);
+}
+let openPage = null;
+function renderPages() {
+  const L = DATA.landing;
+  if (!L || L.error || !L.pages) {
+    ['pk1', 'pk2', 'pk3', 'pk4'].forEach(id => $(id).innerHTML = '');
+    $('pTable').innerHTML = `<div class="empty">${L && L.error ? 'לא הצלחנו לקרוא את רשימת הדפים מהאתר: ' + esc(L.error) : 'הנתונים יופיעו אחרי הרענון הבא'}</div>`;
+    $('pFunnel').innerHTML = ''; $('pOpps').innerHTML = ''; $('pPlanned').innerHTML = ''; return;
+  }
+  const P = L.pages, sum = (f) => P.reduce((s, p) => s + (f(p) || 0), 0);
+  const live = P.filter(p => p.live === 200), idx = live.filter(p => p.idx && p.idx.v === 'PASS');
+  const imp = P.filter(p => p.g && p.g.i), clk = P.filter(p => p.g && p.g.c), led = P.filter(p => p.leads);
+  kpiX($('pk1'), 'eye', 'דפים באוויר', `${live.length}<small> / ${P.length + (L.planned || []).length}</small>`, '', `${(L.planned || []).length} מתוכננים`);
+  kpiX($('pk2'), 'search', 'בתוך גוגל (אינדקס)', `${idx.length}<small> / ${live.length}</small>`, '', idx.length < live.length ? 'השאר ממתינים לגוגל' : 'כל הדפים באינדקס');
+  kpi($('pk3'), 'eye', 'הופעות בגוגל לדפי הנחיתה', Math.round(sum(p => p.g && p.g.i)), Math.round(sum(p => p.gp && p.gp.i)));
+  kpiX($('pk4'), 'chat', 'פניות מדפי הנחיתה', nf.format(sum(p => p.leads)), '', `וואטסאפ וטלפון · ${nf.format(sum(p => p.ga.s))} ביקורים`);
+
+  const total = P.length + (L.planned || []).length;
+  const steps = [['נבנו', P.length], ['באוויר', live.length], ['באינדקס של גוגל', idx.length], ['מופיעים בחיפוש', imp.length], ['מביאים כניסות', clk.length], ['מביאים פניות', led.length]];
+  $('pFunnel').innerHTML = steps.map(([l, n]) => `<div class="fstep"><div class="n">${n}<small> / ${total}</small></div><div class="l">${l}</div><div class="fill" style="width:${(n / (total || 1) * 100).toFixed(0)}%"></div></div>`).join('');
+
+  $('pSub').textContent = `${P.length} דפים · גוגל: ${L.range ? L.range[0].split('-').reverse().slice(0, 2).join('.') + ' – ' + L.range[1].split('-').reverse().slice(0, 2).join('.') : ''}`;
+  const rows = P.slice().sort((a, b) => ((b.g && b.g.i) || 0) - ((a.g && a.g.i) || 0) || (b.ga.s - a.ga.s));
+  $('pTable').innerHTML = `<table><thead><tr><th>דף</th><th>סטטוס</th><th>מילת מפתח</th><th class="c">מקום</th><th class="c">הופעות</th><th class="c hide-m">כניסות</th><th class="c hide-m">ביקורים</th><th class="c">פניות</th><th class="c hide-m">AI</th><th></th></tr></thead><tbody>`
+    + rows.map(p => {
+      const g = p.g || { c: 0, i: 0 }, gp = p.gp || { c: 0, i: 0 };
+      const det = openPage === p.path ? `<tr class="pdet"><td colspan="10"><div class="small muted" style="margin-bottom:6px">${p.nq ? `החיפושים שהביאו את הדף (${p.nq}):` : 'עוד אין חיפושים שהביאו את הדף.'} ${p.idx && p.idx.crawl ? '· גוגל ביקר לאחרונה ' + p.idx.crawl.split('-').reverse().slice(0, 2).join('.') : ''} ${p.ga.org ? '· ' + p.ga.org + ' ביקורים מגוגל' : ''} ${p.ga.ai ? '· ' + p.ga.ai + ' מ-AI' : ''}</div>
+          <div class="qs">${(p.top || []).map(q => `<span class="chip">${esc(q[0])} · ${nf.format(q[2])} הופעות · מקום ${Math.round(q[3])}</span>`).join('')}</div>${p.q ? `<div class="small muted" style="margin-top:8px">שאלת ה-AI של הדף: "${esc(p.q)}"</div>` : ''}</td></tr>` : '';
+      return `<tr><td class="q"><a href="https://heresbysivan.com/${esc(p.path)}" target="_blank" rel="noopener" style="color:inherit">${esc(p.name)}</a> ${p.kind === 'guide' ? '<span class="chip">מדריך</span>' : ''}${p.src === 'build' && p.lastmod && (Date.now() - Date.parse(p.lastmod)) < 14 * 864e5 ? ' <span class="chip acc">חדש</span>' : ''}</td>
+        <td>${pIdx(p)}</td><td class="small">${esc(p.primary)}</td>
+        <td class="c">${posBadge(p.kw && p.kw.p)}</td>
+        <td class="c n">${g.i ? nf.format(g.i) : '<span class="muted">0</span>'}${g.i || gp.i ? ' ' + badge(g.i, gp.i).replace('badge', 'badge sm') : ''}</td>
+        <td class="c n hide-m">${g.c ? nf.format(g.c) : '<span class="muted">0</span>'}</td>
+        <td class="c n hide-m">${p.ga.s ? nf.format(p.ga.s) : '<span class="muted">0</span>'}</td>
+        <td class="c n">${p.leads ? '<b>' + p.leads + '</b>' : '<span class="muted">0</span>'}</td>
+        <td class="c hide-m">${pAi(p)}</td>
+        <td><button class="btn sm" data-pdet="${esc(p.path)}">${openPage === p.path ? 'סגירה' : 'פירוט'}</button></td></tr>${det}`;
+    }).join('') + '</tbody></table>';
+
+  oppList($('pOpps'), pageOpps(L).slice(0, 6), 'אין כרגע מה לתקן. ההזדמנויות יופיעו כשגוגל יתחיל להציג את הדפים.');
+  const pl = L.planned || [];
+  $('pPlanned').innerHTML = pl.length ? '<div class="rank">' + pl.map(x => {
+    const d = Math.round((Date.parse(x.publish_by) - Date.now()) / 864e5);
+    return `<div class="rk"><div class="line"><span class="name">${esc(x.name)}</span><span class="nums"><span class="chip ${d < 14 ? 'warn' : ''}">${d > 0 ? 'עוד ' + d + ' ימים' : 'הגיע הזמן'}</span></span></div><div class="small muted">${esc(x.primary)} · לפרסם עד ${x.publish_by.split('-').reverse().join('.')}</div></div>`;
+  }).join('') + '</div>' : '<div class="empty">אין דפים מתוכננים</div>';
+}
+
+// ---------------- מתחרים ----------------
+function renderComp() {
+  const serp = last(DATA.serp), ents = entities();
+  if (!serp) {
+    $('matrix').innerHTML = `<div class="note">${DATA.keys.serper ? 'הבדיקה הראשונה תרוץ ביום ראשון הקרוב. אפשר גם ללחוץ "לבדוק עכשיו".' : '<b>כדי לראות את זה צריך לחבר את Serper</b> (חינם, 5 דקות) בלשונית הגדרות. בינתיים, המקום שלנו בכל חיפוש מופיע בלשונית גוגל.'}</div>`;
+    $('sov').innerHTML = '<div class="empty">מופיע אחרי הבדיקה הראשונה</div>';
+  } else {
+    const prev = DATA.serp.length > 1 ? DATA.serp[DATA.serp.length - 2] : null;
+    $('matrixSub').textContent = `נבדק ב-${serp.d.split('-').reverse().slice(0, 2).join('.')} · 20 התוצאות הראשונות בגוגל, מישראל`;
+    $('matrix').innerHTML = `<table class="matrix"><thead><tr><th>חיפוש</th>${ents.map(e => `<th class="c${e.id === 'us' ? ' me' : ''}">${esc(e.name.replace(' (אנחנו)', '').replace(' (פורטל)', ''))}${e.id === 'us' ? '<br>(אנחנו)' : ''}</th>`).join('')}<th>מקום 1 בגוגל</th><th>גוגל מפות</th></tr></thead><tbody>`
+      + DATA.cfg.keywords.map(kw => {
+        const r = serp.r[kw] || {}, p = r.p || {}, pp = prev && prev.r[kw] && prev.r[kw].p || {};
+        return `<tr><td class="q">${esc(kw)}</td>${ents.map(e => `<td class="c" style="white-space:nowrap">${posBadge(p[e.id])}${posDelta(p[e.id], pp[e.id])}</td>`).join('')}
+          <td class="small muted" style="direction:ltr;text-align:right">${esc((r.t || [])[0] || '')}</td>
+          <td class="small">${(r.m || []).map(x => x[1] === 'us' ? `<b style="color:var(--accent)">${esc(x[0])}</b>` : esc(x[0])).join('<br>') || '<span class="muted">—</span>'}</td></tr>`;
+      }).join('') + '</tbody></table>';
+    ranked($('sov'), ents.map(e => ({ k: e.name, v: Object.values(serp.r).filter(r => r.p && r.p[e.id] && r.p[e.id] <= 10).length })).filter(x => x.v).sort((a, b) => b.v - a.v), 8);
+  }
+
+  const pl = last(DATA.places);
+  if (!pl) {
+    $('reviews').innerHTML = `<div class="note">${DATA.keys.places ? 'הבדיקה הראשונה תרוץ ביום ראשון הקרוב.' : '<b>מתחבר עם מפתח של גוגל מפות</b> בלשונית הגדרות. בינתיים אפשר לעקוב ידנית: לבדוק פעם בחודש כמה ביקורות יש לנו ולכל מתחרה.'}</div>`;
+  } else {
+    const old = DATA.places.length > 4 ? DATA.places[DATA.places.length - 5] : DATA.places[0];
+    $('revSub').textContent = `נבדק ב-${pl.d.split('-').reverse().slice(0, 2).join('.')} · השינוי לעומת לפני חודש`;
+    const rows = Object.keys(pl.r).map(id => ({ id, r: pl.r[id][0], c: pl.r[id][1], d: pl.r[id][1] - ((old.r[id] || [])[1] || pl.r[id][1]) })).sort((a, b) => b.c - a.c);
+    const top = Math.max(...rows.map(x => x.c), 1);
+    $('reviews').innerHTML = '<div class="rank">' + rows.map(x => `<div class="rk"><div class="line"><span class="name" ${x.id === 'us' ? 'style="color:var(--accent);font-weight:700"' : ''}>${esc(entName(x.id))}</span>
+      <span class="nums"><span class="stars">★</span><span class="val">${x.r ? x.r.toFixed(1) : '—'}</span><span class="pct">${nf.format(x.c)} ביקורות</span>${x.d > 0 ? `<span class="delta up">+${x.d}</span>` : ''}</span></div>
+      <div class="track"><div class="fill" style="width:${(x.c / top * 100).toFixed(1)}%;${x.id === 'us' ? 'background:var(--accent)' : ''}"></div></div></div>`).join('') + '</div>';
+  }
+
+  const serpCount = id => serp ? Object.values(serp.r).filter(r => r.p && r.p[id] && r.p[id] <= 10).length : null;
+  $('ccards').innerHTML = DATA.cfg.competitors.map(c => {
+    const i = COMP_INFO[c.id] || {}, rv = pl && pl.r[c.id];
+    return `<div class="ccard"><h3>${esc(c.name)}</h3><div class="meta">${esc(i.where || c.domain || '')}</div>
+      ${i.price ? `<div class="kv"><b>מחיר:</b> ${esc(i.price)}</div>` : ''}
+      ${i.strong ? `<div class="kv"><b>חזק ב:</b> ${esc(i.strong)}</div>` : ''}
+      ${i.gap ? `<div class="kv"><b>הפער שלנו:</b> ${esc(i.gap)}</div>` : ''}
+      <div class="others" style="margin-top:10px">${serpCount(c.id) != null ? `<span class="chip">${serpCount(c.id)} חיפושים בעמוד 1</span>` : ''}${rv ? `<span class="chip"><span class="stars">★</span> ${rv[0] || '—'} · ${rv[1]} ביקורות</span>` : ''}</div></div>`;
+  }).join('');
+}
+
+// ---------------- GEO ----------------
+function geoCell(q, e) {
+  const latest = last(DATA.geo), a = latest && latest.r[q] && latest.r[q][e];
+  const m = DATA.manual[q] && DATA.manual[q][e];
+  if (m && (!a || a.err || m.t.slice(0, 10) >= latest.d)) return { v: m.v, man: true };
+  if (a && a.m != null) return { v: a.m ? 'y' : 'n', link: a.l, comps: a.c || [] };
+  return { v: 'u' };
+}
+
+function renderGeo() {
+  const qs = DATA.cfg.questions, latest = last(DATA.geo);
+  ENGINES_LIST.forEach((e, i) => {
+    const cells = qs.map(q => geoCell(q, e)).filter(c => c.v !== 'u');
+    const yes = cells.filter(c => c.v === 'y').length;
+    const prevRun = DATA.geo.length > 1 ? DATA.geo[DATA.geo.length - 2] : null;
+    let badge = '';
+    if (prevRun) { const pq = qs.filter(q => prevRun.r[q] && prevRun.r[q][e] && prevRun.r[q][e].m != null); badge = pq.length ? badgeRate(yes / (cells.length || 1), pq.filter(q => prevRun.r[q][e].m).length / pq.length) : ''; }
+    kpiX($('gk' + (i + 1)), 'bot', `ממליצים עלינו ב-${ENG[e]}`, cells.length ? Math.round(yes / cells.length * 100) + '<small>%</small>' : '—',
+      cells.length ? badge : '<span class="badge flat">עוד לא נבדק</span>', cells.length ? `${yes} מתוך ${cells.length} שאלות` : (DATA.keys[e === 'chatgpt' ? 'openai' : e] ? 'הבדיקה תרוץ ביום ראשון' : 'אפשר לסמן ידנית או לחבר בהגדרות'));
+  });
+  const aiNow = (DATA.ga.ai || []).filter(r => (r.d[1] || 'date_range_0') === 'date_range_0').reduce((s, r) => s + r.m[0], 0);
+  const aiBefore = (DATA.ga.ai || []).filter(r => r.d[1] === 'date_range_1').reduce((s, r) => s + r.m[0], 0);
+  kpi($('gk4'), 'users', 'כניסות מעוזרי AI', aiNow, aiBefore);
+
+  $('geoSub').textContent = latest ? `בדיקה אחרונה: ${latest.d.split('-').reverse().slice(0, 2).join('.')} · ${qs.length} שאלות` : `${qs.length} שאלות · הבדיקה האוטומטית מתחילה אחרי חיבור מפתח בהגדרות`;
+  const off = e => !DATA.keys[e === 'chatgpt' ? 'openai' : e] && !qs.some(q => geoCell(q, e).v !== 'u');
+  const offList = ENGINES_LIST.filter(off);
+  $('geoTable').innerHTML = (offList.length ? `<div class="small muted" style="margin:0 0 10px">${offList.map(e => ENG[e]).join(' ו-')} לא נבדקים אוטומטית כי אין להם מפתח. אפשר לחבר מפתח בהגדרות, או ללחוץ על תא ולסמן ידנית. <button class="btn sm" data-goto="settings">להגדרות</button></div>` : '')
+    + `<table class="geo"><thead><tr><th>שאלה של לקוח</th>${ENGINES_LIST.map(e => `<th class="c">${ENG[e]}${off(e) ? '<div class="small muted" style="font-weight:400">לא מחובר</div>' : ''}</th>`).join('')}</tr></thead><tbody>`
+    + qs.map(q => {
+      const cells = ENGINES_LIST.map(e => [e, geoCell(q, e)]);
+      const others = [...new Set(cells.flatMap(([, c]) => c.comps || []))];
+      const texts = DATA.geoText[q] || {};
+      return `<tr><td class="q">${esc(q)}${others.length ? `<div class="others">${others.map(id => `<span class="chip warn">${esc(entName(id))}</span>`).join('')}</div>` : ''}</td>
+        ${cells.map(([e, c]) => `<td class="c" data-label="${ENG[e]}"><button aria-label="${ENG[e]}: ${c.v === 'y' ? 'ממליץ עלינו' : c.v === 'n' ? 'לא מזכיר אותנו' : 'לא נבדק'}" class="cell ${c.v}${c.man ? ' man' : ''}" data-q="${esc(q)}" data-e="${e}" title="${esc(texts[e] || (c.v === 'u' ? (off(e) ? 'לא נבדק: אין מפתח. לחיצה מסמנת ידנית' : 'עוד לא נבדק') : ''))}">${c.v === 'y' ? '✓' : c.v === 'n' ? '✗' : (off(e) ? '—' : '·')}</button></td>`).join('')}</tr>`;
+    }).join('') + '</tbody></table>';
+
+  const counts = {};
+  if (latest) Object.values(latest.r).forEach(r => Object.values(r).forEach(a => {
+    if (!a || a.m == null) return;
+    if (a.m) counts.us = (counts.us || 0) + 1;
+    (a.c || []).forEach(id => counts[id] = (counts[id] || 0) + 1);
+  }));
+  ranked($('geoWho'), Object.keys(counts).map(id => ({ k: entName(id) + (id === 'us' ? ' (אנחנו)' : ''), v: counts[id] })).sort((a, b) => b.v - a.v), 8);
+  if (!latest) $('geoWho').innerHTML = '<div class="empty">מופיע אחרי הבדיקה האוטומטית הראשונה</div>';
+  ranked($('aiSrc'), merge((DATA.ga.ai || []).filter(r => (r.d[1] || 'date_range_0') === 'date_range_0'), r => AI_NAMES[r.d[0]] || r.d[0]));
+  if (!aiNow) $('aiSrc').innerHTML = '<div class="empty">עוד לא היו כניסות מעוזרי AI ב-28 הימים האחרונים</div>';
+}
+const ENGINES_LIST = ['chatgpt', 'gemini', 'perplexity'];
+function badgeRate(now, before) {
+  const d = Math.round((now - before) * 100);
+  if (!d) return '<span class="badge flat">ללא שינוי</span>';
+  return `<span class="badge ${d > 0 ? 'up' : 'down'}">${d > 0 ? '↗' : '↘'} ${Math.abs(d)}%</span>`;
+}
+
+// ---------------- לידים ----------------
+function renderLeads() {
+  kpi($('lk1'), 'chat', 'קליקים לוואטסאפ', eventCount('whatsapp_click', 'date_range_0'), eventCount('whatsapp_click', 'date_range_1'));
+  kpi($('lk2'), 'phone', 'לחיצות על הטלפון', eventCount('phone_click', 'date_range_0'), eventCount('phone_click', 'date_range_1'));
+  kpi($('lk3'), 'mail', 'נרשמו לניוזלטר', eventCount('newsletter_signup', 'date_range_0'), eventCount('newsletter_signup', 'date_range_1'));
+  const m = new Map();
+  (DATA.ga.leads || []).forEach(r => {
+    const ch = CHANNELS[r.d[0]] || r.d[0], src = AI_NAMES[r.d[1]] || SOURCES[r.d[1]] || r.d[1];
+    const k = ch + (src && !['ישיר', '(not set)'].includes(src) && src !== ch ? ' · ' + src : '');
+    const o = m.get(k) || { k, whatsapp_click: 0, phone_click: 0, newsletter_signup: 0 };
+    o[r.d[2]] = (o[r.d[2]] || 0) + r.m[0]; m.set(k, o);
+  });
+  const rows = [...m.values()].map(o => Object.assign(o, { t: o.whatsapp_click + o.phone_click + o.newsletter_signup })).sort((a, b) => b.t - a.t);
+  $('leadTable').innerHTML = rows.length ? `<table><thead><tr><th>מאיפה הגיעו</th><th class="c">וואטסאפ</th><th class="c">טלפון</th><th class="c">ניוזלטר</th><th class="c">סה"כ</th></tr></thead><tbody>`
+    + rows.slice(0, 10).map(o => `<tr><td class="q">${esc(o.k)}</td><td class="c n">${o.whatsapp_click || '<span class="muted">0</span>'}</td><td class="c n">${o.phone_click || '<span class="muted">0</span>'}</td><td class="c n">${o.newsletter_signup || '<span class="muted">0</span>'}</td><td class="c n"><b>${o.t}</b></td></tr>`).join('')
+    + '</tbody></table>' : '<div class="empty">אין עדיין פניות ב-28 הימים האחרונים</div>';
+  ranked($('heard2'), merge((DATA.ga.heard || []).filter(r => !unknown(r.d[0])), r => r.d[0]));
+}
+
+// ---------------- משימות ----------------
+const STATUSES = [['todo', 'לעשות'], ['doing', 'בעבודה'], ['done', 'בוצע']];
+const IMPACT_CLS = { 'גבוה': 'acc', 'בינוני': '', 'נמוך': '' };
+function renderTasks() {
+  const tasks = DATA.tasks || [];
+  $('taskCnt').textContent = tasks.filter(t => t.status !== 'done').length || '';
+  oppList($('allOpps'), mixOpps(buildOpps(), 8));
+  $('board').innerHTML = STATUSES.map(([st, label], si) => {
+    const list = tasks.filter(t => t.status === st);
+    return `<div class="colm ${st}"><h3>${label} <span>${list.length}</span></h3>${list.map(t => `<div class="task">
+      <div class="t">${esc(t.title)}</div>${t.why ? `<div class="w">${esc(t.why)}</div>` : ''}
+      <div class="meta"><span class="chip">${esc(t.area || '')}</span><span class="chip">${esc(t.owner || '')}</span>${t.impact ? `<span class="chip ${IMPACT_CLS[t.impact] || ''}">השפעה ${esc(t.impact)}</span>` : ''}
+        <span class="mv">${si > 0 ? `<button data-mv="${t.id}" data-to="${STATUSES[si - 1][0]}" title="אחורה">→</button>` : ''}${si < 2 ? `<button data-mv="${t.id}" data-to="${STATUSES[si + 1][0]}" title="קדימה">←</button>` : ''}<button data-del="${t.id}" title="מחיקה">✕</button></span></div></div>`).join('') || '<div class="empty" style="padding:12px 0">ריק</div>'}</div>`;
+  }).join('');
+}
+function saveTasks() {
+  $('saveState').textContent = 'שומר...';
+  run('saveTasks', [DATA.tasks], () => $('saveState').textContent = 'נשמר ✓');
+  renderTasks(); renderSeo();
+}
+function addTask(t) {
+  DATA.tasks = DATA.tasks || [];
+  DATA.tasks.unshift(Object.assign({ id: Math.random().toString(36).slice(2, 10), owner: 'אופיר', impact: 'בינוני', status: 'todo', created: new Date().toISOString().slice(0, 10) }, t));
+  saveTasks();
+}
+
+// ---------------- הגדרות ----------------
+function renderSettings() {
+  const conn = (ok, err, name, desc, extra) => `<div class="conn"><span class="st ${err ? 'err' : ok ? 'ok' : ''}"></span><span class="nm">${name}</span><span class="ds">${desc}${err ? `<br><span style="color:var(--down)">שגיאה אחרונה: ${esc(err)}</span>` : ''}</span>${extra || ''}</div>`;
+  const E = DATA.errors || {};
+  $('conns').innerHTML = conn(true, '', 'Google Analytics', 'מבקרים, מקורות ולידים. מתעדכן כל בוקר.', '<span class="chip up">מחובר</span>')
+    + conn(!(DATA.gsc && DATA.gsc.error), DATA.gsc && DATA.gsc.error, 'Search Console', 'חיפושים, מקומות ולחיצות בגוגל. מתעדכן כל בוקר, באיחור של 2-3 ימים.', '<span class="chip up">מחובר</span>')
+    + KEYS.map(k => conn(DATA.keys[k.k], DATA.keys[k.k] && E[k.err], k.n, `${k.d} <a href="${k.url}" target="_blank" rel="noopener">איפה מקבלים מפתח</a>`,
+      DATA.keys[k.k] ? `<span class="chip up">מחובר</span><button class="btn sm" data-unkey="${k.k}">ניתוק</button>`
+        : `<div class="in"><input class="f" type="password" id="key_${k.k}" placeholder="להדביק כאן את המפתח" autocomplete="off"><button class="btn sm dark" data-key="${k.k}">חיבור</button></div>`)).join('');
+  const c = DATA.cfg;
+  $('cfgKw').value = c.keywords.join('\n');
+  $('cfgQ').value = c.questions.join('\n');
+  $('cfgC').value = c.competitors.map(x => [x.name, x.domain, (x.match || []).join(', '), x.place].join(' | ')).join('\n');
+  $('cfgVol').value = Object.keys(c.volumes || {}).map(k => k + ' | ' + c.volumes[k]).join('\n');
+}
+function readCfg() {
+  const lines = id => $(id).value.split('\n').map(s => s.trim()).filter(Boolean);
+  const old = DATA.cfg.competitors;
+  const volumes = {};
+  lines('cfgVol').forEach(l => { const [k, v] = l.split('|').map(s => s.trim()); if (k && Number(v)) volumes[k] = Number(v); });
+  return {
+    keywords: lines('cfgKw'), questions: lines('cfgQ'), volumes,
+    competitors: lines('cfgC').map((l, i) => {
+      const [name, domain, match, place] = l.split('|').map(s => (s || '').trim());
+      const prev = old.find(o => o.name === name);
+      return { id: prev ? prev.id : 'c' + Date.now().toString(36) + i, name, domain, match: (match || '').split(',').map(s => s.trim()).filter(Boolean), place };
+    }),
+  };
+}
+
+// ---------------- חיבור לשרת ----------------
+function run(fn, args, ok, fail) {
+  google.script.run.withSuccessHandler(ok || (() => {})).withFailureHandler(fail || (e => console.error(e)))[fn](...(args || []));
+}
+
+function runLabels() {
+  const s = DATA.keys.serper || DATA.keys.places, g = DATA.keys.gemini || DATA.keys.openai || DATA.keys.perplexity;
+  if (!$('runSerp').disabled) $('runSerp').textContent = s ? 'לבדוק עכשיו' : 'לחיבור בהגדרות';
+  if (!$('runGeo').disabled) $('runGeo').textContent = g ? 'לבדוק עכשיו' : 'לחיבור בהגדרות';
+}
+function renderAll() {
+  runLabels();
+  render(); renderSeo(); renderPages(); renderComp(); renderGeo(); renderLeads(); renderTasks(); renderSettings();
+}
+
+function showView(v) {
+  document.querySelectorAll('.tab').forEach(b => { b.classList.toggle('on', b.dataset.v === v); b.setAttribute('aria-selected', b.dataset.v === v); });
+  document.querySelectorAll('.view').forEach(m => m.classList.toggle('on', m.id === 'v-' + v));
+  try { sessionStorage.setItem('view', v); } catch (e) {}
+  window.scrollTo(0, 0);
+}
+
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  if (b.classList.contains('tab')) return showView(b.dataset.v);
+  if (b.dataset.goto) return showView(b.dataset.goto);
+  if (b.dataset.pdet) { openPage = openPage === b.dataset.pdet ? null : b.dataset.pdet; renderPages(); return; }
+  if (b.dataset.opp) { addTask(JSON.parse(b.dataset.opp)); b.textContent = 'נוסף ✓'; b.disabled = true; return; }
+  if (b.dataset.mv) { const t = DATA.tasks.find(x => x.id === b.dataset.mv); if (t) { t.status = b.dataset.to; saveTasks(); } return; }
+  if (b.dataset.del) {
+    if (!b.classList.contains('confirm')) { b.classList.add('confirm'); b.textContent = 'למחוק?'; setTimeout(() => { if (b.isConnected) { b.classList.remove('confirm'); b.textContent = '✕'; } }, 3000); return; }
+    DATA.tasks = DATA.tasks.filter(x => x.id !== b.dataset.del); saveTasks(); return;
+  }
+  if (b.dataset.track) {
+    DATA.cfg.keywords.push(b.dataset.track);
+    run('saveCfg', [Object.assign({}, DATA.cfg)], c => { DATA.cfg = Object.assign(DATA.cfg, c); });
+    renderSeo(); renderSettings(); return;
+  }
+  if (b.dataset.q) {
+    const cur = geoCell(b.dataset.q, b.dataset.e).v, next = cur === 'u' ? 'y' : cur === 'y' ? 'n' : '';
+    DATA.manual[b.dataset.q] = DATA.manual[b.dataset.q] || {};
+    if (next) DATA.manual[b.dataset.q][b.dataset.e] = { v: next, t: new Date().toISOString() };
+    else { delete DATA.manual[b.dataset.q][b.dataset.e]; if (cur !== 'u') DATA.manual[b.dataset.q][b.dataset.e] = { v: 'u', t: new Date().toISOString() }; }
+    run('saveManual', [b.dataset.q, b.dataset.e, next || 'u']);
+    renderGeo(); return;
+  }
+  if (b.dataset.key) {
+    const v = $('key_' + b.dataset.key).value.trim(); if (!v) return;
+    b.disabled = true; b.textContent = 'שומר...';
+    run('saveKey', [b.dataset.key, v], () => { DATA.keys[b.dataset.key] = true; renderSettings(); runLabels(); }, () => { b.disabled = false; b.textContent = 'נסו שוב'; });
+    return;
+  }
+  if (b.dataset.unkey) { run('saveKey', [b.dataset.unkey, ''], () => { DATA.keys[b.dataset.unkey] = false; renderSettings(); runLabels(); }); return; }
+  if (b.id === 'ntAdd') {
+    const title = $('ntTitle').value.trim(); if (!title) return $('ntTitle').focus();
+    addTask({ title, why: $('ntWhy').value.trim(), area: $('ntArea').value, owner: $('ntOwner').value, impact: $('ntImpact').value });
+    $('ntTitle').value = ''; $('ntWhy').value = ''; return;
+  }
+  if (b.id === 'cfgSave') {
+    b.disabled = true; $('cfgState').textContent = 'שומר...';
+    run('saveCfg', [readCfg()], c => { DATA.cfg = Object.assign(DATA.cfg, c); b.disabled = false; $('cfgState').textContent = 'נשמר ✓ החיפושים החדשים יופיעו אחרי הרענון הבא'; renderAll(); },
+      () => { b.disabled = false; $('cfgState').textContent = 'השמירה נכשלה, נסו שוב'; });
+    return;
+  }
+  if (b.id === 'runSerp' || b.id === 'runGeo') {
+    const what = b.id === 'runSerp' ? 'serp' : 'geo';
+    const need = what === 'serp' ? DATA.keys.serper || DATA.keys.places : DATA.keys.gemini || DATA.keys.openai || DATA.keys.perplexity;
+    if (!need) { showView('settings'); return; }
+    b.disabled = true; b.textContent = what === 'geo' ? 'בודק... (עד 3 דקות)' : 'בודק...';
+    run('weeklyNow', [what], d => { DATA = d; renderAll(); b.disabled = false; b.textContent = 'לבדוק עכשיו'; },
+      () => { b.disabled = false; b.textContent = 'נסו שוב'; });
+  }
+});
+
+$('refresh').addEventListener('click', () => {
+  const btn = $('refresh'), txt = $('refreshText');
+  btn.disabled = true; txt.textContent = 'מרענן...';
+  run('refreshNow', [], d => { DATA = d; renderAll(); btn.disabled = false; txt.textContent = 'רענון'; },
+    e => { btn.disabled = false; txt.textContent = 'נסה שוב'; console.error(e); });
+});
+
+renderAll();
+try { const v = sessionStorage.getItem('view'); if (v && $('v-' + v)) showView(v); } catch (e) {}
+</script>
+</body>
+</html>
