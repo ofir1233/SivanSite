@@ -113,5 +113,36 @@
       "experience-gift.html",
       "מתנה חווייתית לזוג"
     ]
-  ]
+  ],
+  "planned": [
+    {
+      "slug": "seder-plate",
+      "name": "סדנת צלחת סדר לפסח",
+      "primary": "סדנת צלחת סדר",
+      "publish_by": "2027-02-20"
+    },
+    {
+      "slug": "teacher-gift",
+      "name": "מתנה לגננת ולמורה בסוף שנה",
+      "primary": "מתנה לגננת סוף שנה",
+      "publish_by": "2027-04-15"
+    },
+    {
+      "slug": "tu-bav",
+      "name": "דייט אובניים לט\"ו באב",
+      "primary": "רעיון לט\"ו באב",
+      "publish_by": "2027-06-25"
+    }
+  ],
+  "handmade_names": {
+    "couples.html": "סדנה לזוגות",
+    "birthday.html": "יום הולדת קרמיקה",
+    "team.html": "גיבוש וערב צוות",
+    "bachelorette.html": "מסיבת רווקות",
+    "beginners.html": "סדנה וחוג למתחילים",
+    "gift-voucher.html": "שובר מתנה",
+    "beer-sheva.html": "סדנת קרמיקה באזור באר שבע",
+    "wheel-vs-handbuilding.html": "אובניים או פיסול ביד?",
+    "en.html": "English"
+  }
 }

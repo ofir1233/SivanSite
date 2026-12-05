@@ -442,6 +442,23 @@ def update_llms(pages):
     path.write_text(src, encoding="utf-8")
 
 
+def write_manifest(pages):
+    """seo/manifest.json: the list of landing pages that the private dashboard reads to track each one."""
+    out = []
+    for path, kw in SITE["handmade_pages"].items():
+        if path == "index.html":
+            continue
+        kind = "guide" if path == "wheel-vs-handbuilding.html" else "service"
+        out.append({"path": path, "name": SITE.get("handmade_names", {}).get(path, path), "kind": kind,
+                    "primary": kw, "secondary": [], "src": "hand"})
+    for p in pages:
+        out.append({"path": p["slug"] + ".html", "name": p["crumb"], "kind": p.get("kind", "service"),
+                    "primary": p["primary_keyword"], "secondary": p.get("secondary_keywords", []),
+                    "geo_question": p.get("geo_question", ""), "lastmod": p["lastmod"], "src": "build"})
+    data = {"site": BASE, "pages": out, "planned": SITE.get("planned", [])}
+    (SEO / "manifest.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
 def main():
     files = sorted(f for f in (SEO / "pages").glob("*.json") if not f.name.startswith("_"))
     pages = [json.loads(f.read_text(encoding="utf-8")) for f in files]
@@ -461,6 +478,7 @@ def main():
         (ROOT / f"{p['slug']}.html").write_text(render(p), encoding="utf-8")
         print("wrote", p["slug"] + ".html")
     update_sitemap(pages)
+    write_manifest(pages)
     update_llms(pages)
     print("footer links refreshed in:", ", ".join(update_footers()) or "none")
 
