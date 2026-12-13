@@ -24,3 +24,8 @@ document.addEventListener("click", e => {
     gtag("event", "google_reviews_click", { link_location: where });
   }
 });
+
+// Online booking (settings in booking.js): adds a "pick a time" button on the workshop pages once it is on.
+const bookingScript = document.createElement("script");
+bookingScript.src = "booking.js?v=1";
+document.body.append(bookingScript);
