@@ -97,7 +97,7 @@ nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px
 .hero-pause { position: absolute; z-index: 1; bottom: 20px; inset-inline-end: 20px; width: 44px; height: 44px; border: 0; border-radius: 50%;
               display: grid; place-items: center; padding: 0; background: rgba(46, 38, 33, .55); backdrop-filter: blur(6px); color: #fff; cursor: pointer; }
 .hero-pause:hover { background: rgba(46, 38, 33, .8); }
-.hero-pause[hidden] { display: none; }
+.hero-pause[hidden], .btn[hidden] { display: none; }
 .hero-pause svg { width: 20px; height: 20px; fill: currentColor; }
 .hero-pause .i-play, .hero-pause[aria-pressed="true"] .i-pause { display: none; }
 .hero-pause[aria-pressed="true"] .i-play { display: block; }
