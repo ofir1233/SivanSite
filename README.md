@@ -36,6 +36,15 @@ Then open http://127.0.0.1:8780
   "פרסומת" at the start of its subject, the studio's name and address, and an unsubscribe link.
 - **Events sent:** `promo_bar_click`, `popup_view`, `newsletter_signup` (mark it as a key event in GA4), and `generate_lead` with `method: newsletter`.
 
+## Online booking (Cal.com)
+
+- `BOOKING` in `site.js`. While `username` is empty, nothing changes: every button opens WhatsApp as before.
+- Put Sivan's Cal.com username there to switch it on. The buttons marked `data-book` in `index.html` then open her
+  Cal.com calendar over the page (`data-book="workshop"` opens that event type, `data-book=""` the list of all of them).
+  The slug of each event type is in `BOOKING.events` and must match its URL in Cal.com.
+- Before switching on, try it with `?book-preview=USERNAME` at the end of the address.
+- Events sent: `booking_open`, and after a request is sent `booking_request` plus `generate_lead` with `method: booking`.
+
 ## Analytics and Google
 
 - **Google Analytics 4:** paste the Measurement ID (looks like `G-AB12CD34EF`) into `GA4_ID` at the top of `site.js`.
