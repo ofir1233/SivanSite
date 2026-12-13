@@ -40,22 +40,7 @@ const NEWSLETTER = {
   quietDays: 14,       // a visitor who closed it does not see it again for this many days
 };
 
-// Online booking with Cal.com (free plan). It stays OFF while username is empty: every button keeps
-// opening WhatsApp, exactly as before. Once Sivan has a Cal.com account, put her username here
-// (the word after cal.com/ in her booking link). The workshop buttons then open a calendar where the
-// visitor picks a free time; Sivan approves the request with one click and the visitor gets an email.
-// events: the "URL" (slug) of each event type in Cal.com. "" opens the page that lists all of them.
-// To try it before switching it on, open the site with ?book-preview=USERNAME at the end of the address.
-const BOOKING = {
-  username: "",
-  events: {
-    workshop: "beginners",      // סדנה למתחילים
-    course: "four-sessions",    // כרטיסייה ל-4 מפגשים (קובעים את המפגש הראשון)
-    event: "group-event",       // ימי הולדת וגיבוש
-    couples: "wheel-for-two",   // סדנת אובניים לשניים
-  },
-  button: "לבחירת מועד",          // the text on the workshop buttons when booking is on
-};
+// Online booking (Cal.com): settings and code are in booking.js.
 // ---------------------------------------------------------------------------
 
 // ---- Analytics ------------------------------------------------------------
@@ -101,49 +86,6 @@ if (promo && PROMO_BAR && store.get("promo-closed") !== PROMO_BAR.id) {
     store.set("promo-closed", PROMO_BAR.id);
   });
   promo.hidden = false;
-}
-
-// Online booking (see BOOKING above). When it is on, buttons with data-book open the Cal.com calendar
-// in a window over the page instead of WhatsApp. Without JavaScript, or before the calendar loads,
-// the link opens the booking page in a new tab.
-const bookUser = (BOOKING.username || new URLSearchParams(location.search).get("book-preview") || "").trim().replace(/^@/, "");
-if (bookUser && /^[\w.-]+$/.test(bookUser)) {
-  (function (C, A, L) { const p = (a, ar) => a.q.push(ar); const d = C.document; C.Cal = C.Cal || function () { const cal = C.Cal; const ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
-  Cal("init", "studio", { origin: "https://cal.com" });
-  Cal.ns.studio("ui", {
-    theme: "light",
-    hideEventTypeDetails: false,
-    layout: "month_view",
-    cssVarsPerTheme: { light: { "cal-brand": "#a8552f", "cal-brand-emphasis": "#8e4526", "cal-brand-text": "#ffffff" } },
-  });
-  document.querySelectorAll("[data-book]").forEach(el => {
-    const kind = el.dataset.book;
-    const slug = kind ? BOOKING.events[kind] : "";
-    const link = slug ? `${bookUser}/${slug}` : bookUser;
-    el.removeAttribute("data-wa");
-    el.hidden = false;
-    el.href = `https://cal.com/${link}`;
-    el.target = "_blank";
-    el.rel = "noopener";
-    if (el.dataset.bookText) el.textContent = el.dataset.bookText;
-    else if (kind && BOOKING.button) el.textContent = BOOKING.button;
-    el.addEventListener("click", e => {
-      track("booking_open", { booking_type: kind || "all", link_location: placeOf(el) });
-      if (e.ctrlKey || e.metaKey || e.shiftKey) return; // a new tab, as asked
-      e.preventDefault();
-      Cal.ns.studio("modal", { calLink: link, config: { layout: "month_view", theme: "light" } });
-      // If the calendar could not load (a blocker, a bad connection), open the booking page instead.
-      setTimeout(() => { if (!document.querySelector("cal-modal-box")) open(el.href, "_blank", "noopener"); }, 6000);
-    });
-  });
-  document.querySelectorAll("[data-book-lead]").forEach(el => { el.textContent = el.dataset.bookLead; });
-  Cal.ns.studio("on", {
-    action: "bookingSuccessfulV2",
-    callback: () => {
-      track("booking_request");
-      track("generate_lead", { method: "booking" });
-    },
-  });
 }
 
 // "How did you hear about us?" in the contact section: the answer is added to every WhatsApp message.

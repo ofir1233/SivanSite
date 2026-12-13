@@ -38,12 +38,17 @@ Then open http://127.0.0.1:8780
 
 ## Online booking (Cal.com)
 
-- `BOOKING` in `site.js`. While `username` is empty, nothing changes: every button opens WhatsApp as before.
-- Put Sivan's Cal.com username there to switch it on. The buttons marked `data-book` in `index.html` then open her
-  Cal.com calendar over the page (`data-book="workshop"` opens that event type, `data-book=""` the list of all of them).
-  The slug of each event type is in `BOOKING.events` and must match its URL in Cal.com.
-- Before switching on, try it with `?book-preview=USERNAME` at the end of the address.
-- Events sent: `booking_open`, and after a request is sent `booking_request` plus `generate_lead` with `method: booking`.
+- Settings and code: `booking.js` (loaded by `index.html` after `site.js`, and by `landing.js` on the workshop pages).
+- While `BOOKING.username` is empty, nothing changes: every button opens WhatsApp as before.
+- Put Sivan's Cal.com username there to switch it on. On the home page the buttons marked `data-book` open her
+  calendar over the page (`data-book="workshop"` opens that event type, `data-book=""` the list of all of them).
+  On the workshop pages a "לבחירת מועד" button is added before the WhatsApp button, by `BOOKING.pages`.
+- The slug of each event type is in `BOOKING.events` and must match its URL in Cal.com. If one is wrong,
+  the window closes and the visitor goes to WhatsApp with that workshop's message (event `booking_unavailable`).
+- If the calendar script is blocked (an ad blocker), the button opens the Cal.com booking page in a new tab.
+- The answer to "איך שמעת עלינו?" is put into the booking's notes.
+- Before switching on, try it with `?book-preview=USERNAME` at the end of any page's address.
+- Events sent: `booking_open`, `booking_request` plus `generate_lead` with `method: booking`, `booking_unavailable`.
 
 ## Analytics and Google
 
