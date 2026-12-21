@@ -1240,3 +1240,8 @@ main > section:not(.hero) .eyebrow.center::before, main > section:not(.hero) .ey
 /* phone pass (21.12): the drawn headline is smaller on a phone */
 @media (max-width: 900px) { .hero-v2 .hero-title { width: min(68vw, 330px, 40svh); } }
 @media (max-width: 900px) { .about-v2 { padding-top: 44px; } .about-v2 .about-photos { padding-top: 0; } }
+
+/* iPhone Safari colours the status bar from the header: on phones the header is one solid cream, no see-through blur */
+@media (max-width: 900px) {
+  .top-v2.is-scrolled, .top-v2:has(nav.open) { background: #F6EEDF; backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
