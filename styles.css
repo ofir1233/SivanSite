@@ -1043,3 +1043,9 @@ h2 { letter-spacing: -.03em; }
 }
 /* heading sits lower, close to the quote (owner's example, 21.12) */
 .about-v2 .about-text h2 { margin: 26px 0 0; }
+/* wheel picture: a faint hint over the WHOLE terracotta panel (owner, 21.12: too dark, and only on part) */
+.about-v3 .panel::after { inset-block: calc(400px - clamp(84px, 11vw, 150px)) !important; height: auto !important; inset-inline: 0 calc(100vw - max(20px, (100vw - 1120px) / 2) - 12px) !important; background-size: cover !important; background-position: 46% center !important; filter: brightness(2.6) contrast(1.05) !important; opacity: .3 !important; -webkit-mask-image: none !important; mask-image: none !important; }
+@media (max-width: 900px) {
+  .about-v3 .panel::after { inset-block: 0 !important; inset-inline: calc(100vw - 20px) !important; background-position: center !important; }
+}
+.about-v3 .panel::after { background-position: center !important; opacity: .34 !important; }
