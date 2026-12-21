@@ -6,12 +6,22 @@ if ("scrollRestoration" in history && !location.hash) history.scrollRestoration 
 const GA4_ID = "G-BEPMNPRQSJ";
 window.dataLayer = window.dataLayer || [];
 function gtag() { dataLayer.push(arguments); }
-const tag = document.createElement("script");
-tag.async = true;
-tag.src = `https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`;
-document.head.append(tag);
-gtag("js", new Date());
-gtag("config", GA4_ID);
+// Shown inside the Nona Studio site (?embed=nona): no analytics visit, no floating buttons or bars, nothing to tap.
+const EMBED = /[?&]embed=nona(&|#|$)/.test(location.search);
+if (EMBED) {
+  document.documentElement.classList.add("nona-embed");
+  const st = document.createElement("style");
+  st.textContent = "html.nona-embed{scrollbar-width:none}html.nona-embed::-webkit-scrollbar{display:none}html.nona-embed body{pointer-events:none}html.nona-embed .wa-float,html.nona-embed .promo{display:none!important}";
+  document.head.append(st);
+}
+if (!EMBED) {
+  const tag = document.createElement("script");
+  tag.async = true;
+  tag.src = `https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`;
+  document.head.append(tag);
+  gtag("js", new Date());
+  gtag("config", GA4_ID);
+}
 const page = location.pathname.split("/").pop().replace(".html", "") || "home";
 document.addEventListener("click", e => {
   const link = e.target.closest("a[href]");
