@@ -29,3 +29,26 @@ document.addEventListener("click", e => {
 const bookingScript = document.createElement("script");
 bookingScript.src = "booking.js?v=1";
 document.body.append(bookingScript);
+
+// The shared header and footer (2026 redesign): the year, and the phone menu.
+{
+  const year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
+  const menuBtn = document.querySelector(".menu-btn");
+  const nav = document.getElementById("site-nav");
+  if (menuBtn && nav) {
+    const setMenu = open => {
+      nav.classList.toggle("open", open);
+      menuBtn.setAttribute("aria-expanded", open);
+      menuBtn.setAttribute("aria-label", open ? "סגירת תפריט" : "תפריט");
+    };
+    menuBtn.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+    nav.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); menuBtn.focus(); }
+    });
+    document.addEventListener("click", e => {
+      if (nav.classList.contains("open") && !e.target.closest(".top")) setMenu(false);
+    });
+  }
+}
