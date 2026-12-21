@@ -1275,3 +1275,4 @@ html { background: #F6EEDF; }
     linear-gradient(to bottom, rgba(24, 17, 14, .55), transparent 28%); }
 .voucher::after { display: none; }
 .top-v2.is-scrolled, .top-v2:has(nav.open) { --logo: #6B4A38; }
+.top-v2.is-scrolled, .top-v2:has(nav.open) { --logo: #231C18; }
