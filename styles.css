@@ -1220,3 +1220,19 @@ main .business .btn-ghost:hover { background: #E7B08F; color: var(--ink); box-sh
   .step-list li > span:not(.step-photo) { grid-column: 1; grid-row: 3; }
   .step-list li .step-photo { grid-column: 2; grid-row: 1 / 4; width: 112px; height: 132px; max-width: none; margin: 0; aspect-ratio: auto; align-self: center; }
 }
+
+/* fewer lines (the owner, 21.12): centred section labels lose their side dashes, the squiggle stays;
+   the steps lose their top rules and the number sits as a clay seal on the photo */
+main > section:not(.hero) .eyebrow.center::before, main > section:not(.hero) .eyebrow.center::after { display: none !important; }
+.step-list li { border-top: 0; padding-top: 0; }
+@media (min-width: 901px) {
+  .step-list li { justify-items: center; text-align: center; }
+  .step-list li .step-photo { order: 1; }
+  .step-list li::before { order: 2; position: relative; z-index: 1; display: grid; place-items: center; width: 58px; height: 58px; margin-top: -42px; border-radius: 50%;
+    background: var(--clay); color: #F6EEDF; font: 400 24px/1 var(--serif); box-shadow: 0 0 0 5px var(--cream); }
+  .step-list li b { order: 3; }
+  .step-list li > span:not(.step-photo) { order: 4; max-width: 17em; }
+}
+@media (max-width: 900px) {
+  .step-list li, .step-list li:not(:last-child) { padding: 16px 0 22px; }
+}
