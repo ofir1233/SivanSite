@@ -1236,3 +1236,7 @@ main > section:not(.hero) .eyebrow.center::before, main > section:not(.hero) .ey
 @media (max-width: 900px) {
   .step-list li, .step-list li:not(:last-child) { padding: 16px 0 22px; }
 }
+
+/* phone pass (21.12): the drawn headline is smaller on a phone */
+@media (max-width: 900px) { .hero-v2 .hero-title { width: min(68vw, 330px, 40svh); } }
+@media (max-width: 900px) { .about-v2 { padding-top: 44px; } .about-v2 .about-photos { padding-top: 0; } }
