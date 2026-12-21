@@ -330,7 +330,8 @@ if (nl && (NEWSLETTER.formUrl || nlPreview)) {
 {
   const top = document.querySelector(".top-v2");
   if (top) {
-    const set = () => top.classList.toggle("is-scrolled", scrollY > 24);
+    let on = false;
+    const set = () => { on = on ? scrollY > 16 : scrollY > 72; top.classList.toggle("is-scrolled", on); };
     addEventListener("scroll", set, { passive: true });
     set();
   }
