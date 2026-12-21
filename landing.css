@@ -45,3 +45,29 @@
   .landing-foot-links { gap: 4px 16px; }
   .crumbs a, .landing-foot-links a { padding: 4px 0; font-size: 15px; border-bottom: 0; }
 }
+
+/* 2026 redesign: the workshop pages follow the home page (pill buttons, photo stepping out of a colour block) */
+.top .brand .logo { height: 56px; }
+.top .btn, .landing .btn { border-radius: 999px; border: 0; font-weight: 700; letter-spacing: 0; box-shadow: 0 4px 0 var(--clay-dark); transition: translate .15s, box-shadow .15s; }
+.top .btn:hover, .landing .btn:hover { translate: 0 2px; box-shadow: 0 2px 0 var(--clay-dark); background: var(--clay); }
+.landing a.btn { color: #fff; }
+.landing a.btn-ghost { background: transparent; color: var(--clay-dark); box-shadow: inset 0 0 0 2px var(--clay); }
+.landing a.btn-ghost:hover { translate: none; background: var(--clay); color: #fff; box-shadow: inset 0 0 0 2px var(--clay); }
+.landing { padding-top: 36px; }
+.landing-hero { gap: clamp(36px, 6vw, 80px); }
+.landing-hero h1 { font-size: clamp(38px, 5.2vw, 66px); letter-spacing: -.01em; }
+.landing-photo { position: relative; isolation: isolate; margin: 0 0 22px 22px; }
+.landing-photo::before { content: ""; position: absolute; z-index: -1; inset: 22px 22px -22px -22px; background: var(--clay); border-radius: 6px; }
+.landing-photo img { border-radius: 6px; aspect-ratio: 5 / 4; }
+.landing-body { margin-top: 72px; }
+.landing-body h2 { font-size: clamp(27px, 3vw, 36px); margin: 52px 0 12px; padding-top: 22px; border-top: 2px solid var(--ink); }
+.landing-answer, .landing-cta { border-radius: 8px; }
+.landing-cta { background: var(--clay); padding: 30px 32px; }
+.landing-cta p { color: #fff; font-size: 20px; font-weight: 500; }
+.landing .landing-cta a.btn { background: #F6EEDF; color: var(--clay-dark); box-shadow: 0 4px 0 rgba(46, 38, 33, .55); }
+.landing .landing-cta a.btn:hover { background: #fff; box-shadow: 0 2px 0 rgba(46, 38, 33, .55); }
+.landing .landing-cta a.btn-ghost { background: transparent; color: #fff; box-shadow: inset 0 0 0 2px #F6EEDF; }
+.landing-body .faq-list summary { font: 600 19px/1.4 var(--sans); }
+.landing-body .faq-list summary::after { background: var(--clay); border: 0; color: #fff; }
+.landing-foot { background: #231C18; }
+@media (max-width: 800px) { .landing-photo { margin: 0 0 16px 16px; } .landing-photo::before { inset: 16px 16px -16px -16px; } }
