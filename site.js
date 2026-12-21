@@ -51,7 +51,7 @@ const EMBED = /[?&]embed=nona(&|#|$)/.test(location.search);
 if (EMBED) {
   document.documentElement.classList.add("nona-embed");
   const st = document.createElement("style");
-  st.textContent = "html.nona-embed{scrollbar-width:none}html.nona-embed::-webkit-scrollbar{display:none}html.nona-embed body{pointer-events:none}html.nona-embed .wa-float,html.nona-embed .promo{display:none!important}";
+  st.textContent = "html.nona-embed{scrollbar-width:none}html.nona-embed::-webkit-scrollbar{display:none}html.nona-embed body{pointer-events:none}html.nona-embed .wa-float,html.nona-embed .promo,html.nona-embed .nl{display:none!important}";
   document.head.append(st);
 }
 window.dataLayer = window.dataLayer || [];
