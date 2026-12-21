@@ -48,8 +48,8 @@
 
 /* 2026 redesign: the workshop pages follow the home page (pill buttons, photo stepping out of a colour block) */
 .top .brand .logo { height: 56px; }
-.top .btn, .landing .btn { border-radius: 999px; border: 0; font-weight: 700; letter-spacing: 0; box-shadow: 0 4px 0 var(--clay-dark); transition: translate .15s, box-shadow .15s; }
-.top .btn:hover, .landing .btn:hover { translate: 0 2px; box-shadow: 0 2px 0 var(--clay-dark); background: var(--clay); }
+.landing .btn { border-radius: 999px; border: 0; font-weight: 700; letter-spacing: 0; box-shadow: 0 4px 0 var(--clay-dark); transition: translate .15s, box-shadow .15s; }
+.landing .btn:hover { translate: 0 2px; box-shadow: 0 2px 0 var(--clay-dark); background: var(--clay); }
 .landing a.btn { color: #fff; }
 .landing a.btn-ghost { background: transparent; color: var(--clay-dark); box-shadow: inset 0 0 0 2px var(--clay); }
 .landing a.btn-ghost:hover { translate: none; background: var(--clay); color: #fff; box-shadow: inset 0 0 0 2px var(--clay); }
@@ -71,3 +71,14 @@
 .landing-body .faq-list summary::after { background: var(--clay); border: 0; color: #fff; }
 .landing-foot { background: #231C18; }
 @media (max-width: 800px) { .landing-photo { margin: 0 0 16px 16px; } .landing-photo::before { inset: 16px 16px -16px -16px; } }
+
+/* fewer lines (the owner, 21.12): the text column sits in the middle, headings get a short clay mark, not a rule across */
+.landing-body { margin-inline: auto; max-width: 780px; }
+.landing-body h2 { border-top: 0; padding-top: 0; margin-top: 60px; }
+.landing-body h2::before { content: ""; display: block; width: 44px; height: 5px; margin-bottom: 16px; border-radius: 3px; background: var(--clay); }
+.landing-body .faq-list { border-top: 0; }
+.landing-cta { margin-top: 48px; padding: 38px 40px; border-radius: 14px; text-align: center; }
+.landing-cta p { font: 400 clamp(22px, 2.4vw, 28px)/1.3 var(--serif); }
+.landing-cta .btn { margin-inline: 4px; }
+.landing-byline, .landing-related { text-align: center; }
+.landing-cta { justify-content: center; } .landing-cta .btn { align-self: center; }
