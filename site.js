@@ -18,13 +18,12 @@ const GA4_ID = "G-BEPMNPRQSJ";
 // id: change it whenever the text changes, so visitors who closed the old one see the new one.
 // href: where the bar leads (here, the "for businesses" section).
 // wa: or instead, a ready WhatsApp message that the bar opens (use \n for a new line). Leave it out to use href.
-// Hanukkah 2026 (Dec 4 to 12). After Hanukkah, switch back to the business bar:
-//   { id: "b2b-gifts-1", text: "מתנה לעובדים שנוצרה בידיים: קרמיקה בהתאמה אישית לעסקים, מ-10 יחידות", cta: "לפרטים ←", href: "#business" }
+// A general gift-voucher line, not tied to a holiday (21.12.2026). Keep it short: one line on a phone.
 const PROMO_BAR = {
-  id: "hanukkah-2026",
-  text: "מתנה לחנוכה שלא נגמרת עם הסופגנייה: שובר לסדנת קרמיקה, ומי שמקבל בוחר מועד",
-  cta: "להזמנת שובר ←",
-  wa: "היי סיוון, ראיתי באתר את שובר המתנה לחנוכה ואשמח לפרטים.\nלאיזו סדנה (למתחילים / לשניים / כרטיסייה):\nלמי השובר:\nעד מתי צריך אותו:",
+  id: "voucher-1",
+  text: "שובר מתנה לסדנת קרמיקה",
+  cta: "להזמנה ←",
+  wa: "היי סיוון, ראיתי באתר את שובר המתנה ואשמח לפרטים.\nלאיזו סדנה (למתחילים / לשניים / כרטיסייה):\nלמי השובר:\nעד מתי צריך אותו:",
 };
 
 // Newsletter popup. It stays off until formUrl holds the address of the Brevo signup form
