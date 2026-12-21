@@ -1,3 +1,6 @@
+// A refresh opens the page at the top, not at the last scroll position (unless the address points at a section).
+if ("scrollRestoration" in history && !location.hash) history.scrollRestoration = "manual";
+
 // ---- Easy edits -----------------------------------------------------------
 // Prices: leave null to show "מחיר לפי בקשה" (price on request).
 // To show a real price, put the text in quotes, for example: workshop: "180 ₪ למשתתף".
