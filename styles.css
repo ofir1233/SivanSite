@@ -884,3 +884,5 @@ h2 { letter-spacing: -.03em; }
 @media (prefers-reduced-motion: reduce) {
   .top-v2 *, .hero-v2 .hero-title, .hero-v2 .hero-copy .lead, .hero-v2 .actions { animation: none !important; transition: none !important; }
 }
+/* 2026 redesign, palette (owner chose terracotta and cream, 21.12): one set of colours for the whole site */
+:root { --clay: #A5472F; --clay-dark: #7E3320; --cream: #F6EEDF; --sand: #EDE0CB; --ink: #2E2621; --brown: #2E2621; --line: #E0D2BC; }
