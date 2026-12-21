@@ -910,10 +910,11 @@ h2 { letter-spacing: -.03em; }
 .about-v2 .about-quote { margin: 0 0 28px; padding: 0; border: 0; }
 .about-v2 .about-quote p { font: 400 clamp(25px, 2.7vw, 36px)/1.32 var(--display); letter-spacing: -.01em; color: var(--clay); text-wrap: balance; }
 .about-v2 .about-text > p { max-width: 34em; margin: 0 0 14px; font-size: 18px; line-height: 1.75; color: #4a3f38; }
-.about-v2 .about-facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0; margin: 34px 0 30px; padding: 22px 0; border-block: 1.5px solid var(--clay); }
+.about-v2 .about-facts { display: grid; grid-template-columns: repeat(3, auto) !important; justify-content: start; gap: 0; margin: 34px 0 30px; padding: 22px 0; border-block: 1.5px solid var(--clay); }
 .about-v2 .about-facts li { background: none; border: 0; border-radius: 0; padding: 0 22px; border-inline-start: 1.5px solid rgba(165, 71, 47, .35); }
 .about-v2 .about-facts li:first-child { padding-inline-start: 0; border-inline-start: 0; }
-.about-v2 .about-facts li { white-space: nowrap; }
+.about-v2 .about-facts li { display: block; white-space: nowrap; }
+.about-v2 .about-facts b, .about-v2 .about-facts span { display: block; }
 .about-v2 .about-facts b { font-size: 19px; line-height: 1.25; color: var(--ink); margin-bottom: 3px; }
 .about-v2 .about-facts span { font-size: 15.5px; color: #6a5c52; }
 .about-v2 .sign p { font-size: 16.5px; color: #6a5c52; }
@@ -946,7 +947,7 @@ h2 { letter-spacing: -.03em; }
   .about-v2 .about-text { text-align: center; }
   .about-v2 .eyebrow { justify-content: center; }
   .about-v2 .about-text > p { margin-inline: auto; font-size: 17px; }
-  .about-v2 .about-facts { grid-template-columns: 1fr; justify-content: stretch; padding: 6px 0; }
+  .about-v2 .about-facts { grid-template-columns: 1fr !important; justify-content: stretch; padding: 6px 0; }
   .about-v2 .about-facts li { display: block; white-space: normal; padding: 14px 0; border-inline-start: 0; border-top: 1.5px solid rgba(165, 71, 47, .25); }
   .about-v2 .about-facts li:first-child { border-top: 0; }
   .about-v2 .sign { justify-content: center; }
@@ -955,4 +956,10 @@ h2 { letter-spacing: -.03em; }
   .about-v2 .reveal .arch, .about-v2 .reveal .arch-back { clip-path: none; }
   .about-v2 .reveal .dot, .about-v2 .reveal .about-text > * { scale: 1; opacity: 1; translate: 0; }
   .about-v2 .reveal .about-spiral path { stroke-dashoffset: 0; }
+}
+/* between 901 and 1180 the text column is too narrow for three facts side by side: stack them as rows */
+@media (max-width: 1180px) and (min-width: 901px) {
+  .about-v2 .about-facts { grid-template-columns: 1fr !important; justify-content: stretch; padding: 6px 0; }
+  .about-v2 .about-facts li { display: flex; align-items: baseline; gap: 12px; padding: 12px 0; border-inline-start: 0; border-top: 1.5px solid rgba(165, 71, 47, .25); }
+  .about-v2 .about-facts li:first-child { border-top: 0; }
 }
