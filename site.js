@@ -129,7 +129,7 @@ document.querySelectorAll("[data-wa]").forEach(el => {
   if (!el.hasAttribute("aria-label") && !el.textContent.includes("וואטסאפ")) el.insertAdjacentHTML("beforeend", '<span class="sr-only"> (בוואטסאפ)</span>');
 });
 
-// Opening videos: one full-screen video on phones, three side by side on wider screens.
+// Opening videos: one full-screen video on phones, another one on wider screens.
 // Only the set on screen loads and plays. It pauses when scrolled away, when the tab is hidden
 // or with the pause button, and motion-sensitive visitors get the still frames.
 const phoneQuery = matchMedia("(max-width: 900px)"); // same breakpoint as styles.css
