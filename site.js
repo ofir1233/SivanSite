@@ -325,3 +325,13 @@ if (nl && (NEWSLETTER.formUrl || nlPreview)) {
     addEventListener("scroll", onScroll, { passive: true });
   }
 }
+
+// The redesigned header tightens once the page has scrolled a little.
+{
+  const top = document.querySelector(".top-v2");
+  if (top) {
+    const set = () => top.classList.toggle("is-scrolled", scrollY > 24);
+    addEventListener("scroll", set, { passive: true });
+    set();
+  }
+}
