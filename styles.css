@@ -1273,3 +1273,4 @@ html { background: #F6EEDF; }
     linear-gradient(to top, rgba(12, 9, 7, .92), rgba(12, 9, 7, .7) 30%, rgba(12, 9, 7, 0) 62%),
     radial-gradient(ellipse 70% 62% at 50% 54%, rgba(24, 17, 14, .78), rgba(24, 17, 14, .5) 70%, rgba(24, 17, 14, .62)),
     linear-gradient(to bottom, rgba(24, 17, 14, .55), transparent 28%); }
+.voucher::after { display: none; }
