@@ -46,9 +46,17 @@ const NEWSLETTER = {
 // ---------------------------------------------------------------------------
 
 // ---- Analytics ------------------------------------------------------------
+// Shown inside the Nona Studio site (?embed=nona): no analytics visit, no floating buttons or bars, nothing to tap.
+const EMBED = /[?&]embed=nona(&|#|$)/.test(location.search);
+if (EMBED) {
+  document.documentElement.classList.add("nona-embed");
+  const st = document.createElement("style");
+  st.textContent = "html.nona-embed{scrollbar-width:none}html.nona-embed::-webkit-scrollbar{display:none}html.nona-embed body{pointer-events:none}html.nona-embed .wa-float,html.nona-embed .promo,html.nona-embed .nl{display:none!important}";
+  document.head.append(st);
+}
 window.dataLayer = window.dataLayer || [];
 function gtag() { dataLayer.push(arguments); }
-if (GA4_ID) {
+if (GA4_ID && !EMBED) {
   const tag = document.createElement("script");
   tag.async = true;
   tag.src = `https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`;
@@ -56,7 +64,7 @@ if (GA4_ID) {
   gtag("js", new Date());
   gtag("config", GA4_ID);
 }
-const track = (name, params = {}) => { if (GA4_ID) gtag("event", name, params); };
+const track = (name, params = {}) => { if (GA4_ID && !EMBED) gtag("event", name, params); };
 // Where on the page a link was clicked: the section id, or header / footer / floating button.
 const placeOf = el => el.closest(".wa-float") ? "floating_button"
   : el.closest(".promo") ? "promo_bar"
