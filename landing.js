@@ -1,3 +1,6 @@
+// A refresh opens the page at the top, not at the last scroll position (unless the address points at a section).
+if ("scrollRestoration" in history && !location.hash) history.scrollRestoration = "manual";
+
 // Workshop pages: same Google Analytics property as the main site (GA4_ID in site.js),
 // with the same events for WhatsApp, phone and Google-review clicks.
 const GA4_ID = "G-BEPMNPRQSJ";
