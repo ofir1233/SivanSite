@@ -963,3 +963,7 @@ h2 { letter-spacing: -.03em; }
   .about-v2 .about-facts li { display: flex; align-items: baseline; gap: 12px; padding: 12px 0; border-inline-start: 0; border-top: 1.5px solid rgba(165, 71, 47, .25); }
   .about-v2 .about-facts li:first-child { border-top: 0; }
 }
+/* drawn heading */
+.about-v2 h2 { position: relative; }
+.about-v2 h2 .title-art { display: block; width: clamp(250px, 30vw, 400px); height: auto; }
+@media (max-width: 900px) { .about-v2 h2 .title-art { width: min(250px, 68vw); margin-inline: auto; } }
