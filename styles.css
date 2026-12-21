@@ -967,3 +967,17 @@ h2 { letter-spacing: -.03em; }
 .about-v2 h2 { position: relative; }
 .about-v2 h2 .title-art { display: block; width: clamp(250px, 30vw, 400px); height: auto; }
 @media (max-width: 900px) { .about-v2 h2 .title-art { width: min(250px, 68vw); margin-inline: auto; } }
+/* photo edge + icons back (owner, 21.12: the photo smeared into the background; why no icons) */
+.about-v2 .about-photos { padding-top: 34px; }
+.about-v2 .arch { outline: 2px solid var(--clay); outline-offset: 7px; box-shadow: 0 18px 40px -18px rgba(46, 38, 33, .45); }
+.about-v2 .arch-back { inset: 18px calc(9% - 16px) calc(7% - 16px) calc(7% - 16px); translate: 10px 8px; border-radius: 999px 999px 18px 18px; }
+.about-v2 .about-facts svg { display: block; width: 38px; height: 38px; margin: 0 0 10px; fill: none; stroke: var(--clay); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 900px) {
+  .about-v2 .arch-back { inset: 22px calc(9% - 11px) calc(7% - 11px) calc(7% - 11px); translate: 7px 6px; }
+  .about-v2 .about-facts li { display: grid; grid-template-columns: 38px auto; justify-content: center; column-gap: 14px; text-align: start; align-items: center; }
+  .about-v2 .about-facts svg { grid-row: span 2; margin: 0; }
+}
+@media (max-width: 1180px) and (min-width: 901px) {
+  .about-v2 .about-facts li { align-items: center; }
+  .about-v2 .about-facts svg { margin: 0; flex: none; width: 32px; height: 32px; }
+}
