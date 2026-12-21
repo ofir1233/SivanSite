@@ -1024,3 +1024,20 @@ h2 { letter-spacing: -.03em; }
 @media (max-width: 900px) {
   .about-v3 .panel::after { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 30%); mask-image: linear-gradient(to bottom, transparent 0, #000 30%); }
 }
+/* wheel picture readable: sits at the top of the panel above Sivan's photo, hands in view, fading down into the clay colour */
+@media (min-width: 901px) {
+  .about-v3 .about-photos { align-items: flex-end; padding-top: clamp(220px, 24vw, 330px); }
+  .about-v3 .photo { width: 80%; aspect-ratio: 4 / 4.4; }
+  .about-v3 .panel::after { inset-block: calc(400px - clamp(84px, 11vw, 150px)) auto; height: clamp(520px, 52vw, 700px); inset-inline: 0; background-size: auto 100%; background-position: right -16% top; filter: brightness(2.3) contrast(1.1); opacity: .9; -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 100%); mask-image: linear-gradient(to bottom, #000 45%, transparent 100%); -webkit-mask-composite: source-over; mask-composite: add; }
+}
+@media (min-width: 901px) {
+  .about-v3 .panel::after { height: 34vw; background-size: 56vw auto; background-position: right -7.5vw top; -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%); mask-image: linear-gradient(to bottom, #000 55%, transparent 100%); }
+  .about-v3 .about-photos { padding-top: clamp(200px, 23vw, 340px); }
+}
+@media (min-width: 901px) {
+  .about-v3 .panel::after { -webkit-mask-image: linear-gradient(to bottom, #000 38%, transparent 86%); mask-image: linear-gradient(to bottom, #000 38%, transparent 86%); }
+}
+@media (max-width: 900px) {
+  .about-v3 .about-photos { padding-top: 40vw; }
+  .about-v3 .panel::after { inset-block: 0 auto; height: 72vw; background-size: 125vw auto; background-position: center top; filter: brightness(2.3) contrast(1.1); opacity: .9; -webkit-mask-image: linear-gradient(to bottom, #000 38%, transparent 96%); mask-image: linear-gradient(to bottom, #000 38%, transparent 96%); -webkit-mask-composite: source-over; mask-composite: add; }
+}
