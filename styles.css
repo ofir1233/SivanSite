@@ -1041,3 +1041,5 @@ h2 { letter-spacing: -.03em; }
   .about-v3 .about-photos { padding-top: 40vw; }
   .about-v3 .panel::after { inset-block: 0 auto; height: 72vw; background-size: 125vw auto; background-position: center top; filter: brightness(2.3) contrast(1.1); opacity: .9; -webkit-mask-image: linear-gradient(to bottom, #000 38%, transparent 96%); mask-image: linear-gradient(to bottom, #000 38%, transparent 96%); -webkit-mask-composite: source-over; mask-composite: add; }
 }
+/* heading sits lower, close to the quote (owner's example, 21.12) */
+.about-v2 .about-text h2 { margin: 26px 0 0; }
