@@ -1250,8 +1250,8 @@ html { background: #F6EEDF; }
 .business h2.center::after { background: #F3D9C4; }
 @media (max-width: 900px) { .business { --tile: 300px; --drift: 41s; } .offers-grid .offer-featured .offer-body { --drift: 34s; } }
 @media (prefers-reduced-motion: reduce) { .business::before, .offers-grid .offer-featured .offer-body::after { animation: none; } }
-/* the shapes stay quiet, since the heading sits right on them */
-.business::before { opacity: .38; }
+/* the shapes stay quiet, since text sits right on them */
+.business::before, .offers-grid .offer-featured .offer-body::after { opacity: .38; }
 /* the same pattern fills the panel behind Sivan's photo in "about", in place of the picture of hands */
 .about-v3 .panel { --tile: 400px; --drift: 40s; overflow: hidden; background: #8F3A25; }
 .about-v3 .panel::after { content: ""; position: absolute; pointer-events: none; opacity: .38;
