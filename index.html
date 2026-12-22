@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@500;700&family=Rubik:wght@400;500;600;700&family=Secular+One&display=swap">
-<link rel="stylesheet" href="styles.css?v=22">
+<link rel="stylesheet" href="styles.css?v=23">
 <link rel="preload" as="image" href="media/clay-hero-phone.jpg" media="(max-width: 900px)" fetchpriority="high">
 <link rel="preload" as="image" href="media/clay-hero.jpg" media="(min-width: 901px)" fetchpriority="high">
 <noscript><style>.hero-media { background: #2e2621 url(media/clay-hero.jpg) center / cover; } .hero-media video { visibility: hidden; }</style></noscript>
@@ -350,14 +350,19 @@
           <p>ליום הולדת, ליום נישואים או סתם כי בא לכם לפנק. אתם בוחרים את הסדנה, ומי שמקבל בוחר מועד שנוח לו.</p>
           <fieldset class="voucher-pick">
             <legend>מה נותנים?</legend>
-            <label><input type="radio" name="voucher" value="סדנת אובניים לשניים" data-line="3 שעות על האובניים, רק שניכם וסיוון" data-icon="pot" checked><span>אובניים לשניים</span></label>
-            <label><input type="radio" name="voucher" value="סדנה למתחילים" data-line="מפגש אחד, והכלי הראשון שלכם" data-icon="mug"><span>סדנה למתחילים</span></label>
-            <label><input type="radio" name="voucher" value="כרטיסייה ל-4 מפגשים" data-line="4 מפגשים, שעתיים וחצי כל אחד" data-icon="vessels"><span>כרטיסייה</span></label>
+            <label><input type="radio" name="voucher" value="סדנת אובניים לשניים" data-line="3 שעות על האובניים, רק שניכם וסיוון" data-icon="pot" data-glaze="blue" checked><span>אובניים לשניים</span></label>
+            <label><input type="radio" name="voucher" value="סדנה למתחילים" data-line="מפגש אחד, והכלי הראשון שלכם" data-icon="mug" data-glaze="clay"><span>סדנה למתחילים</span></label>
+            <label><input type="radio" name="voucher" value="כרטיסייה ל-4 מפגשים" data-line="4 מפגשים, שעתיים וחצי כל אחד" data-icon="vessels" data-glaze="green"><span>כרטיסייה</span></label>
           </fieldset>
           <a class="btn" data-wa="היי סיוון, ראיתי באתר את שובר המתנה ואשמח לפרטים.&#10;לאיזו סדנה (למתחילים / לשניים / כרטיסייה):&#10;למי השובר:&#10;עד מתי צריך אותו:" href="#contact" aria-describedby="voucher-title">להזמנת שובר מתנה</a>
         </div>
         <figure class="ticket-wrap" aria-hidden="true">
-          <div class="ticket">
+          <div class="ticket" data-glaze="blue">
+            <svg class="ticket-glaze" viewBox="0 0 800 420" preserveAspectRatio="none">
+              <path class="speckle" d="M240 280h.01M392 218h.01M205 366h.01M52 207h.01M148 249h.01M526 239h.01M418 350h.01M39 303h.01M507 302h.01M407 312h.01M594 235h.01M420 208h.01M504 245h.01M785 191h.01M725 254h.01M540 290h.01M493 283h.01M751 215h.01M686 252h.01M107 394h.01M72 284h.01M643 398h.01M394 213h.01M684 200h.01M354 246h.01M715 208h.01M517 352h.01M537 239h.01M603 392h.01M153 341h.01M73 324h.01M46 311h.01M726 235h.01M159 406h.01M600 302h.01M754 335h.01M463 259h.01M578 277h.01M444 220h.01M170 381h.01M623 210h.01M552 362h.01M329 365h.01M373 350h.01M514 314h.01M646 236h.01M324 224h.01M372 321h.01M299 316h.01M680 204h.01M527 365h.01M566 242h.01M360 248h.01M20 261h.01M359 242h.01M281 194h.01M441 251h.01M393 262h.01M730 292h.01M187 354h.01M413 215h.01M178 355h.01M34 237h.01M792 227h.01M315 215h.01M21 389h.01M790 283h.01M358 400h.01M182 331h.01M454 245h.01M150 290h.01M585 300h.01M424 292h.01M90 336h.01M79 259h.01M742 210h.01M42 207h.01M687 213h.01M790 319h.01M547 278h.01M165 392h.01M525 310h.01M733 224h.01M626 202h.01M202 190h.01M151 273h.01M403 354h.01M595 216h.01M769 262h.01M367 269h.01M382 186h.01M669 399h.01M518 239h.01M70 410h.01M640 194h.01"/><path class="speckle big" d="M785 396h.01M601 234h.01M190 276h.01M449 303h.01M131 211h.01M213 344h.01M237 317h.01M492 392h.01M166 287h.01M132 217h.01M602 374h.01M471 355h.01M137 374h.01M458 321h.01M750 213h.01M740 310h.01M585 290h.01M377 306h.01M238 203h.01M210 202h.01M464 218h.01M118 244h.01"/>
+              <path class="pool" d="M0 0H800V184C774 184 767 212 748 212C722 212 726 176 690 176C665 176 658 190 640 190C621 190 614 172 588 172C553 172 557 214 532 214C506 214 510 178 474 178C451 178 445 190 428 190C411 190 404 174 380 174C338 174 342 232 312 232C287 232 291 176 256 176C234 176 228 192 212 192C195 192 188 172 164 172C140 172 133 200 116 200C103 200 98 182 80 182C54 182 57 264 38 264C21 264 24 186 0 186Z"/><path class="glaze" d="M0 0H800V184C774 184 767 212 748 212C722 212 726 176 690 176C665 176 658 190 640 190C621 190 614 172 588 172C553 172 557 214 532 214C506 214 510 178 474 178C451 178 445 190 428 190C411 190 404 174 380 174C338 174 342 232 312 232C287 232 291 176 256 176C234 176 228 192 212 192C195 192 188 172 164 172C140 172 133 200 116 200C103 200 98 182 80 182C54 182 57 264 38 264C21 264 24 186 0 186Z" transform="translate(0 -6)"/>
+              <path class="glint" d="M744 178V196M526 178V197M305 178V212M31 184V244"/>
+            </svg>
             <div class="ticket-main">
               <img class="ticket-logo" src="images/heres-logo-light.svg" alt="" width="670" height="367" loading="lazy">
               <p class="ticket-title">שובר מתנה</p>
@@ -621,7 +626,7 @@
   <figure class="lb-figure"><img class="lb-img" alt="" decoding="async"><figcaption class="lb-cap" aria-live="polite"><span class="lb-text"></span> <span class="lb-count"></span></figcaption></figure>
 </dialog>
 
-<script src="site.js?v=11"></script>
+<script src="site.js?v=12"></script>
 <script src="booking.js?v=1"></script>
 </body>
 </html>
