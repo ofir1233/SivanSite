@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@500;700&family=Rubik:wght@400;500;600;700&family=Secular+One&display=swap">
-<link rel="stylesheet" href="styles.css?v=20">
+<link rel="stylesheet" href="styles.css?v=21">
 <link rel="preload" as="image" href="media/clay-hero-phone.jpg" media="(max-width: 900px)" fetchpriority="high">
 <link rel="preload" as="image" href="media/clay-hero.jpg" media="(min-width: 901px)" fetchpriority="high">
 <noscript><style>.hero-media { background: #2e2621 url(media/clay-hero.jpg) center / cover; } .hero-media video { visibility: hidden; }</style></noscript>
@@ -343,16 +343,32 @@
           </div>
         </article>
       </div>
-      <aside id="voucher" class="offer voucher" aria-labelledby="voucher-title">
-        <figure class="offer-photo"><picture><source srcset="images/studio/painting.webp" type="image/webp"><img src="images/studio/painting.jpg" alt="יד צובעת במכחול צורה קטנה מחימר, ליד קערות חימר" width="720" height="720" loading="lazy"></picture></figure>
-        <div class="offer-body">
-          <p class="offer-kicker">מתנה שזוכרים</p>
+      <aside id="voucher" class="voucher" aria-labelledby="voucher-title">
+        <div class="voucher-text">
+          <p class="voucher-kicker">מתנה שזוכרים</p>
           <h3 id="voucher-title">שובר מתנה לסדנה</h3>
-          <p>ליום הולדת, ליום נישואים או סתם כי בא לכם לפנק: שובר לסדנה למתחילים, לסדנת האובניים לשניים או לכרטיסייה. מי שמקבל בוחר מועד שנוח לו.</p>
-          <div class="offer-foot">
-            <a class="btn" data-wa="היי סיוון, ראיתי באתר את שובר המתנה ואשמח לפרטים.&#10;לאיזו סדנה (למתחילים / לשניים / כרטיסייה):&#10;למי השובר:&#10;עד מתי צריך אותו:" href="#contact" aria-describedby="voucher-title">להזמנת שובר מתנה</a>
-          </div>
+          <p>ליום הולדת, ליום נישואים או סתם כי בא לכם לפנק. אתם בוחרים את הסדנה, ומי שמקבל בוחר מועד שנוח לו.</p>
+          <fieldset class="voucher-pick">
+            <legend>מה נותנים?</legend>
+            <label><input type="radio" name="voucher" value="סדנת אובניים לשניים" data-line="3 שעות על האובניים, רק שניכם וסיוון" data-icon="wheel" checked><span>אובניים לשניים</span></label>
+            <label><input type="radio" name="voucher" value="סדנה למתחילים" data-line="מפגש אחד, והכלי הראשון שלכם" data-icon="mug"><span>סדנה למתחילים</span></label>
+            <label><input type="radio" name="voucher" value="כרטיסייה ל-4 מפגשים" data-line="4 מפגשים, שעתיים וחצי כל אחד" data-icon="vessels"><span>כרטיסייה</span></label>
+          </fieldset>
+          <a class="btn" data-wa="היי סיוון, ראיתי באתר את שובר המתנה ואשמח לפרטים.&#10;לאיזו סדנה (למתחילים / לשניים / כרטיסייה):&#10;למי השובר:&#10;עד מתי צריך אותו:" href="#contact" aria-describedby="voucher-title">להזמנת שובר מתנה</a>
         </div>
+        <figure class="ticket-wrap" aria-hidden="true">
+          <div class="ticket">
+            <div class="ticket-main">
+              <img class="ticket-logo" src="images/heres-logo-light.svg" alt="" width="670" height="367" loading="lazy">
+              <p class="ticket-title">שובר מתנה</p>
+              <p class="ticket-what">סדנת אובניים לשניים</p>
+              <p class="ticket-line">3 שעות על האובניים, רק שניכם וסיוון</p>
+              <p class="ticket-names"><span>למי</span><span>באהבה מ</span></p>
+            </div>
+            <div class="ticket-stub"><img src="images/icon-wheel.svg" alt="" width="300" height="234" loading="lazy"><span>צקלג 13, מיתר</span></div>
+          </div>
+          <figcaption>השובר בתמונה להמחשה</figcaption>
+        </figure>
       </aside>
     </div>
   </section>
@@ -605,7 +621,7 @@
   <figure class="lb-figure"><img class="lb-img" alt="" decoding="async"><figcaption class="lb-cap" aria-live="polite"><span class="lb-text"></span> <span class="lb-count"></span></figcaption></figure>
 </dialog>
 
-<script src="site.js?v=10"></script>
+<script src="site.js?v=11"></script>
 <script src="booking.js?v=1"></script>
 </body>
 </html>
