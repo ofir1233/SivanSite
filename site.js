@@ -54,9 +54,20 @@ if (EMBED) {
   st.textContent = "html.nona-embed{scrollbar-width:none}html.nona-embed::-webkit-scrollbar{display:none}html.nona-embed body{pointer-events:none}html.nona-embed .wa-float,html.nona-embed .promo,html.nona-embed .nl,html.nona-embed .nl-backdrop{display:none!important}";
   document.head.append(st);
 }
+// Our own visits are not measured: a device marked once with ?sivan-us=1 (?sivan-us=0 takes the mark off),
+// an automated browser, and a preview that is not on the live address.
+const OURS = (() => {
+  let marked = false;
+  try {
+    const m = location.search.match(/[?&]sivan-us=([01])(&|$)/);
+    if (m) m[1] === "1" ? localStorage.setItem("sivan-us", "1") : localStorage.removeItem("sivan-us");
+    marked = localStorage.getItem("sivan-us") === "1";
+  } catch {}
+  return marked || navigator.webdriver === true || !/(^|\.)heresbysivan\.com$|\.translate\.goog$/.test(location.hostname);
+})();
 window.dataLayer = window.dataLayer || [];
 function gtag() { dataLayer.push(arguments); }
-if (GA4_ID && !EMBED) {
+if (GA4_ID && !EMBED && !OURS) {
   const tag = document.createElement("script");
   tag.async = true;
   tag.src = `https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`;
@@ -64,7 +75,7 @@ if (GA4_ID && !EMBED) {
   gtag("js", new Date());
   gtag("config", GA4_ID);
 }
-const track = (name, params = {}) => { if (GA4_ID && !EMBED) gtag("event", name, params); };
+const track = (name, params = {}) => { if (GA4_ID && !EMBED && !OURS) gtag("event", name, params); };
 // Where on the page a link was clicked: the section id, or header / footer / floating button.
 const placeOf = el => el.closest(".wa-float") ? "floating_button"
   : el.closest(".promo") ? "promo_bar"

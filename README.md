@@ -55,6 +55,8 @@ Then open http://127.0.0.1:8780
 - **Google Analytics 4:** paste the Measurement ID (looks like `G-AB12CD34EF`) into `GA4_ID` at the top of `site.js`.
   While it is empty nothing is loaded. Events sent: `whatsapp_click` and `phone_click` (with `link_location`, the part of the page),
   `generate_lead` for both (mark it as a key event in GA4), and `heard_about_us` when a visitor answers "איך שמעת עלינו?".
+- **Our own visits are not measured:** open `https://heresbysivan.com/?sivan-us=1` once in each browser we use (`?sivan-us=0` undoes it). Automated browsers
+  and local previews are never measured. A private window keeps no mark. Never send this link to a customer. The rule (`OURS`) is written in `site.js`, `landing.js` and `thanks.html`.
 - **"איך שמעת עלינו?":** the choice in the contact section is added to the end of every WhatsApp message ("שמעתי עלייך דרך: ...").
 - **Search Console:** `robots.txt` and `sitemap.xml` are in the root. Verify the site with a DNS record (Domain property),
   or paste Google's HTML tag where the comment in the `<head>` of `index.html` says. Update `<lastmod>` in `sitemap.xml` after big changes.
