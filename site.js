@@ -134,6 +134,7 @@ document.addEventListener("click", e => {
 // The gift voucher: the chosen workshop is written on the ticket and into the WhatsApp message.
 const ticket = document.querySelector(".ticket");
 const writeTicket = pick => {
+  ticket.dataset.glaze = pick.dataset.glaze;
   ticket.querySelector(".ticket-what").textContent = pick.value;
   ticket.querySelector(".ticket-line").textContent = pick.dataset.line;
   ticket.querySelector(".ticket-stub img").src = `images/icon-${pick.dataset.icon}.svg`;

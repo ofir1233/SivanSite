@@ -1259,8 +1259,7 @@ html { background: #F6EEDF; }
 @media (max-width: 900px) { .about-v3 .panel { --tile: 300px; --drift: 41s; } }
 @media (prefers-reduced-motion: reduce) { .about-v3 .panel::after { animation: none; } }
 
-/* ---- gift voucher (22.12): one card, like the workshops above it. The words on one half, and on the other the voucher itself,
-   a ticket in the pottery pattern that crosses the line between the halves and holds them together. Choosing a workshop writes it on the ticket and into the WhatsApp message. ---- */
+/* ---- gift voucher (22.12): one card, like the workshops above it. The words on one half, and on the other the voucher itself. Choosing a workshop writes it on the ticket and into the WhatsApp message. ---- */
 .voucher { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); margin-top: clamp(34px, 4vw, 56px); background: #FCF8F0; border: 1.5px solid var(--ink); border-radius: 14px; }
 .voucher-text { align-self: center; padding: clamp(28px, 3.4vw, 46px) clamp(24px, 3.4vw, 46px); padding-inline-end: 44px; }
 .voucher-kicker { margin: 0 0 8px; font-weight: 700; font-size: 15px; color: var(--clay-dark); }
@@ -1274,29 +1273,36 @@ html { background: #F6EEDF; }
 .voucher-pick input:checked + span { background: var(--ink); color: #F6EEDF; }
 .voucher-pick input:focus-visible + span { outline: 3px solid var(--ring, var(--clay)); outline-offset: 3px; }
 
-/* the ticket: --stub is the width of the part that tears off, --n the radius of the two bites on the tear line */
-.ticket-wrap { --stub: 25%; --n: 13px; display: flex; flex-direction: column; justify-content: center; margin: 0; padding: clamp(34px, 3.6vw, 50px) clamp(24px, 3vw, 42px) 18px; background: #E2B48F; border-inline-start: 1.5px solid var(--ink); border-radius: 12px 0 0 12px; }
-.ticket { position: relative; display: grid; margin-inline-start: calc(clamp(24px, 3vw, 42px) * -1 - 26px); grid-template-columns: minmax(0, 1fr) var(--stub); aspect-ratio: 1.9; rotate: -2.5deg; transition: rotate .5s cubic-bezier(.2, .8, .3, 1); }
+/* the ticket is a slab of speckled clay dipped in glaze, a different glaze for each workshop.
+   --stub is the width of the part that tears off, --n the radius of the two bites on the tear line */
+.ticket-wrap { --stub: 25%; --n: 13px; display: flex; flex-direction: column; justify-content: center; margin: 0; padding: clamp(34px, 3.6vw, 50px) clamp(26px, 3.2vw, 46px) 18px; background: #E2B48F; border-inline-start: 1.5px solid var(--ink); border-radius: 12px 0 0 12px; }
+.ticket { --glaze: #245A73; --pool: #163E52; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) var(--stub); aspect-ratio: 1.75; color: var(--ink); rotate: -2.5deg; transition: rotate .5s cubic-bezier(.2, .8, .3, 1); }
+.ticket[data-glaze="clay"] { --glaze: #A5472F; --pool: #7C2F1D; }
+.ticket[data-glaze="green"] { --glaze: #4B6A4F; --pool: #304936; }
 .voucher:hover .ticket { rotate: -1deg; }
-.ticket::before { content: ""; position: absolute; z-index: 0; inset: 7px 0 -7px; border-radius: 16px; background: var(--ink);
+.ticket::before, .ticket-glaze { position: absolute; border-radius: 16px;
   mask: radial-gradient(circle var(--n) at var(--stub) 0, #0000 97%, #000) 0 0 / 100% 51% no-repeat, radial-gradient(circle var(--n) at var(--stub) 100%, #0000 97%, #000) 0 100% / 100% 51% no-repeat; }
-.ticket-main, .ticket-stub { position: relative; z-index: 1; overflow: hidden; }
-.ticket-main { --tile: 270px; --drift: 27s; isolation: isolate; display: flex; flex-direction: column; padding: clamp(20px, 2.4vw, 32px) clamp(22px, 2.6vw, 36px); color: #FBEFE2; background: #8F3A25; border-radius: 0 16px 16px 0;
-  mask: radial-gradient(circle var(--n) at 0 0, #0000 97%, #000) 0 0 / 100% 51% no-repeat, radial-gradient(circle var(--n) at 0 100%, #0000 97%, #000) 0 100% / 100% 51% no-repeat; }
-.ticket-main::before { content: ""; position: absolute; z-index: -1; pointer-events: none; opacity: .6;
-  inset: 0 calc(var(--tile) * -1) calc(var(--tile) * -1) 0; background: url(images/pottery-pattern.webp?v=2) 0 0 / var(--tile) var(--tile); animation: pottery var(--drift) linear infinite; }
-.ticket-stub { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 12px; background: #FCF8F0; border-radius: 16px 0 0 16px; color: var(--ink); font-size: 14px; font-weight: 500; text-align: center; line-height: 1.3;
-  mask: radial-gradient(circle var(--n) at 100% 0, #0000 97%, #000) 0 0 / 100% 51% no-repeat, radial-gradient(circle var(--n) at 100% 100%, #0000 97%, #000) 0 100% / 100% 51% no-repeat; }
-.ticket-stub::after { content: ""; position: absolute; inset-block: 20px; right: 0; border-right: 2.5px dotted var(--clay); }
-.ticket-stub img { width: 66%; height: auto; }
+.ticket::before { content: ""; inset: 7px 0 -7px; background: var(--ink); }
+.ticket-glaze { inset: 0; width: 100%; height: 100%; background: #F3E8D6; }
+.ticket-glaze path { transition: fill .45s; }
+.ticket-glaze .glaze { fill: var(--glaze); }
+.ticket-glaze .pool { fill: var(--pool); }
+.ticket-glaze .speckle { fill: none; stroke: #8A6146; stroke-width: 3; stroke-linecap: round; opacity: .55; }
+.ticket-glaze .speckle.big { stroke-width: 5.5; opacity: .4; }
+.ticket-glaze .glint { fill: none; stroke: #fff; stroke-width: 4.5; stroke-linecap: round; opacity: .5; }
+.ticket-main, .ticket-stub { position: relative; }
+.ticket-main { display: flex; flex-direction: column; padding: clamp(20px, 2.4vw, 32px) clamp(22px, 2.6vw, 36px); }
+.ticket-stub { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 12px; padding: 12px 12px clamp(20px, 2.4vw, 32px); font-size: 14px; font-weight: 500; text-align: center; line-height: 1.3; }
+.ticket-stub::after { content: ""; position: absolute; inset-block: 20px; right: 0; border-right: 2.5px dotted var(--ink); opacity: .75; }
+.ticket-stub img { width: 46%; height: auto; }
 .ticket p { margin: 0; }
-.ticket-logo { position: absolute; top: clamp(18px, 2.2vw, 28px); left: clamp(20px, 2.4vw, 32px); width: clamp(74px, 8vw, 108px); height: auto; }
-.ticket-title { font: 400 clamp(30px, 3.9vw, 54px)/1.05 var(--display); letter-spacing: -.015em; color: #fff; }
-.ticket-what { margin-top: auto !important; font: 400 clamp(20px, 2.1vw, 28px)/1.2 var(--display); color: #fff; }
+.ticket-logo { position: absolute; top: clamp(18px, 2.2vw, 28px); left: clamp(20px, 2.4vw, 32px); width: clamp(66px, 6.8vw, 96px); height: auto; }
+.ticket-title { font: 400 clamp(28px, 3.1vw, 45px)/1.05 var(--display); letter-spacing: -.015em; color: #fff; }
+.ticket-what { margin-top: auto !important; font: 400 clamp(20px, 2.1vw, 28px)/1.2 var(--display); }
 .ticket-line { font-size: clamp(14px, 1.25vw, 16.5px); line-height: 1.4; }
 .ticket-names { display: grid; grid-template-columns: 1fr 1.2fr; gap: 20px; padding-top: clamp(14px, 1.8vw, 24px); font-size: clamp(14px, 1.2vw, 16px); line-height: 1.3; }
 .ticket-names span { display: flex; align-items: flex-end; gap: 8px; white-space: nowrap; }
-.ticket-names span::after { content: ""; flex: 1; border-bottom: 1.5px solid #F3D9C4; margin-bottom: 3px; }
+.ticket-names span::after { content: ""; flex: 1; border-bottom: 1.5px solid var(--ink); margin-bottom: 3px; }
 .ticket-wrap figcaption { margin-top: 26px; font-size: 14px; color: var(--ink); text-align: center; }
 .ticket.is-new .ticket-what, .ticket.is-new .ticket-line, .ticket.is-new .ticket-stub img { animation: rise-in .45s both; }
 @media (min-width: 901px) and (max-width: 1140px) { .voucher-text { padding-inline: 26px 34px; } .voucher-pick { gap: 6px; } .voucher-pick span { padding: 8px 10px; font-size: 14.5px; } }
@@ -1304,9 +1310,7 @@ html { background: #F6EEDF; }
   .voucher { grid-template-columns: 1fr; max-width: 520px; margin: 34px auto 0; }
   .voucher-text { padding: 26px 26px 28px; }
   .ticket-wrap { order: -1; padding: 30px 20px 12px; border-inline-start: 0; border-bottom: 1.5px solid var(--ink); border-radius: 12px 12px 0 0; }
-  .ticket { margin: 0; }
   .ticket-wrap figcaption { margin-top: 20px; }
-  .ticket-main { --tile: 220px; --drift: 30s; }
 }
 @media (max-width: 520px) {
   .voucher-pick { gap: 6px; }
@@ -1315,10 +1319,11 @@ html { background: #F6EEDF; }
   .voucher-pick span { padding: 8px 9px; font-size: 14px; }
   .ticket-wrap { padding-inline: 14px; }
   .ticket-wrap { --stub: 22%; --n: 10px; }
-  .ticket { aspect-ratio: 1.62; }
+  .ticket { aspect-ratio: 1.5; }
   .ticket-main { padding: 18px 18px 20px; }
   .ticket-logo { top: 18px; left: 16px; width: 66px; }
   .ticket-names { gap: 12px; }
-  .ticket-stub { padding: 8px; }
+  .ticket-stub { padding: 8px 8px 18px; gap: 8px; }
 }
-@media (prefers-reduced-motion: reduce) { .ticket, .ticket.is-new * { transition: none; animation: none !important; } .ticket-main::before { animation: none; } }
+@media (max-width: 360px) { .ticket { aspect-ratio: 1.36; } .ticket-main { padding: 16px 12px 16px; } .ticket-title { font-size: 23px; } .ticket-logo { top: 14px; left: 10px; width: 52px; } .ticket-what { font-size: 17.5px; } .ticket-line { font-size: 11.5px; white-space: nowrap; } .ticket-stub span { display: none; } }
+@media (prefers-reduced-motion: reduce) { .ticket, .ticket.is-new * { transition: none; animation: none !important; } }
