@@ -84,12 +84,25 @@
 <script>
 // Same Google Analytics property as the main site (GA4_ID in site.js).
 const GA4_ID = "G-BEPMNPRQSJ";
+// Our own visits are not measured: a device marked once with ?sivan-us=1 (?sivan-us=0 takes the mark off),
+// an automated browser, and a preview that is not on the live address.
+const OURS = (() => {
+  let marked = false;
+  try {
+    const m = location.search.match(/[?&]sivan-us=([01])(&|$)/);
+    if (m) m[1] === "1" ? localStorage.setItem("sivan-us", "1") : localStorage.removeItem("sivan-us");
+    marked = localStorage.getItem("sivan-us") === "1";
+  } catch {}
+  return marked || navigator.webdriver === true || !/(^|\.)heresbysivan\.com$|\.translate\.goog$/.test(location.hostname);
+})();
 window.dataLayer = window.dataLayer || [];
 function gtag() { dataLayer.push(arguments); }
-const tag = document.createElement("script");
-tag.async = true;
-tag.src = `https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`;
-document.head.append(tag);
+if (!OURS) {
+  const tag = document.createElement("script");
+  tag.async = true;
+  tag.src = `https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`;
+  document.head.append(tag);
+}
 gtag("js", new Date());
 gtag("config", GA4_ID);
 gtag("event", "newsletter_confirmed");
