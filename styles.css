@@ -1013,42 +1013,24 @@ h2 { letter-spacing: -.03em; }
   .about-v2 .about-facts li { grid-template-columns: 52px auto; }
   .about-v2 .about-facts .fact-ic { grid-row: span 2; }
 }
-/* clay work blended into the terracotta panel (owner, 21.12): a grey photo multiplied on the clay colour, so it reads as part of the orange */
+/* the photo is narrower than its column, so the panel shows around it */
 .about-v3 .photo { width: 84%; }
-.about-v3 .panel::after { content: ""; position: absolute; inset-block: 250px; inset-inline-end: 100vw; inset-inline-start: 0; background: url(images/about-wheel.webp) 30% center / cover no-repeat; mix-blend-mode: multiply; opacity: .85; }
 @media (max-width: 900px) {
   .about-v3 .photo { width: 100%; }
-  .about-v3 .panel::after { inset-block: 0; inset-inline: calc(100vw - 20px); }
 }
-.about-v3 .panel::after { filter: brightness(1.75) contrast(1.05); opacity: .7; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 45%), linear-gradient(to bottom, transparent 0, #000 18%, #000 82%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent 0, #000 45%), linear-gradient(to bottom, transparent 0, #000 18%, #000 82%, transparent 100%); mask-composite: intersect; }
-@media (max-width: 900px) {
-  .about-v3 .panel::after { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 30%); mask-image: linear-gradient(to bottom, transparent 0, #000 30%); }
-}
-/* wheel picture readable: sits at the top of the panel above Sivan's photo, hands in view, fading down into the clay colour */
+/* room above the photo for the panel to show */
 @media (min-width: 901px) {
   .about-v3 .about-photos { align-items: flex-end; padding-top: clamp(220px, 24vw, 330px); }
   .about-v3 .photo { width: 80%; aspect-ratio: 4 / 4.4; }
-  .about-v3 .panel::after { inset-block: calc(400px - clamp(84px, 11vw, 150px)) auto; height: clamp(520px, 52vw, 700px); inset-inline: 0; background-size: auto 100%; background-position: right -16% top; filter: brightness(2.3) contrast(1.1); opacity: .9; -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 100%); mask-image: linear-gradient(to bottom, #000 45%, transparent 100%); -webkit-mask-composite: source-over; mask-composite: add; }
 }
 @media (min-width: 901px) {
-  .about-v3 .panel::after { height: 34vw; background-size: 56vw auto; background-position: right -7.5vw top; -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%); mask-image: linear-gradient(to bottom, #000 55%, transparent 100%); }
   .about-v3 .about-photos { padding-top: clamp(200px, 23vw, 340px); }
-}
-@media (min-width: 901px) {
-  .about-v3 .panel::after { -webkit-mask-image: linear-gradient(to bottom, #000 38%, transparent 86%); mask-image: linear-gradient(to bottom, #000 38%, transparent 86%); }
 }
 @media (max-width: 900px) {
   .about-v3 .about-photos { padding-top: 40vw; }
-  .about-v3 .panel::after { inset-block: 0 auto; height: 72vw; background-size: 125vw auto; background-position: center top; filter: brightness(2.3) contrast(1.1); opacity: .9; -webkit-mask-image: linear-gradient(to bottom, #000 38%, transparent 96%); mask-image: linear-gradient(to bottom, #000 38%, transparent 96%); -webkit-mask-composite: source-over; mask-composite: add; }
 }
 /* heading sits lower, close to the quote (owner's example, 21.12) */
 .about-v2 .about-text h2 { margin: 26px 0 0; }
-/* wheel picture: a faint hint over the WHOLE terracotta panel (owner, 21.12: too dark, and only on part) */
-.about-v3 .panel::after { inset-block: calc(400px - clamp(84px, 11vw, 150px)) !important; height: auto !important; inset-inline: 0 calc(100vw - max(20px, (100vw - 1120px) / 2) - 12px) !important; background-size: cover !important; background-position: 46% center !important; filter: brightness(2.6) contrast(1.05) !important; opacity: .3 !important; -webkit-mask-image: none !important; mask-image: none !important; }
-@media (max-width: 900px) {
-  .about-v3 .panel::after { inset-block: 0 !important; inset-inline: calc(100vw - 20px) !important; background-position: center !important; }
-}
-.about-v3 .panel::after { background-position: center !important; opacity: .34 !important; }
 
 /* ==========================================================================
    2026 redesign, step 3: the rest of the home page in the same language as the
@@ -1295,11 +1277,11 @@ main .business .btn-ghost { background: #8F3A25; color: #F6EEDF; box-shadow: ins
 main .business .btn-ghost:hover { background: #F6EEDF; color: #7E3320; box-shadow: inset 0 0 0 2px #F6EEDF; }
 @media (max-width: 900px) { .business { --tile: 300px; --drift: 41s; } .offers-grid .offer-featured .offer-body { --drift: 34s; } }
 @media (prefers-reduced-motion: reduce) { .business::before, .offers-grid .offer-featured .offer-body::after { animation: none; } }
-/* business: the shapes are quieter, and the ground is plain behind everything there is to read or press.
-   The plain area melts into the pattern outside the content: at the sides on a wide screen, above and below on a phone. */
+/* the shapes stay quiet, since the text sits right on them */
 .business::before { opacity: .38; }
-.business .wrap { position: relative; }
-.business .wrap::before { --out: 110px; content: ""; position: absolute; z-index: -1; pointer-events: none; inset: calc(var(--out) * -1); background: #8F3A25;
-  -webkit-mask: linear-gradient(90deg, transparent, #000 var(--out), #000 calc(100% - var(--out)), transparent), linear-gradient(transparent, #000 var(--out), #000 calc(100% - var(--out)), transparent); -webkit-mask-composite: source-in;
-          mask: linear-gradient(90deg, transparent, #000 var(--out), #000 calc(100% - var(--out)), transparent), linear-gradient(transparent, #000 var(--out), #000 calc(100% - var(--out)), transparent); mask-composite: intersect; }
-@media (max-width: 900px) { .business .wrap::before { --out: 48px; inset-inline: -100vw; } }
+/* the same pattern fills the panel behind Sivan's photo in "about", in place of the picture of hands */
+.about-v3 .panel { --tile: 400px; --drift: 40s; overflow: hidden; background: #8F3A25; }
+.about-v3 .panel::after { content: ""; position: absolute; pointer-events: none; opacity: .38;
+  inset: 0 calc(var(--tile) * -1) calc(var(--tile) * -1) 0; background: url(images/pottery-pattern.webp) 0 0 / var(--tile) var(--tile); animation: pottery var(--drift) linear infinite; }
+@media (max-width: 900px) { .about-v3 .panel { --tile: 300px; --drift: 41s; } }
+@media (prefers-reduced-motion: reduce) { .about-v3 .panel::after { animation: none; } }
