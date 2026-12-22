@@ -131,6 +131,26 @@ document.addEventListener("click", e => {
   }
 });
 
+// The gift voucher: the chosen workshop is written on the ticket and into the WhatsApp message.
+const ticket = document.querySelector(".ticket");
+const writeTicket = pick => {
+  ticket.querySelector(".ticket-what").textContent = pick.value;
+  ticket.querySelector(".ticket-line").textContent = pick.dataset.line;
+  ticket.querySelector(".ticket-stub img").src = `images/icon-${pick.dataset.icon}.svg`;
+  document.querySelector(".voucher .btn").dataset.wa = `היי סיוון, ראיתי באתר את שובר המתנה ואשמח לפרטים.\nלאיזו סדנה: ${pick.value}\nלמי השובר:\nעד מתי צריך אותו:`;
+  setWaLinks();
+};
+if (ticket) {
+  document.querySelectorAll(".voucher-pick input").forEach(input => input.addEventListener("change", () => {
+    writeTicket(input);
+    ticket.classList.remove("is-new");
+    void ticket.offsetWidth;
+    ticket.classList.add("is-new");
+  }));
+  // a browser may bring back an earlier choice after a reload
+  writeTicket(document.querySelector(".voucher-pick input:checked"));
+}
+
 // Every button with data-wa opens WhatsApp with a ready message.
 document.querySelectorAll("[data-wa]").forEach(el => {
   el.target = "_blank";
