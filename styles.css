@@ -394,7 +394,7 @@ details p a { color: var(--clay-dark); font-weight: 700; }
   .offer-foot .btn, .contact .actions .btn { flex: 1 1 auto; }
   /* room under the copyright and credit lines for the WhatsApp button (and Safari's bottom bar) */
   .foot { padding-bottom: calc(140px + env(safe-area-inset-bottom, 0px)); }
-  .foot-credit a { display: block; width: fit-content; margin-inline: auto; }
+  .foot-credit .site-credit { display: block; width: fit-content; margin-inline: auto; }
   .foot-credit .sep { display: none; }
 }
 @media (max-width: 420px) {
